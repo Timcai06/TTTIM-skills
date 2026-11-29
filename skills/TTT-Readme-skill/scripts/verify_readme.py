@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate, cache-stamp (`?v=<sha8>`), and render dark/light visual QA sheets for GitHub READMEs."""
+"""Validate, cache-stamp (`?v=<sha8>`), check surface polarity harmony, and render 3-surface QA sheets."""
 from __future__ import annotations
 
 import argparse
@@ -20,20 +20,17 @@ def check_links_and_clutter(root: Path, md_file: Path) -> list[str]:
     issues: list[str] = []
     text = md_file.read_text(encoding="utf-8")
 
-    # 1. Verify all relative `./...` targets exist
     rel_targets = set(REL_HREF_RE.findall(text)) | set(MD_LINK_RE.findall(text))
     for rel in sorted(rel_targets):
         target = (root / rel).resolve()
         if not target.exists():
             issues.append(f"[{md_file.name}] Missing relative target: {rel}")
 
-    # 2. Check badge count (anti-clutter: max 5 shields.io badges in opening header)
     top_chunk = "\n".join(text.splitlines()[:45])
     badge_count = len(BADGE_RE.findall(top_chunk))
     if badge_count > 5:
         issues.append(f"[{md_file.name}] Too many shields.io badges in header ({badge_count} > 5). Trim filler badges.")
 
-    # 3. Anti-gray-soup check: flag prose lines/paragraphs with > 3 inline code pills
     in_fence = False
     for lineno, line in enumerate(text.splitlines(), start=1):
         stripped = line.strip()
@@ -51,6 +48,47 @@ def check_links_and_clutter(root: Path, md_file: Path) -> list[str]:
                 "Prefer bold or plain prose to avoid gray-pill clutter."
             )
 
+    return issues
+
+
+def check_asset_polarity(root: Path) -> list[str]:
+    """Ensure dark posters don't contain glaring white slabs and light posters don't contain pitch-black bricks."""
+    issues: list[str] = []
+    assets_dir = root / "assets" / "readme"
+    if not assets_dir.exists():
+        return issues
+
+    # 1. Check Hero SVGs for hardcoded full-canvas opaque rect
+    for svg in sorted(assets_dir.glob("hero-*.svg")):
+        content = svg.read_text(encoding="utf-8")
+        if re.search(r'<rect[^>]+width="840"[^>]+fill="#[0-9a-fA-F]{6}"', content):
+            issues.append(
+                f"[{svg.name}] Hero SVG has a hardcoded opaque canvas <rect>. "
+                "Use a transparent SVG root so it blends into Dark, Dark Dimmed (#22272e), and Light themes."
+            )
+
+    # 2. Check PNG posters for opposite-polarity patches
+    for png in sorted(assets_dir.glob("*.png")):
+        im = Image.open(png).convert("RGBA").resize((360, 260), Image.Resampling.BILINEAR)
+        pixels = list(im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata())
+        total = len(pixels)
+        is_light = png.stem.endswith("-light")
+        if not is_light:
+            bright_white = sum(1 for r, g, b, a in pixels if a > 200 and r > 232 and g > 232 and b > 232)
+            ratio = bright_white / total
+            if ratio > 0.12:
+                issues.append(
+                    f"[{png.name}] Dark-mode poster contains {ratio:.1%} bright white pixels (>12% limit) — "
+                    "causes glaring white patches on dark GitHub pages. Use same-polarity dark surfaces."
+                )
+        else:
+            pitch_black = sum(1 for r, g, b, a in pixels if a > 200 and r < 24 and g < 24 and b < 24)
+            ratio = pitch_black / total
+            if ratio > 0.14:
+                issues.append(
+                    f"[{png.name}] Light-mode poster contains {ratio:.1%} pitch-black pixels (>14% limit) — "
+                    "causes heavy black bricks on light GitHub pages. Use same-polarity light surfaces."
+                )
     return issues
 
 
@@ -72,7 +110,7 @@ def stamp_assets(root: Path, md_file: Path) -> int:
 
 
 def render_qa_previews(root: Path, out_dir: Path) -> list[Path]:
-    """Composite transparent PNGs onto GitHub Dark (#0d1117) and Light (#ffffff) backgrounds, and rasterize SVGs."""
+    """Composite transparent PNGs onto GitHub Dark (#0d1117), Dark Dimmed (#22272e), and Light (#ffffff)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     assets_dir = root / "assets" / "readme"
     if not assets_dir.exists():
@@ -82,17 +120,17 @@ def render_qa_previews(root: Path, out_dir: Path) -> list[Path]:
     for png in sorted(assets_dir.rglob("*.png")):
         im = Image.open(png).convert("RGBA")
         is_light = png.stem.endswith("-light")
-        bg_hex = "#ffffff" if is_light else "#0d1117"
-        pad = 48
-        sheet = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), bg_hex)
-        sheet.alpha_composite(im, (pad, pad))
-        # Downscale to 1200px wide for crisp, fast vision QA
-        if sheet.width > 1200:
-            ratio = 1200 / sheet.width
-            sheet = sheet.resize((1200, round(sheet.height * ratio)), Image.Resampling.LANCZOS)
-        target = out_dir / f"qa_{png.stem}.png"
-        sheet.convert("RGB").save(target, optimize=True)
-        generated.append(target)
+        surfaces = [("light", "#ffffff")] if is_light else [("dark", "#0d1117"), ("dimmed", "#22272e")]
+        for tag, bg_hex in surfaces:
+            pad = 48
+            sheet = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), bg_hex)
+            sheet.alpha_composite(im, (pad, pad))
+            if sheet.width > 1280:
+                ratio = 1280 / sheet.width
+                sheet = sheet.resize((1280, round(sheet.height * ratio)), Image.Resampling.LANCZOS)
+            target = out_dir / f"qa_{png.stem}_{tag}.png"
+            sheet.convert("RGB").save(target, optimize=True)
+            generated.append(target)
 
     for svg in sorted(assets_dir.rglob("*.svg")):
         try:
@@ -114,10 +152,10 @@ def render_qa_previews(root: Path, out_dir: Path) -> list[Path]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify README links, inline-code density, stamp hashes, and render QA sheets.")
+    parser = argparse.ArgumentParser(description="Verify README links, polarity harmony, stamp hashes, and render QA sheets.")
     parser.add_argument("repo_root", type=Path, nargs="?", default=Path("."), help="Target repository root.")
     parser.add_argument("--stamp", action="store_true", help="Stamp ./assets/... URLs with ?v=<sha8> content hash.")
-    parser.add_argument("--render-qa", type=Path, default=None, help="Directory to output dark/light visual QA PNGs.")
+    parser.add_argument("--render-qa", type=Path, default=None, help="Directory to output dark/dimmed/light QA PNGs.")
     args = parser.parse_args()
 
     root = args.repo_root.resolve()
@@ -134,6 +172,7 @@ def main() -> int:
     all_issues: list[str] = []
     for md in readme_files:
         all_issues.extend(check_links_and_clutter(root, md))
+    all_issues.extend(check_asset_polarity(root))
 
     if args.render_qa:
         qa_files = render_qa_previews(root, args.render_qa.resolve())
@@ -147,7 +186,7 @@ def main() -> int:
             print(f"  ! {item}", file=sys.stderr)
         return 1
 
-    print("OK: All relative links valid and prose inline-code density is clean.")
+    print("OK: All links valid, prose clean, and dark/light surface polarity is harmonious.")
     return 0
 
 

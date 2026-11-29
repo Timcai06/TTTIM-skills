@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Compose Swiss-editorial transparent exhibition panels (dark + light pairs) for GitHub READMEs.
 
-Features:
-- 1800px transparent RGBA canvas so typography and framed visuals float directly on GitHub's dark/light page.
-- Bundled SIL OFL fonts: BigShoulders-Bold (display), CrimsonPro-Italic (editorial serif), DMMono-Regular (metadata/rails).
-- 3x-supersampled antialiased 1px rounded frames with optional 45-degree bottom-right corner chamfers (`cut`).
-- Usable both as a clean Python library (`from editorial_panel import EditorialPanel, export_pair`) and as a JSON CLI.
+v3 Features:
+- 1800px transparent RGBA outer canvas + same-polarity internal stages (zero dark/light patch clashes).
+- Full-width 1640px hero scale with bundled SIL OFL fonts (BigShoulders-Bold, CrimsonPro-Italic, DMMono-Regular).
+- Restrained 5% project-adaptive accent support (rail ticks, active timeline dot, subtle callouts).
+- `tint_monochrome_surface()` helper to convert stark white monochrome proofs into harmonious dark-room slate proofs.
 """
 from __future__ import annotations
 
@@ -22,27 +22,35 @@ FONTS_DIR = SKILL_ROOT / "assets" / "fonts"
 WIDTH = 1800
 MARGIN = 80
 INNER_WIDTH = WIDTH - 2 * MARGIN  # 1640
-DISPLAY_SIZE = 164
+DISPLAY_SIZE = 168
 CAPTION_SIZE = 23
 HERO_RADIUS = 14
 DETAIL_RADIUS = 10
 
 
-def palette(light: bool = False, accent_dark: str | None = None, accent_light: str | None = None) -> dict[str, str]:
+def palette(
+    light: bool = False,
+    accent_dark: str = "#e0a96d",
+    accent_light: str = "#9a6700",
+) -> dict[str, str]:
     if light:
         return {
-            "ink": "#24292f",
+            "ink": "#1f2328",
             "muted": "#57606a",
             "rail": "#d0d7de",
             "frame": "#b7bec6",
-            "accent": accent_light or "#24292f",
+            "stage": "#f6f8fa",
+            "card": "#ffffff",
+            "accent": accent_light,
         }
     return {
         "ink": "#e6edf3",
-        "muted": "#9da7b3",
-        "rail": "#303943",
-        "frame": "#424a54",
-        "accent": accent_dark or "#e6edf3",
+        "muted": "#8b949e",
+        "rail": "#26303c",
+        "frame": "#3d4652",
+        "stage": "#11161e",
+        "card": "#161d27",
+        "accent": accent_dark,
     }
 
 
@@ -56,12 +64,36 @@ def load_font(face: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(FONTS_DIR / filename), size)
 
 
+def tint_monochrome_surface(
+    img: Image.Image,
+    light: bool = False,
+    dark_paper: tuple[int, int, int] = (17, 22, 30),
+    dark_ink: tuple[int, int, int] = (230, 237, 243),
+    light_paper: tuple[int, int, int] = (247, 249, 252),
+    light_ink: tuple[int, int, int] = (24, 29, 36),
+) -> Image.Image:
+    """Remap a grayscale/monochrome white-paper image onto a harmonious dark or soft-light surface."""
+    gray = img.convert("L")
+    paper = light_paper if light else dark_paper
+    ink = light_ink if light else dark_ink
+    lut_r, lut_g, lut_b = [], [], []
+    for v in range(256):
+        t = v / 255.0  # 0 = black ink, 1 = white paper
+        lut_r.append(round(ink[0] * (1.0 - t) + paper[0] * t))
+        lut_g.append(round(ink[1] * (1.0 - t) + paper[1] * t))
+        lut_b.append(round(ink[2] * (1.0 - t) + paper[2] * t))
+    r = gray.point(lut_r)
+    g = gray.point(lut_g)
+    b = gray.point(lut_b)
+    return Image.merge("RGB", (r, g, b))
+
+
 def draw_frame(
     canvas: Image.Image,
     box: tuple[int, int, int, int],
     radius: int = HERO_RADIUS,
     cut: int = 0,
-    color: str = "#424a54",
+    color: str = "#3d4652",
 ) -> None:
     """Apply rounded/chamfered alpha silhouette and 3x-supersampled 1px antialiased border."""
     x, y, width, height = box
@@ -98,14 +130,14 @@ def draw_frame(
 
 
 class EditorialPanel:
-    """Builder for a single 1800px-wide transparent magazine exhibition panel."""
+    """Builder for a 1800px-wide transparent magazine exhibition panel with 5% accent support."""
 
     def __init__(
         self,
         height: int,
         light: bool = False,
-        accent_dark: str | None = None,
-        accent_light: str | None = None,
+        accent_dark: str = "#e0a96d",
+        accent_light: str = "#9a6700",
     ) -> None:
         self.light = light
         self.colors = palette(light, accent_dark=accent_dark, accent_light=accent_light)
@@ -131,9 +163,13 @@ class EditorialPanel:
         self.draw.text((x, y), value, font=f, fill=fill)
 
     def rail_header(self, left: str, right: str, y: int = 35, rule_y: int = 86) -> None:
-        self.text((MARGIN, y), left, size=23, face="mono", color="muted")
+        # Subtle 5% accent square indicator before left index label
+        self.draw.rectangle((MARGIN, y + 7, MARGIN + 10, y + 17), fill=self.colors["accent"])
+        self.text((MARGIN + 22, y), left, size=23, face="mono", color="muted")
         self.text((WIDTH - MARGIN, y), right, size=23, face="mono", color="muted", align="right")
         self.draw.line((MARGIN, rule_y, WIDTH - MARGIN, rule_y), fill=self.colors["rail"], width=2)
+        # Subtle 48px accent rule segment on the left of the rail
+        self.draw.line((MARGIN, rule_y, MARGIN + 56, rule_y), fill=self.colors["accent"], width=2)
 
     def masthead(
         self,
@@ -143,7 +179,7 @@ class EditorialPanel:
         y: int = 108,
         title_size: int = DISPLAY_SIZE,
         title_leading: int = 160,
-        quote_x: int = 1040,
+        quote_x: int = 960,
         quote_y: int | None = None,
         quote_size: int = 52,
     ) -> None:
@@ -151,7 +187,7 @@ class EditorialPanel:
         for idx, line in enumerate(lines):
             self.text((MARGIN - 5, y + idx * title_leading), line, size=title_size, face="display", color="ink")
 
-        qy = quote_y if quote_y is not None else (y + 52)
+        qy = quote_y if quote_y is not None else (y + 18)
         if quote:
             q_lines = quote.split("\n")
             for idx, q_line in enumerate(q_lines):
@@ -168,13 +204,14 @@ class EditorialPanel:
         radius: int = HERO_RADIUS,
         cut: int = 0,
         fit: str = "cover",
-        bg: str = "#ffffff",
+        bg: str | None = None,
         centering: tuple[float, float] = (0.5, 0.5),
     ) -> None:
         img = Image.open(source) if isinstance(source, (str, Path)) else source
         x, y, w, h = box
+        stage_bg = bg or self.colors["stage"]
         if fit == "contain":
-            tile = Image.new("RGBA", (w, h), bg)
+            tile = Image.new("RGBA", (w, h), stage_bg)
             contained = ImageOps.contain(img.convert("RGBA"), (w, h), method=Image.Resampling.LANCZOS)
             ox = (w - contained.width) // 2
             oy = (h - contained.height) // 2
@@ -193,7 +230,7 @@ class EditorialPanel:
             return
         n = len(stages)
         if n == 1:
-            self.draw.ellipse((MARGIN, y - 6, MARGIN + 12, y + 6), fill=self.colors["muted"])
+            self.draw.ellipse((MARGIN, y - 6, MARGIN + 12, y + 6), fill=self.colors["accent"])
             self.caption((MARGIN, y + 24), stages[0], size=21)
             return
         last_w = load_font("mono", 21).getlength(stages[-1])
@@ -202,7 +239,8 @@ class EditorialPanel:
         step = span / (n - 1)
         for idx, label in enumerate(stages):
             x = round(MARGIN + idx * step)
-            self.draw.ellipse((x, y - 6, x + 12, y + 6), fill=self.colors["muted"])
+            dot_col = self.colors["accent"] if idx == 0 else self.colors["muted"]
+            self.draw.ellipse((x, y - 6, x + 12, y + 6), fill=dot_col)
             self.caption((x, y + 24), label, size=21)
 
 
@@ -232,8 +270,8 @@ def build_from_spec(spec_path: Path) -> None:
         panel = EditorialPanel(
             height=spec["height"],
             light=light,
-            accent_dark=spec.get("accent_dark"),
-            accent_light=spec.get("accent_light"),
+            accent_dark=spec.get("accent_dark", "#e0a96d"),
+            accent_light=spec.get("accent_light", "#9a6700"),
         )
         if "rail_header" in spec:
             rh = spec["rail_header"]
@@ -247,7 +285,7 @@ def build_from_spec(spec_path: Path) -> None:
                 y=mh.get("y", 108),
                 title_size=mh.get("title_size", DISPLAY_SIZE),
                 title_leading=mh.get("title_leading", 160),
-                quote_x=mh.get("quote_x", 1040),
+                quote_x=mh.get("quote_x", 960),
                 quote_y=mh.get("quote_y"),
                 quote_size=mh.get("quote_size", 52),
             )
@@ -256,13 +294,16 @@ def build_from_spec(spec_path: Path) -> None:
             src = Path(pic[src_key])
             if not src.is_absolute():
                 src = base / src
+            img = Image.open(src)
+            if pic.get("tint_monochrome"):
+                img = tint_monochrome_surface(img, light=light)
             panel.picture(
-                src,
+                img,
                 tuple(pic["box"]),
                 radius=pic.get("radius", HERO_RADIUS),
                 cut=pic.get("cut", 0),
                 fit=pic.get("fit", "cover"),
-                bg=pic.get("bg", "#ffffff"),
+                bg=pic.get("bg"),
             )
         for cap in spec.get("captions", []):
             panel.caption(tuple(cap["xy"]), cap["text"], size=cap.get("size", 21), align=cap.get("align", "left"))

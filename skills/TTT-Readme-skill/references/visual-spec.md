@@ -1,54 +1,55 @@
-# Visual & Typography Specification (`TTT-Readme-skill`)
+# Visual, Scale & Surface Harmony Specification (`TTT-Readme-skill`)
 
-## 1. Transparent Magazine Exhibition Panels (`scripts/editorial_panel.py`)
+## 1. Same-Polarity Surface Harmony & 5% Accent
 
-Why exhibition panels beat raw screenshots and boxy diagrams:
-- A **`1800px` transparent RGBA canvas** has **no outer box**. Display typography, hairlines, and framed images sit directly on GitHub's `#0d1117` (dark) and `#ffffff` (light) backgrounds like a printed Swiss editorial spread.
-- Bundled SIL OFL typefaces in `assets/fonts/` guarantee identical rendering across machines:
-  - **Display (`BigShoulders-Bold.ttf`, `148–170px`)**: Bold condensed grotesque for left-aligned monumental titles.
-  - **Editorial Serif (`CrimsonPro-Italic.ttf`, `46–60px`)**: Literary italic counterpoint placed asymmetrically on the right (`x ≈ 980–1120`) or as an interlude pull-quote.
-  - **Metadata & Rails (`DMMono-Regular.ttf`, `21–24px`)**: Top running header (`x=80` left, `x=1720` right, `2px` rail at `y=86`) and crisp figure captions (`S01 / ...`) below each frame.
-- **3x-Supersampled `1px` Frames (`draw_frame`)**:
-  - Primary hero frame: `HERO_RADIUS = 14`, `cut = 0`.
-  - Supporting detail frames: `DETAIL_RADIUS = 10`, optional bottom-right `45°` chamfer `cut = 18..24` for subtle editorial geometry.
+Every visual must fuse into the reader's active GitHub theme without jarring high-contrast patches:
 
-### Standard Grid Templates (`WIDTH = 1800`, `MARGIN = 80`, `INNER = 1640`)
-1. **Wide Hero + Asymmetric Split (`height ≈ 1500–1600`)**:
+| Role | Dark Asset (`*-dark.svg` / `poster-*.png`) | Light Asset (`*-light.svg` / `poster-*-light.png`) |
+| :--- | :--- | :--- |
+| Outer canvas | **Transparent (`rgba(0,0,0,0)`)** | **Transparent (`rgba(0,0,0,0)`)** |
+| Primary stage fill | `#0f141c` – `#121820` | `#f6f8fa` – `#ffffff` |
+| Elevated card fill | `#151c26` | `#ffffff` / `#f0f3f6` |
+| Hairline / frame (`1px`) | `#303943` / `#424a54` | `#d0d7de` / `#b7bec6` |
+| Primary ink | `#e6edf3` | `#1f2328` |
+| Secondary / muted ink | `#8b949e` | `#57606a` |
+| **5% Project Accent** | Bright, readable project hue (e.g. `#e0a96d` warm amber, `#5eead4` mint, `#79c0ff` sky) | Rich, deeper counterpart (e.g. `#9a6700` amber, `#0f766e` forest, `#0969da` blue) |
+
+### Handling Opposite-Polarity Source Material
+- **Never** place raw `#ffffff` paper slabs directly inside a Dark Mode panel, or raw `#000000` slabs directly inside a Light Mode panel, and **never** build half-dark / half-light split-screen collages.
+- For diagrams/specimens: render native dark and light variants.
+- For monochrome white-paper documents (e.g., LaTeX interior pages): either compile a dark-proof edition or remap grayscale luminance via `tint_monochrome_surface(img, light=False)` in `scripts/editorial_panel.py` so paper maps to `#111720` and ink maps to `#e6edf3`.
+
+---
+
+## 2. Transparent Magazine Exhibition Panels (`scripts/editorial_panel.py`)
+
+Canvas is fixed at **`WIDTH = 1800`**, **`MARGIN = 80`**, **`INNER_WIDTH = 1640`**.
+
+### Approved High-Impact Layouts (Monumental Scale)
+1. **Layout A — Single Monolith (`height ≈ 1340–1420`, inspired by `educanvas`)**:
    - Top rail (`y=35`, rule `y=86`) + Masthead (`y=108..340`)
-   - Full-width hero frame: `(80, 380, 1640, 640)`
-   - Bottom split: `(80, 1060, 540, 340)` (`cut=18`) + `(650, 1060, 1070, 340)` (`cut=24`) + captions below.
-2. **Three Portrait Pages / Mobile Screens (`height ≈ 1240`)**:
-   - Ideal for A4 PDFs (`1 : 1.414`) or mobile screens—**never crop portrait pages into landscape boxes**.
-   - 3 columns across `1640px` (`28px` gap): `w = 528`, `h = 747` at `x = 80, 636, 1192`, `y = 380`, captions at `y = 1152`.
-3. **Hero + 3-Up Filmstrip (`height ≈ 1920`)**:
-   - Wide 16:9 frame `(80, 460, 1640, 922)` + 3 equal `16:9` stills `(80 + i*556, 1480, 528, 297)` with `cut=20`.
+   - **Single full-width hero frame**: `(80, 360, 1640, 820..880)` (`HERO_RADIUS = 14`, `cut = 0`)
+   - Figure caption (`y = 360 + h + 24`) + optional 4-dot `timeline_rail` (first dot highlighted in `accent`).
+2. **Layout B — Full-Width Hero + Asymmetric Detail Split (`height ≈ 1500–1560`, inspired by `sophon-poster-home`)**:
+   - Top rail (`y=35`, rule `y=86`) + Masthead (`y=108..340`)
+   - **Full-width hero frame**: `(80, 360, 1640, 640..680)` (`HERO_RADIUS = 14`, `cut = 0`)
+   - **Asymmetric supporting row** (`28px` gap):
+     - Left compact detail: `(80, y2, 532, 330..360)` (`DETAIL_RADIUS = 10`, `cut = 20`)
+     - Right wide detail: `(640, y2, 1080, 330..360)` (`DETAIL_RADIUS = 10`, `cut = 24`)
+   - Captions + `timeline_rail`.
 
-Always export dark (`<name>.png`) and light (`<name>-light.png`) together via `export_pair()`.
-
----
-
-## 2. Hero SVG Spec (`hero-dark.svg` & `hero-light.svg`)
-
-- **Canvas**: `viewBox="0 0 840 176" width="840" height="176"`.
-- **GitHub-Native Surfaces**:
-  - Dark: canvas `#0d1117`, hairline `#26303c`, primary ink `#f0f3f6`, secondary `#9da7b3`, muted `#6e7885`.
-  - Light: canvas `#ffffff`, hairline `#d8dee4`, primary ink `#1f2328`, secondary `#57606a`, muted `#768390`.
-- **Project-Adaptive Accent**:
-  - Derive from the target repo's own CSS tokens, logo, or domain mood.
-  - If the repo is editorial/typographic or monochrome, a **pure monochrome/silver-ink editorial palette** (`#e6edf3` / `#1f2328` accent with subtle warm/cool rule ticks) is cleaner and more timeless than arbitrary neon blue.
-- **Restrained Composition (Anti-Circuit-Board)**:
-  - Top & bottom fine editorial rules (`x1="60" x2="780"`) with tiny precision tick marks or subtle domain contours faded smoothly at the edges—**never** geeky circuit traces, random polygons, or wide pill boxes (`eyebrow text ≤ 22 chars`).
-  - Centered title (`y="98"`, `38–42px`): pair italic serif (`Georgia, 'Times New Roman', serif`) with `/` and crisp sans-serif (`600` weight), followed by a calm `13.5–14px` subtitle at `y="132"`.
+### Banned Layouts
+- **No 3-across portrait thumbnails**: `528px` wide A4/mobile columns shrink to `246px` on GitHub and become unreadable postage stamps. Crop/compose a `1640px`-wide macro spread instead.
+- **No window-in-window nesting**: Do not draw fake browser chrome containing tiny sub-posters.
 
 ---
 
-## 3. Minimal Architecture / Flow SVG Spec (Only When Needed)
+## 3. Transparent Hero SVG Spec (`hero-dark.svg` & `hero-light.svg`)
 
-Only create `flow-*.svg` / `arch-*.svg` when explaining a headless execution loop or multi-service boundary:
-- **Canvas**: `width="840"`, `height="210–250"`, `30px` outer margins (`780px` track).
-- **Hard Limits**:
-  - **3–4 flat cards maximum** (`rx="10"`, dark `#121820` / light `#f6f8fa`).
-  - **Zero nested boxes inside cards**—use a single thin divider line if needed.
-  - **≤ 2 short lines of text per card** (`14px` semibold title + `11.5px` secondary summary; never stuff raw filesystem paths that touch card borders).
-  - **≥ 40% open canvas whitespace**.
-  - Include `@media (prefers-reduced-motion: reduce)` whenever CSS motion is used.
+- **Dimensions**: `viewBox="0 0 840 188" width="840" height="188"`.
+- **Transparent Root**: Do **not** draw an opaque `<rect width="840" height="188" fill="..."/>`. Use only a soft radial `<ellipse>` glow (`opacity="0.06"`) that fades to `stop-opacity="0"` well inside the edges, so the SVG blends into `#0d1117`, `#22272e`, `#ffffff`, and any IDE viewer with zero seam.
+- **Typography & 5% Accent**:
+  - Top & bottom calibrated hairlines (`x1="48" x2="792"`).
+  - Uppercase monospace eyebrow (`10.5px`, `letter-spacing="2.2"`) flanked by a subtle `accent` diamond/dot marker.
+  - Monumental title (`y="106"`, `44–48px`): italic serif + `/` (tinted with `accent` at `0.75` opacity) + bold sans-serif.
+  - Calm 1-line subtitle (`y="140"`, `14px`, secondary ink).

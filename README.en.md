@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg?v=213b0d26">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg?v=cc293846">
-    <img src="./assets/readme/hero-light.svg?v=cc293846" width="100%" alt="TTTIM / skills — Publication-grade design and document workflows for AI coding agents">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg?v=4d514505">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg?v=2e94f677">
+    <img src="./assets/readme/hero-light.svg?v=2e94f677" width="100%" alt="TTTIM / skills — Publication-grade design and document workflows for AI coding agents">
   </picture>
 </p>
 
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-Open_Spec-111827?style=flat-square" alt="Agent Skills Open Spec"></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-Open_Spec-9a6700?style=flat-square" alt="Agent Skills Open Spec"></a>
   <img src="https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code">
   <img src="https://img.shields.io/badge/Gemini_·_Codex_·_Cursor-24292f?style=flat-square" alt="Gemini, Codex, and Cursor">
 </p>
@@ -35,8 +35,8 @@
 <p align="center">
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=7f07e1e9">
-      <img src="./assets/readme/poster-monopdf.png?v=275f4dc3" width="100%" alt="TTT-MonoPDF-skill compiled specimen: pure black cover page, flat monochrome TikZ diagram, and three-line executive table">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=1b7e0f98">
+      <img src="./assets/readme/poster-monopdf.png?v=f10006e9" width="100%" alt="TTT-MonoPDF-skill compiled specimen: pure black cover page, flat monochrome TikZ diagram, and three-line executive table">
     </picture>
   </a>
 </p>
@@ -50,8 +50,8 @@
 <p align="center">
   <a href="./skills/TTT-Readme-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=2f0c59fe">
-      <img src="./assets/readme/poster-readme.png?v=52838182" width="100%" alt="TTT-Readme-skill visual system: native GitHub dark and light canvas adaptation, transparent RGBA exhibition panels, and minimal flow rules">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=ec1de657">
+      <img src="./assets/readme/poster-readme.png?v=98a0e715" width="100%" alt="TTT-Readme-skill visual system: native GitHub dark and light canvas adaptation, transparent RGBA exhibition panels, and minimal flow rules">
     </picture>
   </a>
 </p>
