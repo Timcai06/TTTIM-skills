@@ -214,6 +214,7 @@ class EditorialPanel:
         fit: str = "cover",
         bg: str | None = None,
         centering: tuple[float, float] = (0.5, 0.5),
+        dim: float = 1.0,
     ) -> None:
         img = Image.open(source) if isinstance(source, (str, Path)) else source
         x, y, w, h = box
@@ -224,10 +225,68 @@ class EditorialPanel:
             ox = (w - contained.width) // 2
             oy = (h - contained.height) // 2
             tile.alpha_composite(contained, (ox, oy))
+        elif fit == "top":
+            tile = Image.new("RGBA", (w, h), stage_bg)
+            rgba = img.convert("RGBA")
+            scaled_h = max(1, round(rgba.height * (w / rgba.width)))
+            resized = rgba.resize((w, scaled_h), Image.Resampling.LANCZOS)
+            cropped = resized.crop((0, 0, w, min(h, scaled_h)))
+            tile.alpha_composite(cropped, (0, 0))
         else:
             tile = ImageOps.fit(img.convert("RGBA"), (w, h), method=Image.Resampling.LANCZOS, centering=centering)
+        if dim < 1.0:
+            veil = Image.new("RGBA", (w, h), stage_bg)
+            tile = Image.blend(veil, tile.convert("RGBA"), max(0.0, min(1.0, dim)))
         self.canvas.paste(tile, (x, y))
         draw_frame(self.canvas, box, radius=radius, cut=cut, color=self.colors["frame"])
+
+    def before_after_split(
+        self,
+        before_src: Image.Image | str | Path,
+        after_src: Image.Image | str | Path,
+        y: int,
+        height: int = 620,
+        before_label: str = "BEFORE · RAW MARKDOWN",
+        after_label: str = "AFTER · EDITORIAL README",
+        before_width: int = 640,
+        gap: int = 44,
+        fit: str = "top",
+        dim_before: float = 0.86,
+        bg: str | None = None,
+    ) -> int:
+        """Render a same-polarity Before -> After comparison row across the full 1640px inner width."""
+        after_x = MARGIN + before_width + gap
+        after_width = WIDTH - MARGIN - after_x
+        label_y = y - 18
+
+        self.text((MARGIN, label_y), before_label, size=20, face="mono", color="muted", baseline=True)
+        self.draw.rectangle((after_x, label_y - 13, after_x + 9, label_y - 4), fill=self.colors["accent"])
+        self.text((after_x + 20, label_y), after_label, size=20, face="mono", color="ink", baseline=True)
+
+        self.picture(
+            before_src,
+            (MARGIN, y, before_width, height),
+            radius=DETAIL_RADIUS,
+            cut=0,
+            fit=fit,
+            bg=bg,
+            dim=dim_before,
+        )
+        cx = MARGIN + before_width + gap // 2
+        cy = y + height // 2
+        self.draw.line((cx - 10, cy, cx + 8, cy), fill=self.colors["muted"], width=2)
+        self.draw.polygon([(cx + 11, cy), (cx + 4, cy - 5), (cx + 4, cy + 5)], fill=self.colors["muted"])
+
+        self.picture(
+            after_src,
+            (after_x, y, after_width, height),
+            radius=HERO_RADIUS,
+            cut=22,
+            fit=fit,
+            bg=bg,
+            dim=1.0,
+        )
+        return y + height
 
     def caption(self, xy: tuple[float, float], value: str, size: int = 21, align: str = "left") -> None:
         """Place figure caption on typographic baseline `xy[1]` (recommended: frame_bottom + 42)."""
@@ -313,6 +372,29 @@ def build_from_spec(spec_path: Path) -> None:
                 cut=pic.get("cut", 0),
                 fit=pic.get("fit", "cover"),
                 bg=pic.get("bg"),
+                dim=pic.get("dim", 1.0),
+            )
+        for ba in spec.get("before_after", []):
+            b_key = "before_light" if (light and "before_light" in ba) else "before"
+            a_key = "after_light" if (light and "after_light" in ba) else "after"
+            b_src = Path(ba[b_key])
+            a_src = Path(ba[a_key])
+            if not b_src.is_absolute():
+                b_src = base / b_src
+            if not a_src.is_absolute():
+                a_src = base / a_src
+            panel.before_after_split(
+                b_src,
+                a_src,
+                y=ba["y"],
+                height=ba.get("height", 620),
+                before_label=ba.get("before_label", "BEFORE · RAW MARKDOWN"),
+                after_label=ba.get("after_label", "AFTER · EDITORIAL README"),
+                before_width=ba.get("before_width", 640),
+                gap=ba.get("gap", 44),
+                fit=ba.get("fit", "top"),
+                dim_before=ba.get("dim_before", 0.86),
+                bg=ba.get("bg"),
             )
         for cap in spec.get("captions", []):
             panel.caption(tuple(cap["xy"]), cap["text"], size=cap.get("size", 21), align=cap.get("align", "left"))

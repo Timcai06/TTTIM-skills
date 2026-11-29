@@ -46,7 +46,11 @@ y = B+92 ── Clean bottom canvas edge (50px bottom air; NO cramped extra rail
    - Masthead (`baseline_y = 268`) → Single `1640 × 780..840` frame at `(80, 352)` → Caption at `B + 42` → Canvas ends at `B + 92`.
 2. **Layout B — Full-Width Hero + Asymmetric Detail Pair (`height = 1480–1520`)**:
    - Masthead (`baseline_y = 268`) → Full-width hero `(80, 352, 1640, 650)` → `34px` gap → Left detail `(80, 1036, 532, 350)` (`cut=20`) + Right detail `(640, 1036, 1080, 350)` (`cut=24`) → Captions at `y = 1428` → Canvas ends at `y = 1480`.
-3. **Optional Execution Trace Rail**:
+3. **Layout C — Same-Polarity Before / After Comparison (`before_after_split()`)**:
+   - Use real browser-rendered HTML/UI captures (`fit="top"` so full page width is preserved without side cropping), never hand-drawn wireframe boxes.
+   - Render **both** Before and After in Dark mode (`#0d1117`) for the dark poster and **both** in Light mode (`#ffffff`) for the `-light` poster so surface polarity never clashes; scrub private brand/domain/email strings before capture.
+   - Asymmetric `640px` (`Before`, `dim_before=0.86`) + `44px` arrow gutter + `956px` (`After`, `cut=22`, 5% accent square lead) per row (`height = 600–660`), with `84px` vertical breathing gap when stacking two repository comparisons.
+4. **Optional Execution Trace Rail**:
    - Only add `timeline_rail()` when illustrating an actual runtime sequence (e.g., `plan → tool_call → reflect → final`), and leave **at least `96px`** between the figure caption baseline and the rail line.
 
 ---

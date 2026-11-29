@@ -50,13 +50,13 @@
 <p align="center">
   <a href="./skills/TTT-Readme-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=b67b7ff9">
-      <img src="./assets/readme/poster-readme.png?v=08152d29" width="100%" alt="TTT-Readme-skill specimen: sample repository page with transparent hero, three-node flow diagram, and quick-start commands">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=83894d45">
+      <img src="./assets/readme/poster-readme.png?v=e5ad7be7" width="100%" alt="TTT-Readme-skill before-and-after comparison: real GitHub Markdown renders of a desensitized web monorepo and TTTIM-skills">
     </picture>
   </a>
 </p>
 <p align="center">
-  <sub><b>GitHub Repository READMEs</b>: Bundles display fonts, a transparent panel composer, and anti-AI-slop checks that match GitHub's dark and light backgrounds.</sub><br>
+  <sub><b>GitHub Repository README Refactoring</b>: Turns raw maintainer notes and directory trees into clear repository homepages with transparent headers, dual-theme panels, and plain copy.</sub><br>
   <a href="./skills/TTT-Readme-skill/SKILL.md"><kbd>View TTT-Readme-skill ↗</kbd></a>
 </p>
 

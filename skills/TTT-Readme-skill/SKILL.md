@@ -29,7 +29,7 @@ Design clear, calm GitHub READMEs whose visuals sit naturally on GitHub's dark a
 ### Pass 1 — Brief & Cut List
 Inspect the target repo (entrypoints, `Makefile`/`package.json`/`pyproject.toml`, `docs/`, tests, CSS tokens) and decide:
 1. **Archetype** (`references/archetypes.md`): *Showcase / Collection*, *Engine / Agent / Algorithm*, or *Profile / Portfolio*.
-2. **Palette & Layout** (`references/visual-spec.md`): Project-derived 5% accent pair + either **Single Full-Width Stage (`1640×780..840`)** or **Full-Width Hero + Asymmetric Split (`1640×660` + `532/1080`)**.
+2. **Palette & Layout** (`references/visual-spec.md`): Project-derived 5% accent pair + **Single Full-Width Stage (`1640×780..840`)**, **Full-Width Hero + Asymmetric Split (`1640×660` + `532/1080`)**, or **Before/After Comparison Split (`before_after_split()`, real same-polarity renders + desensitized private names)**.
 3. **Cut List**: Remove maintainer noise and draft plain, direct copy following `references/humanizer.md` (target **80–125 lines**).
 
 ### Pass 2 — Asset Build & Authoring

@@ -50,13 +50,13 @@
 <p align="center">
   <a href="./skills/TTT-Readme-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=b67b7ff9">
-      <img src="./assets/readme/poster-readme.png?v=08152d29" width="100%" alt="TTT-Readme-skill 排版示例：透明刻度标题头、三节点读写流程图与快速启动命令区">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=83894d45">
+      <img src="./assets/readme/poster-readme.png?v=e5ad7be7" width="100%" alt="TTT-Readme-skill 排版前后对比：脱敏前端仓库与 TTTIM-skills 重构前后的深浅主题页面对照">
     </picture>
   </a>
 </p>
 <p align="center">
-  <sub><b>项目仓库 README 设计与检查</b>：自带展示字体、透明展板合成脚本与去 AI 味检查规则，深浅主题下都能贴合页面背景。</sub><br>
+  <sub><b>项目仓库 README 重构前后对比</b>：把面向内部维护者的长表格与目录树，整理成带透明头图、同色系双主题展板与平实文案的仓库首页。</sub><br>
   <a href="./skills/TTT-Readme-skill/SKILL.md"><kbd>查看 TTT-Readme-skill ↗</kbd></a>
 </p>
 
