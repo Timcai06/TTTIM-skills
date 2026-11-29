@@ -1,55 +1,57 @@
-# Visual, Scale & Surface Harmony Specification (`TTT-Readme-skill`)
+# Visual, Baseline & Surface Specification (`TTT-Readme-skill`)
 
-## 1. Same-Polarity Surface Harmony & 5% Accent
+## 1. Optical Baseline Grid (`scripts/editorial_panel.py`)
 
-Every visual must fuse into the reader's active GitHub theme without jarring high-contrast patches:
+Never place poster typography by guessing top-left `(x, y)` offsets—different fonts have different internal ascender padding. Lock all elements to **typographic baselines (`anchor="ls"` / `"rs"`)** on the `1800px` canvas (`MARGIN = 80`, `INNER_WIDTH = 1640`):
+
+```text
+y = 62   ── Top rail baseline: [■ 01 / LABEL] (left, x=80) ........ [CATEGORY] (right, x=1720)
+y = 86   ── Top horizontal 2px rule (with 56px 5% accent lead on left)
+            (52px breathing air above display cap-height)
+y = 210  ── Right pull-quote baseline (`CrimsonPro-Italic`, 56px, 1 short line ≤ 5 words, x=1080)
+y = 268  ══ SHARED MASTHEAD BASELINE ═════════════════════════════════════════════════════════
+            Left: `BigShoulders-Bold` (168px, x=76, anchor="ls")
+            Right: `DMMono-Regular` kicker (22px, ≤ 26 chars, x=1080, anchor="ls")
+            (84px vertical breathing gap)
+y = 352  ── Top edge of full-width 1640px primary frame
+...
+y = B    ── Bottom edge of last frame
+y = B+42 ── Figure caption baseline (`DMMono-Regular`, 21px, anchor="ls")
+y = B+92 ── Clean bottom canvas edge (50px bottom air; NO cramped extra rail by default)
+```
+
+### Inside-Frame Composition Rules
+- **No Double Mastheads**: The panel already has a display title at `y=268`. Inside the specimen frame, show **actual content** (UI, document layout, diagram, or terminal/code preview)—never a second giant poster headline or self-congratulatory slogan cards.
+- **Generous Internal Padding**: Keep at least `7–8%` margin between frame borders and inner text/diagrams, and limit vertical stacking inside any single frame to **3 clear visual groups** so nothing feels squeezed.
+
+---
+
+## 2. Same-Polarity Surface Harmony & 5% Accent
 
 | Role | Dark Asset (`*-dark.svg` / `poster-*.png`) | Light Asset (`*-light.svg` / `poster-*-light.png`) |
 | :--- | :--- | :--- |
 | Outer canvas | **Transparent (`rgba(0,0,0,0)`)** | **Transparent (`rgba(0,0,0,0)`)** |
-| Primary stage fill | `#0f141c` – `#121820` | `#f6f8fa` – `#ffffff` |
-| Elevated card fill | `#151c26` | `#ffffff` / `#f0f3f6` |
-| Hairline / frame (`1px`) | `#303943` / `#424a54` | `#d0d7de` / `#b7bec6` |
+| Primary stage fill | `#0f141c` – `#121820` | `#f7f9fc` – `#ffffff` |
+| Elevated card fill | `#151c26` | `#ffffff` / `#eef2f7` |
+| Hairline / frame (`1px`) | `#303943` / `#3d4652` | `#d0d7de` / `#b7bec6` |
 | Primary ink | `#e6edf3` | `#1f2328` |
 | Secondary / muted ink | `#8b949e` | `#57606a` |
-| **5% Project Accent** | Bright, readable project hue (e.g. `#e0a96d` warm amber, `#5eead4` mint, `#79c0ff` sky) | Rich, deeper counterpart (e.g. `#9a6700` amber, `#0f766e` forest, `#0969da` blue) |
-
-### Handling Opposite-Polarity Source Material
-- **Never** place raw `#ffffff` paper slabs directly inside a Dark Mode panel, or raw `#000000` slabs directly inside a Light Mode panel, and **never** build half-dark / half-light split-screen collages.
-- For diagrams/specimens: render native dark and light variants.
-- For monochrome white-paper documents (e.g., LaTeX interior pages): either compile a dark-proof edition or remap grayscale luminance via `tint_monochrome_surface(img, light=False)` in `scripts/editorial_panel.py` so paper maps to `#111720` and ink maps to `#e6edf3`.
+| **5% Project Accent** | Readable bright hue on dark (e.g. `#e0a96d`, `#5eead4`, `#79c0ff`) | Deeper counterpart on light (e.g. `#9a6700`, `#0f766e`, `#0969da`) |
 
 ---
 
-## 2. Transparent Magazine Exhibition Panels (`scripts/editorial_panel.py`)
+## 3. Approved Panel Layouts
 
-Canvas is fixed at **`WIDTH = 1800`**, **`MARGIN = 80`**, **`INNER_WIDTH = 1640`**.
-
-### Approved High-Impact Layouts (Monumental Scale)
-1. **Layout A — Single Monolith (`height ≈ 1340–1420`, inspired by `educanvas`)**:
-   - Top rail (`y=35`, rule `y=86`) + Masthead (`y=108..340`)
-   - **Single full-width hero frame**: `(80, 360, 1640, 820..880)` (`HERO_RADIUS = 14`, `cut = 0`)
-   - Figure caption (`y = 360 + h + 24`) + optional 4-dot `timeline_rail` (first dot highlighted in `accent`).
-2. **Layout B — Full-Width Hero + Asymmetric Detail Split (`height ≈ 1500–1560`, inspired by `sophon-poster-home`)**:
-   - Top rail (`y=35`, rule `y=86`) + Masthead (`y=108..340`)
-   - **Full-width hero frame**: `(80, 360, 1640, 640..680)` (`HERO_RADIUS = 14`, `cut = 0`)
-   - **Asymmetric supporting row** (`28px` gap):
-     - Left compact detail: `(80, y2, 532, 330..360)` (`DETAIL_RADIUS = 10`, `cut = 20`)
-     - Right wide detail: `(640, y2, 1080, 330..360)` (`DETAIL_RADIUS = 10`, `cut = 24`)
-   - Captions + `timeline_rail`.
-
-### Banned Layouts
-- **No 3-across portrait thumbnails**: `528px` wide A4/mobile columns shrink to `246px` on GitHub and become unreadable postage stamps. Crop/compose a `1640px`-wide macro spread instead.
-- **No window-in-window nesting**: Do not draw fake browser chrome containing tiny sub-posters.
+1. **Layout A — Single Full-Width Stage (`height = 1230–1290`)**:
+   - Masthead (`baseline_y = 268`) → Single `1640 × 780..840` frame at `(80, 352)` → Caption at `B + 42` → Canvas ends at `B + 92`.
+2. **Layout B — Full-Width Hero + Asymmetric Detail Pair (`height = 1480–1520`)**:
+   - Masthead (`baseline_y = 268`) → Full-width hero `(80, 352, 1640, 650)` → `34px` gap → Left detail `(80, 1036, 532, 350)` (`cut=20`) + Right detail `(640, 1036, 1080, 350)` (`cut=24`) → Captions at `y = 1428` → Canvas ends at `y = 1480`.
+3. **Optional Execution Trace Rail**:
+   - Only add `timeline_rail()` when illustrating an actual runtime sequence (e.g., `plan → tool_call → reflect → final`), and leave **at least `96px`** between the figure caption baseline and the rail line.
 
 ---
 
-## 3. Transparent Hero SVG Spec (`hero-dark.svg` & `hero-light.svg`)
+## 4. Transparent Hero SVG (`hero-dark.svg` & `hero-light.svg`)
 
-- **Dimensions**: `viewBox="0 0 840 188" width="840" height="188"`.
-- **Transparent Root**: Do **not** draw an opaque `<rect width="840" height="188" fill="..."/>`. Use only a soft radial `<ellipse>` glow (`opacity="0.06"`) that fades to `stop-opacity="0"` well inside the edges, so the SVG blends into `#0d1117`, `#22272e`, `#ffffff`, and any IDE viewer with zero seam.
-- **Typography & 5% Accent**:
-  - Top & bottom calibrated hairlines (`x1="48" x2="792"`).
-  - Uppercase monospace eyebrow (`10.5px`, `letter-spacing="2.2"`) flanked by a subtle `accent` diamond/dot marker.
-  - Monumental title (`y="106"`, `44–48px`): italic serif + `/` (tinted with `accent` at `0.75` opacity) + bold sans-serif.
-  - Calm 1-line subtitle (`y="140"`, `14px`, secondary ink).
+- `viewBox="0 0 840 184" width="840" height="184"`, **transparent root** (soft centered `<ellipse>` glow only).
+- Top & bottom calibrated hairlines (`x1="48" x2="792"`), 5% accent diamond markers flanking a short uppercase eyebrow (`≤ 22` chars), `44–46px` italic serif + `/` + bold sans title, and a plain, buzzword-free 1-line subtitle (`14px`).

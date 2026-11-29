@@ -13,7 +13,7 @@ Use when visitors want to **see real outputs first** and install/run in one comm
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg">
-    <img src="./assets/readme/hero-light.svg" width="100%" alt="<Project> — <One-line visual and functional summary>">
+    <img src="./assets/readme/hero-light.svg" width="100%" alt="<Project>: <One-line visual and functional summary>">
   </picture>
 </p>
 

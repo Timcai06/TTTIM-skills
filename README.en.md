@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg?v=4d514505">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg?v=2e94f677">
-    <img src="./assets/readme/hero-light.svg?v=2e94f677" width="100%" alt="TTTIM / skills — Publication-grade design and document workflows for AI coding agents">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg?v=ac4d3b85">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg?v=d0737b89">
+    <img src="./assets/readme/hero-light.svg?v=d0737b89" width="100%" alt="TTTIM / skills: Reusable PDF report and GitHub README workflows for coding agents">
   </picture>
 </p>
 
@@ -17,32 +17,32 @@
 </p>
 
 <p align="center">
-  <b>Reusable design systems, deterministic layout scripts, and visual QA loops packaged as AI Agent skills.</b><br>
-  <sub>Built on the open Agent Skills specification—install in one command across Claude Code, Antigravity / Gemini, Codex, and Cursor.</sub>
+  <b>My personal collection of reusable AI Agent skills.</b><br>
+  <sub>Layout scripts, open-source fonts, and verification checks for executive PDFs and GitHub READMEs, maintained in one repo for Claude Code, Gemini, Codex, and Cursor.</sub>
 </p>
 
 <p align="center">
   <a href="#showcase"><kbd>Showcase ↓</kbd></a>
   <a href="#quickstart"><kbd>Quick install ↓</kbd></a>
   <a href="#catalog"><kbd>Catalog ↓</kbd></a>
-  <a href="./AGENTS.md"><kbd>Authoring guide ↗</kbd></a>
+  <a href="./AGENTS.md"><kbd>AGENTS.md ↗</kbd></a>
 </p>
 
 <br>
 
-<h1 id="showcase" align="center"><sub><samp>01</samp></sub><br>Selected skills<br><sub>Visual proof &amp; outputs</sub></h1>
+<h1 id="showcase" align="center"><sub><samp>01</samp></sub><br>Selected skills<br><sub>Sample outputs</sub></h1>
 
 <p align="center">
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=1b7e0f98">
-      <img src="./assets/readme/poster-monopdf.png?v=f10006e9" width="100%" alt="TTT-MonoPDF-skill compiled specimen: pure black cover page, flat monochrome TikZ diagram, and three-line executive table">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=0673444d">
+      <img src="./assets/readme/poster-monopdf.png?v=2db23e6d" width="100%" alt="TTT-MonoPDF-skill specimen: cover metrics, flat TikZ routing diagram, and three-line benchmark table">
     </picture>
   </a>
 </p>
 <p align="center">
-  <sub><b>Swiss-Editorial Monochrome PDFs</b> — Pure black cover, grayscale typographic hierarchy, flat TikZ diagrams, and page-by-page visual QA.</sub><br>
-  <a href="./skills/TTT-MonoPDF-skill/SKILL.md"><kbd>Explore TTT-MonoPDF-skill ↗</kbd></a>
+  <sub><b>Monochrome Executive PDFs</b>: Compiles Chinese and English reports in XeLaTeX with flat TikZ diagrams, three-line tables, and page-by-page image checks.</sub><br>
+  <a href="./skills/TTT-MonoPDF-skill/SKILL.md"><kbd>View TTT-MonoPDF-skill ↗</kbd></a>
 </p>
 
 <br>
@@ -50,22 +50,22 @@
 <p align="center">
   <a href="./skills/TTT-Readme-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=ec1de657">
-      <img src="./assets/readme/poster-readme.png?v=98a0e715" width="100%" alt="TTT-Readme-skill visual system: native GitHub dark and light canvas adaptation, transparent RGBA exhibition panels, and minimal flow rules">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=b67b7ff9">
+      <img src="./assets/readme/poster-readme.png?v=08152d29" width="100%" alt="TTT-Readme-skill specimen: sample repository page with transparent hero, three-node flow diagram, and quick-start commands">
     </picture>
   </a>
 </p>
 <p align="center">
-  <sub><b>Monograph-Grade GitHub READMEs</b> — Bundled SIL OFL display typefaces, transparent exhibition panel composer, and dual-theme visual verification.</sub><br>
-  <a href="./skills/TTT-Readme-skill/SKILL.md"><kbd>Explore TTT-Readme-skill ↗</kbd></a>
+  <sub><b>GitHub Repository READMEs</b>: Bundles display fonts, a transparent panel composer, and anti-AI-slop checks that match GitHub's dark and light backgrounds.</sub><br>
+  <a href="./skills/TTT-Readme-skill/SKILL.md"><kbd>View TTT-Readme-skill ↗</kbd></a>
 </p>
 
 <br>
 
-<h1 id="quickstart" align="center"><sub><samp>02</samp></sub><br>Quick install<br><sub>One-line setup</sub></h1>
+<h1 id="quickstart" align="center"><sub><samp>02</samp></sub><br>Quick install<br><sub>One-command setup</sub></h1>
 
 ```sh
-# Install all skills globally across supported coding agents (recommended)
+# Install all skills globally across supported coding agents
 npx skills add Timcai06/TTTIM-skills -g
 
 # Or install a single skill
@@ -73,7 +73,7 @@ npx skills add Timcai06/TTTIM-skills --skill TTT-Readme-skill -g
 ```
 
 <details>
-<summary><kbd>More options</kbd> &nbsp;Claude Code plugin marketplace &amp; local symlink workflow</summary>
+<summary><kbd>More options</kbd> &nbsp;Claude Code plugin marketplace &amp; local symlinks</summary>
 
 ```sh
 # Add as a plugin marketplace inside Claude Code
@@ -90,18 +90,18 @@ cd TTTIM-skills && ./install.sh
 
 <h1 id="catalog" align="center"><sub><samp>03</samp></sub><br>Catalog<br><sub>Included skills</sub></h1>
 
-| Skill | Output &amp; Trigger Scope | Entrypoints |
+| Skill | What it does | Entrypoints |
 | :--- | :--- | :--- |
-| **TTT-MonoPDF-skill** | Compiles minimalist monochrome Chinese/English executive briefs, proposals, and architecture PDFs via XeLaTeX with mandatory visual QA | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md) · [Template](./skills/TTT-MonoPDF-skill/references/template.tex) |
-| **TTT-Readme-skill** | Crafts publication-grade bilingual GitHub READMEs with bundled OFL fonts, transparent exhibition panel scripts, and dark/light QA | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md) · [Panel Script](./skills/TTT-Readme-skill/scripts/editorial_panel.py) |
+| **TTT-MonoPDF-skill** | Generates monochrome Swiss-style Chinese and English executive briefs, proposals, and architecture PDFs via XeLaTeX with mandatory page raster checks | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md) · [Template](./skills/TTT-MonoPDF-skill/references/template.tex) |
+| **TTT-Readme-skill** | Designs and refactors bilingual GitHub READMEs using bundled OFL fonts, baseline-locked exhibition panels, and Humanizer copy validation | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md) · [Panel Script](./skills/TTT-Readme-skill/scripts/editorial_panel.py) |
 
 <br>
 
 <h1 id="notes" align="center"><sub><samp>04</samp></sub><br>Prerequisites &amp; notes<br><sub>Runtime requirements</sub></h1>
 
-- **PDF compilation**: **TTT-MonoPDF-skill** requires a local XeLaTeX distribution (MacTeX or TeX Live), Poppler (`pdftoppm`) for page inspection, and macOS system typefaces (PingFang SC and Helvetica Neue).
-- **Exhibition panel scripts**: **TTT-Readme-skill** uses Python 3 and Pillow to compose transparent exhibition panels and QA sheets; all three required SIL OFL display and editorial fonts are bundled directly inside the skill.
-- **Authoring & local sync**: The local symlink helper targets macOS and Linux environments; see the [Authoring Guide](./AGENTS.md) for naming conventions and the 5-step release checklist.
+- **PDF compilation**: **TTT-MonoPDF-skill** expects XeLaTeX (MacTeX or TeX Live), Poppler (`pdftoppm`), and macOS system fonts (PingFang SC and Helvetica Neue).
+- **Panel composer**: **TTT-Readme-skill** runs on Python 3 and Pillow. The three SIL OFL typefaces used by the panel generator are included inside the skill folder.
+- **Contributing**: The local symlink installer targets macOS and Linux. Directory layout and naming rules are documented in [AGENTS.md](./AGENTS.md).
 
 <hr>
-<p align="center"><sub>TTTIM-skills &nbsp;·&nbsp; <a href="./README.md">中文</a> &nbsp;·&nbsp; <a href="./AGENTS.md">Authoring Guide</a></sub></p>
+<p align="center"><sub>TTTIM-skills &nbsp;·&nbsp; <a href="./README.md">中文</a> &nbsp;·&nbsp; <a href="./AGENTS.md">AGENTS.md</a></sub></p>

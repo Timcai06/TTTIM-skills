@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Compose Swiss-editorial transparent exhibition panels (dark + light pairs) for GitHub READMEs.
 
-v3 Features:
-- 1800px transparent RGBA outer canvas + same-polarity internal stages (zero dark/light patch clashes).
-- Full-width 1640px hero scale with bundled SIL OFL fonts (BigShoulders-Bold, CrimsonPro-Italic, DMMono-Regular).
-- Restrained 5% project-adaptive accent support (rail ticks, active timeline dot, subtle callouts).
-- `tint_monochrome_surface()` helper to convert stark white monochrome proofs into harmonious dark-room slate proofs.
+v4 Features:
+- True typographic baseline positioning (`anchor="ls"` / `"rs"`) so left display titles and right pull-quotes lock onto the exact same horizontal baseline (`y = 268`).
+- 1800px transparent RGBA outer canvas + same-polarity internal stages + 5% project accent.
+- Clean vertical rhythm with generous breathing room and no cramped bottom caption sandwiches.
 """
 from __future__ import annotations
 
@@ -23,9 +22,11 @@ WIDTH = 1800
 MARGIN = 80
 INNER_WIDTH = WIDTH - 2 * MARGIN  # 1640
 DISPLAY_SIZE = 168
-CAPTION_SIZE = 23
+CAPTION_SIZE = 22
 HERO_RADIUS = 14
 DETAIL_RADIUS = 10
+MASTHEAD_BASELINE = 268
+HERO_TOP = 352
 
 
 def palette(
@@ -39,7 +40,7 @@ def palette(
             "muted": "#57606a",
             "rail": "#d0d7de",
             "frame": "#b7bec6",
-            "stage": "#f6f8fa",
+            "stage": "#f7f9fc",
             "card": "#ffffff",
             "accent": accent_light,
         }
@@ -48,8 +49,8 @@ def palette(
         "muted": "#8b949e",
         "rail": "#26303c",
         "frame": "#3d4652",
-        "stage": "#11161e",
-        "card": "#161d27",
+        "stage": "#10151d",
+        "card": "#151c26",
         "accent": accent_dark,
     }
 
@@ -67,7 +68,7 @@ def load_font(face: str, size: int) -> ImageFont.FreeTypeFont:
 def tint_monochrome_surface(
     img: Image.Image,
     light: bool = False,
-    dark_paper: tuple[int, int, int] = (17, 22, 30),
+    dark_paper: tuple[int, int, int] = (16, 21, 29),
     dark_ink: tuple[int, int, int] = (230, 237, 243),
     light_paper: tuple[int, int, int] = (247, 249, 252),
     light_ink: tuple[int, int, int] = (24, 29, 36),
@@ -78,14 +79,11 @@ def tint_monochrome_surface(
     ink = light_ink if light else dark_ink
     lut_r, lut_g, lut_b = [], [], []
     for v in range(256):
-        t = v / 255.0  # 0 = black ink, 1 = white paper
+        t = v / 255.0
         lut_r.append(round(ink[0] * (1.0 - t) + paper[0] * t))
         lut_g.append(round(ink[1] * (1.0 - t) + paper[1] * t))
         lut_b.append(round(ink[2] * (1.0 - t) + paper[2] * t))
-    r = gray.point(lut_r)
-    g = gray.point(lut_g)
-    b = gray.point(lut_b)
-    return Image.merge("RGB", (r, g, b))
+    return Image.merge("RGB", (gray.point(lut_r), gray.point(lut_g), gray.point(lut_b)))
 
 
 def draw_frame(
@@ -118,7 +116,7 @@ def draw_frame(
         return mask
 
     outer = silhouette(0)
-    inner = silhouette(3)  # 1px stroke at final resolution
+    inner = silhouette(3)
     alpha = outer.resize((width, height), Image.Resampling.LANCZOS)
     region = canvas.crop((x, y, x + width, y + height))
     region.putalpha(alpha)
@@ -130,7 +128,7 @@ def draw_frame(
 
 
 class EditorialPanel:
-    """Builder for a 1800px-wide transparent magazine exhibition panel with 5% accent support."""
+    """Baseline-locked builder for a 1800px-wide transparent magazine exhibition panel."""
 
     def __init__(
         self,
@@ -152,23 +150,26 @@ class EditorialPanel:
         face: str = "mono",
         color: str | None = None,
         align: str = "left",
+        baseline: bool = True,
     ) -> None:
         f = load_font(face, size)
         fill = self.colors.get(color, color) if color else self.colors["ink"]
-        x, y = xy
-        if align == "right":
-            x -= f.getlength(value)
-        elif align == "center":
-            x -= f.getlength(value) / 2
-        self.draw.text((x, y), value, font=f, fill=fill)
+        if baseline:
+            anchor = {"left": "ls", "center": "ms", "right": "rs"}[align]
+            self.draw.text(xy, value, font=f, fill=fill, anchor=anchor)
+        else:
+            x, y = xy
+            if align == "right":
+                x -= f.getlength(value)
+            elif align == "center":
+                x -= f.getlength(value) / 2
+            self.draw.text((x, y), value, font=f, fill=fill)
 
-    def rail_header(self, left: str, right: str, y: int = 35, rule_y: int = 86) -> None:
-        # Subtle 5% accent square indicator before left index label
-        self.draw.rectangle((MARGIN, y + 7, MARGIN + 10, y + 17), fill=self.colors["accent"])
-        self.text((MARGIN + 22, y), left, size=23, face="mono", color="muted")
-        self.text((WIDTH - MARGIN, y), right, size=23, face="mono", color="muted", align="right")
+    def rail_header(self, left: str, right: str, baseline_y: int = 62, rule_y: int = 86) -> None:
+        self.draw.rectangle((MARGIN, baseline_y - 14, MARGIN + 10, baseline_y - 4), fill=self.colors["accent"])
+        self.text((MARGIN + 22, baseline_y), left, size=22, face="mono", color="muted", baseline=True)
+        self.text((WIDTH - MARGIN, baseline_y), right, size=22, face="mono", color="muted", align="right", baseline=True)
         self.draw.line((MARGIN, rule_y, WIDTH - MARGIN, rule_y), fill=self.colors["rail"], width=2)
-        # Subtle 48px accent rule segment on the left of the rail
         self.draw.line((MARGIN, rule_y, MARGIN + 56, rule_y), fill=self.colors["accent"], width=2)
 
     def masthead(
@@ -176,26 +177,33 @@ class EditorialPanel:
         title: str,
         quote: str | None = None,
         kicker: str | None = None,
-        y: int = 108,
+        baseline_y: int = MASTHEAD_BASELINE,
         title_size: int = DISPLAY_SIZE,
-        title_leading: int = 160,
-        quote_x: int = 960,
-        quote_y: int | None = None,
-        quote_size: int = 52,
+        title_leading: int = 152,
+        quote_x: int = 1080,
+        quote_size: int = 56,
     ) -> None:
-        lines = title.split("\n")
-        for idx, line in enumerate(lines):
-            self.text((MARGIN - 5, y + idx * title_leading), line, size=title_size, face="display", color="ink")
+        """Lock both the left giant title and right quote+kicker block to `baseline_y`."""
+        t_lines = title.split("\n")
+        total_t = len(t_lines)
+        for idx, line in enumerate(t_lines):
+            by = baseline_y - (total_t - 1 - idx) * title_leading
+            self.text((MARGIN - 4, by), line, size=title_size, face="display", color="ink", baseline=True)
 
-        qy = quote_y if quote_y is not None else (y + 18)
+        right_cursor_y = baseline_y
+        if kicker:
+            k_lines = kicker.split("\n")
+            for idx in range(len(k_lines) - 1, -1, -1):
+                self.text((quote_x, right_cursor_y), k_lines[idx], size=22, face="mono", color="muted", baseline=True)
+                right_cursor_y -= 34
+            right_cursor_y -= 24  # crisp gap between quote baseline and kicker cap-height
+
         if quote:
             q_lines = quote.split("\n")
-            for idx, q_line in enumerate(q_lines):
-                self.text((quote_x, qy + idx * round(quote_size * 1.18)), q_line, size=quote_size, face="serif", color="ink")
-            qy += len(q_lines) * round(quote_size * 1.18) + 22
-        if kicker:
-            for idx, k_line in enumerate(kicker.split("\n")):
-                self.text((quote_x, qy + idx * 34), k_line, size=22, face="mono", color="muted")
+            step = round(quote_size * 1.15)
+            for idx in range(len(q_lines) - 1, -1, -1):
+                self.text((quote_x, right_cursor_y), q_lines[idx], size=quote_size, face="serif", color="ink", baseline=True)
+                right_cursor_y -= step
 
     def picture(
         self,
@@ -222,16 +230,18 @@ class EditorialPanel:
         draw_frame(self.canvas, box, radius=radius, cut=cut, color=self.colors["frame"])
 
     def caption(self, xy: tuple[float, float], value: str, size: int = 21, align: str = "left") -> None:
-        self.text(xy, value, size=size, face="mono", color="muted", align=align)
+        """Place figure caption on typographic baseline `xy[1]` (recommended: frame_bottom + 42)."""
+        self.text(xy, value, size=size, face="mono", color="muted", align=align, baseline=True)
 
     def timeline_rail(self, y: int, stages: list[str]) -> None:
+        """Optional bottom execution trace rail (leave >= 96px below caption baseline)."""
         self.draw.line((MARGIN, y, WIDTH - MARGIN, y), fill=self.colors["rail"], width=2)
         if not stages:
             return
         n = len(stages)
         if n == 1:
             self.draw.ellipse((MARGIN, y - 6, MARGIN + 12, y + 6), fill=self.colors["accent"])
-            self.caption((MARGIN, y + 24), stages[0], size=21)
+            self.caption((MARGIN, y + 40), stages[0], size=21)
             return
         last_w = load_font("mono", 21).getlength(stages[-1])
         end_x = round(WIDTH - MARGIN - max(last_w, 12))
@@ -241,7 +251,7 @@ class EditorialPanel:
             x = round(MARGIN + idx * step)
             dot_col = self.colors["accent"] if idx == 0 else self.colors["muted"]
             self.draw.ellipse((x, y - 6, x + 12, y + 6), fill=dot_col)
-            self.caption((x, y + 24), label, size=21)
+            self.caption((x, y + 40), label, size=21)
 
 
 def export_pair(
@@ -275,19 +285,18 @@ def build_from_spec(spec_path: Path) -> None:
         )
         if "rail_header" in spec:
             rh = spec["rail_header"]
-            panel.rail_header(rh["left"], rh["right"], y=rh.get("y", 35), rule_y=rh.get("rule_y", 86))
+            panel.rail_header(rh["left"], rh["right"], baseline_y=rh.get("baseline_y", 62), rule_y=rh.get("rule_y", 86))
         if "masthead" in spec:
             mh = spec["masthead"]
             panel.masthead(
                 title=mh["title"],
                 quote=mh.get("quote"),
                 kicker=mh.get("kicker"),
-                y=mh.get("y", 108),
+                baseline_y=mh.get("baseline_y", MASTHEAD_BASELINE),
                 title_size=mh.get("title_size", DISPLAY_SIZE),
-                title_leading=mh.get("title_leading", 160),
-                quote_x=mh.get("quote_x", 960),
-                quote_y=mh.get("quote_y"),
-                quote_size=mh.get("quote_size", 52),
+                title_leading=mh.get("title_leading", 152),
+                quote_x=mh.get("quote_x", 1080),
+                quote_size=mh.get("quote_size", 56),
             )
         for pic in spec.get("pictures", []):
             src_key = "src_light" if (light and "src_light" in pic) else "src"
@@ -320,7 +329,7 @@ def build_from_spec(spec_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Build dark/light editorial README panels from a JSON spec.")
+    parser = argparse.ArgumentParser(description="Build baseline-locked dark/light editorial README panels from a JSON spec.")
     parser.add_argument("spec", type=Path, help="Path to JSON panel specification.")
     args = parser.parse_args()
     build_from_spec(args.spec)
