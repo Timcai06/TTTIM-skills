@@ -35,13 +35,13 @@
 <p align="center">
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=37e8341c">
-      <img src="./assets/readme/poster-monopdf.png?v=65031abf" width="100%" alt="TTT-MonoPDF-skill specimen: cover metrics, flat TikZ routing diagram, and three-line benchmark table">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=1679fccc">
+      <img src="./assets/readme/poster-monopdf.png?v=cfb5ef52" width="100%" alt="TTT-MonoPDF-skill specimen: cover KPIs and flat TikZ routing paired with a 2x2 Python vector scientific figure and three-line table">
     </picture>
   </a>
 </p>
 <p align="center">
-  <sub><b>Monochrome Executive PDFs</b>: Compiles Chinese and English reports in XeLaTeX with flat TikZ diagrams, three-line tables, and page-by-page image checks.</sub><br>
+  <sub><b>Executive Briefs &amp; Scientific Figure PDFs</b>: Pairs XeLaTeX and TikZ topologies with Python 2×2 vector composite plots (Pareto frontiers, contour surfaces, ridgeline KDEs, and accounting-closed waterfalls).</sub><br>
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md"><kbd>View TTT-MonoPDF-skill ↗</kbd></a>
 </p>
 
@@ -104,14 +104,14 @@ cd TTTIM-skills && ./install.sh
 
 | Skill | What it does | Entrypoints |
 | :--- | :--- | :--- |
-| **TTT&#8209;MonoPDF&#8209;skill** | Generates monochrome Swiss-style Chinese and English executive briefs, proposals, and architecture PDFs via XeLaTeX with mandatory page raster checks | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[Template](./skills/TTT-MonoPDF-skill/references/template.tex) |
+| **TTT&#8209;MonoPDF&#8209;skill** | Compiles Swiss-style Chinese/English briefs, benchmark reports, and modeling papers via XeLaTeX with TikZ diagrams, Python vector scientific plots, and conservation checks | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[SciPlot](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
 | **TTT&#8209;Readme&#8209;skill** | Designs and refactors bilingual GitHub READMEs using bundled OFL fonts, `@2x` transparent browser spreads, and Humanizer copy validation | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[Scripts](./skills/TTT-Readme-skill/scripts/browser_stage.py) |
 
 <br>
 
 <h1 id="notes" align="center"><sub><samp>04</samp></sub><br>Prerequisites &amp; notes<br><sub>Runtime requirements</sub></h1>
 
-- **PDF compilation**: **TTT-MonoPDF-skill** expects XeLaTeX (MacTeX or TeX Live), Poppler (`pdftoppm`), and macOS system fonts (PingFang SC and Helvetica Neue).
+- **PDF &amp; scientific figures**: **TTT-MonoPDF-skill** expects XeLaTeX (MacTeX or TeX Live) and Poppler (`pdftoppm`); quantitative vector figures use Python 3 with NumPy, Matplotlib, and SciPy (or run directly via `uv run`).
 - **Panel composer**: **TTT-Readme-skill** runs on Python 3, Pillow, and local headless Chrome or Chromium for `@2x` transparent spread rendering. The three SIL OFL typefaces used by the spreads are bundled inside the skill folder.
 - **Contributing**: The local symlink installer targets macOS and Linux. Directory layout and naming rules are documented in [AGENTS.md](./AGENTS.md).
 

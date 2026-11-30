@@ -35,13 +35,13 @@
 <p align="center">
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=37e8341c">
-      <img src="./assets/readme/poster-monopdf.png?v=65031abf" width="100%" alt="TTT-MonoPDF-skill 编译样张：封面大字与三列指标、黑白扁平 TikZ 拓扑图及三线基准表">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=1679fccc">
+      <img src="./assets/readme/poster-monopdf.png?v=cfb5ef52" width="100%" alt="TTT-MonoPDF-skill 编译样张：封面指标与扁平 TikZ 路由图，配合 Python 导出的 2x2 科研矢量复合图与三线表">
     </picture>
   </a>
 </p>
 <p align="center">
-  <sub><b>瑞士编辑风中英文汇报 PDF</b>：用 XeLaTeX 编译封面、黑白矢量图与三线表，出稿前逐页转图检查版面。</sub><br>
+  <sub><b>瑞士编辑风报告与科研论文图表 PDF</b>：用 XeLaTeX 混排扁平 TikZ 架构图、Python 科研级 2×2 矢量复合图（帕累托前沿、响应等高面、核密度山脊与费用瀑布图）及三线表。</sub><br>
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md"><kbd>查看 TTT-MonoPDF-skill ↗</kbd></a>
 </p>
 
@@ -104,14 +104,14 @@ cd TTTIM-skills && ./install.sh
 
 | 技能 | 做什么 | 入口 |
 | :--- | :--- | :--- |
-| **TTT&#8209;MonoPDF&#8209;skill** | 用 XeLaTeX 生成黑白瑞士编辑风汇报方案、架构文档与报销汇总 PDF，包含双次编译与逐页转图自查步骤 | [技能说明](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[模板](./skills/TTT-MonoPDF-skill/references/template.tex) |
+| **TTT&#8209;MonoPDF&#8209;skill** | 用 XeLaTeX 编译瑞士编辑风汇报、白皮书与建模报告 PDF，内置扁平 TikZ 架构图、Python 科研论文矢量复合图脚本与算术守恒校验 | [技能说明](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[绘图](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
 | **TTT&#8209;Readme&#8209;skill** | 为 GitHub 仓库或个人主页编写中英双语 README，内置开源展示字体、透明画布渲染引擎与去 AI 味校验工具 | [技能说明](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[脚本](./skills/TTT-Readme-skill/scripts/browser_stage.py) |
 
 <br>
 
 <h1 id="notes" align="center"><sub><samp>04</samp></sub><br>运行前提与说明<br><sub>Prerequisites &amp; notes</sub></h1>
 
-- **PDF 编译环境**：使用 **TTT-MonoPDF-skill** 需要本机装好 XeLaTeX（MacTeX 或 TeX Live）、Poppler（提供 `pdftoppm`）以及 macOS 系统自带的 PingFang SC 和 Helvetica Neue 字体。
+- **PDF 与科研绘图环境**：使用 **TTT-MonoPDF-skill** 需要本机装好 XeLaTeX（MacTeX 或 TeX Live）与 Poppler（提供 `pdftoppm`）；生成定量科研矢量图依赖 Python 3 与 NumPy、Matplotlib、SciPy（也可直接用 `uv run` 自动拉取运行）。
 - **展板渲染环境**：**TTT-Readme-skill** 的展板合成与检查脚本基于 Python 3、Pillow 及本机 Chrome / Chromium 无头渲染运行；所需的 3 款 SIL OFL 开源字体已经放在技能目录内，不需要另外安装。
 - **新增与修改**：本机同步脚本面向 macOS 和 Linux；往仓库里增改技能的目录约定见 [开发规范](./AGENTS.md)。
 
