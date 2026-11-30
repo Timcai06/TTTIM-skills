@@ -35,8 +35,8 @@
 <p align="center">
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=0673444d">
-      <img src="./assets/readme/poster-monopdf.png?v=2db23e6d" width="100%" alt="TTT-MonoPDF-skill 编译样张：封面大字与三列指标、黑白扁平 TikZ 拓扑图及三线基准表">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=37e8341c">
+      <img src="./assets/readme/poster-monopdf.png?v=65031abf" width="100%" alt="TTT-MonoPDF-skill 编译样张：封面大字与三列指标、黑白扁平 TikZ 拓扑图及三线基准表">
     </picture>
   </a>
 </p>
@@ -50,15 +50,27 @@
 <p align="center">
   <a href="./skills/TTT-Readme-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=83894d45">
-      <img src="./assets/readme/poster-readme.png?v=e5ad7be7" width="100%" alt="TTT-Readme-skill 排版前后对比：脱敏前端仓库与 TTTIM-skills 重构前后的深浅主题页面对照">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=7d58f151">
+      <img src="./assets/readme/poster-readme.png?v=e92d927a" width="100%" alt="TTT-Readme-skill 重构前后对比：前端工作区原始协作说明与重构后双主题展示首页的中轴对照">
     </picture>
   </a>
 </p>
 <p align="center">
-  <sub><b>项目仓库 README 重构前后对比</b>：把面向内部维护者的长表格与目录树，整理成带透明头图、同色系双主题展板与平实文案的仓库首页。</sub><br>
+  <sub><b>项目仓库 README 重构前后对比</b>：把面向内部维护者的目录说明表，整理成带透明头图、同色系主舞台与平实文案的仓库首页。</sub><br>
   <a href="./skills/TTT-Readme-skill/SKILL.md"><kbd>查看 TTT-Readme-skill ↗</kbd></a>
 </p>
+
+<details>
+<summary><kbd>本仓自举对比</kbd> &nbsp;查看 <b>TTTIM-skills</b> 从初始纯文本版（<code>a0a1807</code>）到当前画册版的演进</summary>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-self-evolution-light.png?v=20339ca5">
+    <img src="./assets/readme/poster-self-evolution.png?v=60e1ce52" width="100%" alt="TTTIM-skills 仓库自身演进对比：初始纯文本表格与目录树重构为双主题透明头图与一行安装入口">
+  </picture>
+</p>
+
+</details>
 
 <br>
 
@@ -92,15 +104,15 @@ cd TTTIM-skills && ./install.sh
 
 | 技能 | 做什么 | 入口 |
 | :--- | :--- | :--- |
-| **TTT-MonoPDF-skill** | 用 XeLaTeX 生成黑白瑞士编辑风汇报方案、架构文档与报销汇总 PDF，包含双次编译与逐页转图自查步骤 | [技能说明](./skills/TTT-MonoPDF-skill/SKILL.md) · [LaTeX 模板](./skills/TTT-MonoPDF-skill/references/template.tex) |
-| **TTT-Readme-skill** | 为 GitHub 仓库或个人主页编写中英双语 README，内置开源展示字体、透明展板生成脚本与去 AI 味校验工具 | [技能说明](./skills/TTT-Readme-skill/SKILL.md) · [展板脚本](./skills/TTT-Readme-skill/scripts/editorial_panel.py) |
+| **TTT&#8209;MonoPDF&#8209;skill** | 用 XeLaTeX 生成黑白瑞士编辑风汇报方案、架构文档与报销汇总 PDF，包含双次编译与逐页转图自查步骤 | [技能说明](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[模板](./skills/TTT-MonoPDF-skill/references/template.tex) |
+| **TTT&#8209;Readme&#8209;skill** | 为 GitHub 仓库或个人主页编写中英双语 README，内置开源展示字体、透明画布渲染引擎与去 AI 味校验工具 | [技能说明](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[脚本](./skills/TTT-Readme-skill/scripts/browser_stage.py) |
 
 <br>
 
 <h1 id="notes" align="center"><sub><samp>04</samp></sub><br>运行前提与说明<br><sub>Prerequisites &amp; notes</sub></h1>
 
 - **PDF 编译环境**：使用 **TTT-MonoPDF-skill** 需要本机装好 XeLaTeX（MacTeX 或 TeX Live）、Poppler（提供 `pdftoppm`）以及 macOS 系统自带的 PingFang SC 和 Helvetica Neue 字体。
-- **展板脚本环境**：**TTT-Readme-skill** 的展板合成与检查脚本基于 Python 3 和 Pillow 运行；所需的 3 款 SIL OFL 开源字体已经放在技能目录内，不需要另外安装。
+- **展板渲染环境**：**TTT-Readme-skill** 的展板合成与检查脚本基于 Python 3、Pillow 及本机 Chrome / Chromium 无头渲染运行；所需的 3 款 SIL OFL 开源字体已经放在技能目录内，不需要另外安装。
 - **新增与修改**：本机同步脚本面向 macOS 和 Linux；往仓库里增改技能的目录约定见 [开发规范](./AGENTS.md)。
 
 <hr>

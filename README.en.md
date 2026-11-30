@@ -35,8 +35,8 @@
 <p align="center">
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=0673444d">
-      <img src="./assets/readme/poster-monopdf.png?v=2db23e6d" width="100%" alt="TTT-MonoPDF-skill specimen: cover metrics, flat TikZ routing diagram, and three-line benchmark table">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=37e8341c">
+      <img src="./assets/readme/poster-monopdf.png?v=65031abf" width="100%" alt="TTT-MonoPDF-skill specimen: cover metrics, flat TikZ routing diagram, and three-line benchmark table">
     </picture>
   </a>
 </p>
@@ -50,15 +50,27 @@
 <p align="center">
   <a href="./skills/TTT-Readme-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=83894d45">
-      <img src="./assets/readme/poster-readme.png?v=e5ad7be7" width="100%" alt="TTT-Readme-skill before-and-after comparison: real GitHub Markdown renders of a desensitized web monorepo and TTTIM-skills">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=7d58f151">
+      <img src="./assets/readme/poster-readme.png?v=e92d927a" width="100%" alt="TTT-Readme-skill before-and-after diptych: raw internal workspace notes refactored into a curated dual-theme homepage">
     </picture>
   </a>
 </p>
 <p align="center">
-  <sub><b>GitHub Repository README Refactoring</b>: Turns raw maintainer notes and directory trees into clear repository homepages with transparent headers, dual-theme panels, and plain copy.</sub><br>
+  <sub><b>GitHub Repository README Refactoring</b>: Turns raw maintainer notes and directory tables into clear repository homepages with transparent headers, dual-theme stages, and plain copy.</sub><br>
   <a href="./skills/TTT-Readme-skill/SKILL.md"><kbd>View TTT-Readme-skill ↗</kbd></a>
 </p>
+
+<details>
+<summary><kbd>Self-dogfooding</kbd> &nbsp;See how <b>TTTIM-skills</b> evolved from its initial commit (<code>a0a1807</code>)</summary>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-self-evolution-light.png?v=20339ca5">
+    <img src="./assets/readme/poster-self-evolution.png?v=60e1ce52" width="100%" alt="TTTIM-skills self-refactoring comparison: plain Markdown table and ASCII tree vs. dual-theme hero and one-line install">
+  </picture>
+</p>
+
+</details>
 
 <br>
 
@@ -92,15 +104,15 @@ cd TTTIM-skills && ./install.sh
 
 | Skill | What it does | Entrypoints |
 | :--- | :--- | :--- |
-| **TTT-MonoPDF-skill** | Generates monochrome Swiss-style Chinese and English executive briefs, proposals, and architecture PDFs via XeLaTeX with mandatory page raster checks | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md) · [Template](./skills/TTT-MonoPDF-skill/references/template.tex) |
-| **TTT-Readme-skill** | Designs and refactors bilingual GitHub READMEs using bundled OFL fonts, baseline-locked exhibition panels, and Humanizer copy validation | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md) · [Panel Script](./skills/TTT-Readme-skill/scripts/editorial_panel.py) |
+| **TTT&#8209;MonoPDF&#8209;skill** | Generates monochrome Swiss-style Chinese and English executive briefs, proposals, and architecture PDFs via XeLaTeX with mandatory page raster checks | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[Template](./skills/TTT-MonoPDF-skill/references/template.tex) |
+| **TTT&#8209;Readme&#8209;skill** | Designs and refactors bilingual GitHub READMEs using bundled OFL fonts, `@2x` transparent browser spreads, and Humanizer copy validation | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[Scripts](./skills/TTT-Readme-skill/scripts/browser_stage.py) |
 
 <br>
 
 <h1 id="notes" align="center"><sub><samp>04</samp></sub><br>Prerequisites &amp; notes<br><sub>Runtime requirements</sub></h1>
 
 - **PDF compilation**: **TTT-MonoPDF-skill** expects XeLaTeX (MacTeX or TeX Live), Poppler (`pdftoppm`), and macOS system fonts (PingFang SC and Helvetica Neue).
-- **Panel composer**: **TTT-Readme-skill** runs on Python 3 and Pillow. The three SIL OFL typefaces used by the panel generator are included inside the skill folder.
+- **Panel composer**: **TTT-Readme-skill** runs on Python 3, Pillow, and local headless Chrome or Chromium for `@2x` transparent spread rendering. The three SIL OFL typefaces used by the spreads are bundled inside the skill folder.
 - **Contributing**: The local symlink installer targets macOS and Linux. Directory layout and naming rules are documented in [AGENTS.md](./AGENTS.md).
 
 <hr>

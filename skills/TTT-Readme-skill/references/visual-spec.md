@@ -1,61 +1,63 @@
-# Visual, Baseline & Surface Specification (`TTT-Readme-skill`)
+# Visual, Materiality & Composition Specification (`TTT-Readme-skill` v5)
 
-## 1. Optical Baseline Grid (`scripts/editorial_panel.py`)
+## 1. Three Distinct Spread Archetypes (Never Repeat Consecutively)
 
-Never place poster typography by guessing top-left `(x, y)` offsets—different fonts have different internal ascender padding. Lock all elements to **typographic baselines (`anchor="ls"` / `"rs"`)** on the `1800px` canvas (`MARGIN = 80`, `INNER_WIDTH = 1640`):
+To avoid "script-generated template syndrome", assign **different** archetypes to consecutive showcase visuals on the same README:
 
-```text
-y = 62   ── Top rail baseline: [■ 01 / LABEL] (left, x=80) ........ [CATEGORY] (right, x=1720)
-y = 86   ── Top horizontal 2px rule (with 56px 5% accent lead on left)
-            (52px breathing air above display cap-height)
-y = 210  ── Right pull-quote baseline (`CrimsonPro-Italic`, 56px, 1 short line ≤ 5 words, x=1080)
-y = 268  ══ SHARED MASTHEAD BASELINE ═════════════════════════════════════════════════════════
-            Left: `BigShoulders-Bold` (168px, x=76, anchor="ls")
-            Right: `DMMono-Regular` kicker (22px, ≤ 26 chars, x=1080, anchor="ls")
-            (84px vertical breathing gap)
-y = 352  ── Top edge of full-width 1640px primary frame
-...
-y = B    ── Bottom edge of last frame
-y = B+42 ── Figure caption baseline (`DMMono-Regular`, 21px, anchor="ls")
-y = B+92 ── Clean bottom canvas edge (50px bottom air; NO cramped extra rail by default)
-```
+### Archetype I — Tactile Specimen Spread (`画册跨页 / 层叠实物展台`)
+- **Best for**: Document generators, compilers, reports, design systems, multi-view product outputs.
+- **Structure**: Open transparent canvas (`1800px` `@2x`, no outer wrapper box). Place a compact editorial index at top-left, then float **2 overlapping or asymmetric physical sheets** (`.sheet` recessed at back + `.sheet-front` elevated `16–24px` higher in front with layered ambient shadow and `1px` specular top rim).
+- **Scale rule**: Crop into the specimen (`1.2×–1.4×`) so actual body typography, charts, and tables are crisp at `880px` GitHub width without clicking to zoom.
 
-### Inside-Frame Composition Rules
-- **No Double Mastheads**: The panel already has a display title at `y=268`. Inside the specimen frame, show **actual content** (UI, document layout, diagram, or terminal/code preview)—never a second giant poster headline or self-congratulatory slogan cards.
-- **Generous Internal Padding**: Keep at least `7–8%` margin between frame borders and inner text/diagrams, and limit vertical stacking inside any single frame to **3 clear visual groups** so nothing feels squeezed.
+### Archetype II — Frameless Overlapping Loupe (`去壳局部特写对比`)
+- **Best for**: Before/After refactoring proof, UI/codebase upgrades, visual transformations.
+- **Structure**: Never put a full-page screenshot inside a GitHub chrome box inside another poster frame (Droste nesting). Instead:
+  - **Left (`Before`)**: Receding slice (`opacity: 0.78–0.84`, subtle `1px` hairline, no outer chrome) showing the raw starting state at readable close-up scale.
+  - **Right (`After`)**: Elevated foreground loupe (`z-index: 2`, overlapping `Before` horizontally by `36–56px` with a soft directional cast shadow) showcasing the focal redesigned surface at dramatic scale. Depth and overlap communicate `Before → After` without cartoon arrows or wrapper boxes.
+
+### Archetype III — Open-Canvas Topology (`开放画布无框结构图`)
+- **Best for**: Engines, protocols, routing pipelines, CLI workflows.
+- **Structure**: Draw nodes, hairlines, and typographic callouts directly on the transparent stage (`≥ 45%` open air) with zero outer card border.
 
 ---
 
-## 2. Same-Polarity Surface Harmony & 5% Accent
+## 2. 90/10 Canvas Discipline & Anti-Slop Rules
 
-| Role | Dark Asset (`*-dark.svg` / `poster-*.png`) | Light Asset (`*-light.svg` / `poster-*-light.png`) |
+1. **90% Visual / 10% Text**: Keep poster labels minimal—at most a short index tag (`01 / SPECIMEN`) and title anchor. Never add bottom walls of technical disclaimers.
+2. **Zero Construction Notes on Canvas**: Never print `DESENSITIZED`, `AUTHENTIC GITHUB RENDER`, `DUAL THEME`, `EXAMPLE`, `MOCKUP`, or `仅供示意` onto an image.
+3. **Optical Typography (`scripts/browser_stage.py`)**:
+   - Bundled SIL OFL fonts: `BigShoulders-Bold` (condensed display), `CrimsonPro-Italic` (editorial serif), `DMMono-Regular` (tabular index/metrics), paired with `Helvetica Neue` / `PingFang SC`.
+   - Use `font-feature-settings: "kern" 1, "liga" 1` and tight negative tracking (`-0.02em` to `-0.03em`) on large headlines, wide positive tracking (`+0.08em` to `+0.12em`) on `11–12px` uppercase mono indices.
+   - Align page-level headings and blocks along **2 shared vertical x-anchors** (`x = 40px` left margin and `x = 340px` or `860px` secondary anchor in `900px` `@2x` CSS space).
+
+---
+
+## 3. Same-Polarity Surface & Materiality Tokens
+
+| Token | Dark Spread (`poster-*.png`) | Light Spread (`poster-*-light.png`) |
 | :--- | :--- | :--- |
-| Outer canvas | **Transparent (`rgba(0,0,0,0)`)** | **Transparent (`rgba(0,0,0,0)`)** |
-| Primary stage fill | `#0f141c` – `#121820` | `#f7f9fc` – `#ffffff` |
-| Elevated card fill | `#151c26` | `#ffffff` / `#eef2f7` |
-| Hairline / frame (`1px`) | `#303943` / `#3d4652` | `#d0d7de` / `#b7bec6` |
-| Primary ink | `#e6edf3` | `#1f2328` |
-| Secondary / muted ink | `#8b949e` | `#57606a` |
-| **5% Project Accent** | Readable bright hue on dark (e.g. `#e0a96d`, `#5eead4`, `#79c0ff`) | Deeper counterpart on light (e.g. `#9a6700`, `#0f766e`, `#0969da`) |
-
----
-
-## 3. Approved Panel Layouts
-
-1. **Layout A — Single Full-Width Stage (`height = 1230–1290`)**:
-   - Masthead (`baseline_y = 268`) → Single `1640 × 780..840` frame at `(80, 352)` → Caption at `B + 42` → Canvas ends at `B + 92`.
-2. **Layout B — Full-Width Hero + Asymmetric Detail Pair (`height = 1480–1520`)**:
-   - Masthead (`baseline_y = 268`) → Full-width hero `(80, 352, 1640, 650)` → `34px` gap → Left detail `(80, 1036, 532, 350)` (`cut=20`) + Right detail `(640, 1036, 1080, 350)` (`cut=24`) → Captions at `y = 1428` → Canvas ends at `y = 1480`.
-3. **Layout C — Same-Polarity Before / After Comparison (`before_after_split()`)**:
-   - Use real browser-rendered HTML/UI captures (`fit="top"` so full page width is preserved without side cropping), never hand-drawn wireframe boxes.
-   - Render **both** Before and After in Dark mode (`#0d1117`) for the dark poster and **both** in Light mode (`#ffffff`) for the `-light` poster so surface polarity never clashes; scrub private brand/domain/email strings before capture.
-   - Asymmetric `640px` (`Before`, `dim_before=0.86`) + `44px` arrow gutter + `956px` (`After`, `cut=22`, 5% accent square lead) per row (`height = 600–660`), with `84px` vertical breathing gap when stacking two repository comparisons.
-4. **Optional Execution Trace Rail**:
-   - Only add `timeline_rail()` when illustrating an actual runtime sequence (e.g., `plan → tool_call → reflect → final`), and leave **at least `96px`** between the figure caption baseline and the rail line.
+| Outer canvas | `rgba(0, 0, 0, 0)` (transparent) | `rgba(0, 0, 0, 0)` (transparent) |
+| Back sheet (`--paper`) | `#121821` | `#f8fafc` |
+| Front elevated sheet (`--paper-front`) | `#161e29` | `#ffffff` |
+| Specular top rim (`--rim`) | `rgba(255, 255, 255, 0.09)` | `rgba(255, 255, 255, 0.92)` |
+| Sheet hairline (`--border`) | `rgba(255, 255, 255, 0.11)` | `rgba(24, 28, 32, 0.12)` |
+| Primary ink (`--ink`) | `#edf2f7` | `#181c20` |
+| Muted ink (`--muted`) | `#8b949e` | `#57606a` |
+| **5% Project Accent** | Bright on dark (`#e0a96d`, `#5eead4`, `#79c0ff`) | Deep on light (`#9a6700`, `#0f766e`, `#0969da`) |
 
 ---
 
 ## 4. Transparent Hero SVG (`hero-dark.svg` & `hero-light.svg`)
 
-- `viewBox="0 0 840 184" width="840" height="184"`, **transparent root** (soft centered `<ellipse>` glow only).
-- Top & bottom calibrated hairlines (`x1="48" x2="792"`), 5% accent diamond markers flanking a short uppercase eyebrow (`≤ 22` chars), `44–46px` italic serif + `/` + bold sans title, and a plain, buzzword-free 1-line subtitle (`14px`).
+- `viewBox="0 0 840 184" width="840" height="184"`, **transparent root** (soft centered `<ellipse>` glow only—no full-bleed `<rect>`).
+- Calibrated hairlines (`x1="48" x2="792"`), 5% accent marker flanking a short uppercase eyebrow (`≤ 22` chars), `44–46px` italic serif + `/` + bold sans title, and a plain 1-line subtitle (`14px`).
+
+---
+
+## 5. Pass 3 Blind Visual Critique Rubric (`880px` + `480px` Squint)
+
+When reviewing `page_dark_880.png`, `page_light_880.png`, `squint_dark_480.png`, and `squint_light_480.png` (ideally via an isolated read-only subagent with zero access to source code):
+1. **3-Second `480px` Squint Test**: At `480px` width, can you immediately name each spread's single visual hero, and are key headlines inside spreads still legible? (If reduced to unreadable ant-text, **fail → crop closer**.)
+2. **Zero Droste / Box Soup**: Count nested borders at any point. More than 2 concentric borders = **fail → strip outer wrapper or chrome**.
+3. **Varied Vertical Rhythm**: Summarize each section's silhouette in two words (e.g. *Overlapping Sheets*, *Offset Loupe*, *Terminal Block*, *Three-Line Index*). Consecutive identical silhouettes = **fail → change one archetype**.
+4. **Zero Meta-Noise**: Any self-congratulatory or construction label printed inside an image = **fail → delete**.

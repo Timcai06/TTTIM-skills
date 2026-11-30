@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from PIL import Image
 
@@ -28,6 +31,10 @@ ZH_AI_BUZZWORDS = re.compile(
 )
 BINARY_CLICHE_RE = re.compile(
     r"(not just\b.{1,40}\b(?:it'?s|but)\b|more than just\b|不仅.{1,30}更|不只.{1,30}而是)",
+    re.IGNORECASE,
+)
+META_NOISE_SVG_RE = re.compile(
+    r"(DESENSITIZED|AUTHENTIC\s+GITHUB|AUTHENTIC\s+RENDER|FOR\s+ILLUSTRATION|仅供示意|示例标题|占位图)",
     re.IGNORECASE,
 )
 
@@ -107,6 +114,10 @@ def check_asset_polarity_and_svg_copy(root: Path) -> list[str]:
                 issues.append(f"[{svg.name}:{lineno}] Humanizer: banned AI buzzword '{m.group(0)}' inside SVG.")
             for m in ZH_AI_BUZZWORDS.finditer(line):
                 issues.append(f"[{svg.name}:{lineno}] Humanizer: SVG 内含 AI 套话「{m.group(0)}」。")
+            for m in META_NOISE_SVG_RE.finditer(line):
+                issues.append(
+                    f"[{svg.name}:{lineno}] Canvas 90/10 rule: construction meta-note '{m.group(0)}' printed on SVG."
+                )
 
     for png in sorted(assets_dir.glob("*.png")):
         im = Image.open(png).convert("RGBA").resize((360, 260), Image.Resampling.BILINEAR)
@@ -172,7 +183,139 @@ def render_qa_previews(root: Path, out_dir: Path) -> list[Path]:
             sheet.convert("RGB").save(target, optimize=True)
             generated.append(target)
 
+    generated.extend(render_full_readme_pages(root, out_dir))
     return generated
+
+
+def _offline_badge_uri(url: str) -> str:
+    """Replace external shields.io URLs with local SVG data URIs so offline QA renders cleanly."""
+    m = re.search(r"img\.shields\.io/badge/([^?]+)", url)
+    raw = m.group(1) if m else "badge"
+    parts = [p.replace("_", " ") for p in raw.split("-") if p]
+    color = "#" + parts[-1] if (parts and re.fullmatch(r"[0-9a-fA-F]{6}", parts[-1])) else "#24292f"
+    text = " · ".join(parts[:-1]) if len(parts) > 1 else parts[0]
+    w = max(56, round(sum(11 if ord(c) > 127 else 6.6 for c in text)) + 16)
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20">'
+        f'<rect width="{w}" height="20" rx="2" fill="{color}"/>'
+        f'<text x="{w / 2:.1f}" y="14" fill="#fff" text-anchor="middle" '
+        f'font-family="Verdana,sans-serif" font-size="11">{text}</text></svg>'
+    )
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
+
+
+def render_full_readme_pages(root: Path, out_dir: Path) -> list[Path]:
+    """Render full-page GitHub Dark & Light READMEs (880px) + 480px 3-second squint thumbnails."""
+    pandoc = shutil.which("pandoc") or ("/opt/homebrew/bin/pandoc" if Path("/opt/homebrew/bin/pandoc").exists() else None)
+    chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    readme = root / "README.md"
+    if not pandoc or not Path(chrome).exists() or not readme.exists():
+        return []
+
+    md_raw = readme.read_text(encoding="utf-8")
+    outputs: list[Path] = []
+
+    for light, tag in [(False, "dark"), (True, "light")]:
+        # Resolve <picture> blocks deterministically for target theme and local file:// URIs
+        def _resolve_picture(match: re.Match[str]) -> str:
+            block = match.group(0)
+            scheme = "light" if light else "dark"
+            s_match = re.search(
+                rf'<source[^>]*prefers-color-scheme:\s*{scheme}[^>]*srcset="([^"?]+)[^"]*"',
+                block,
+            )
+            img_match = re.search(r'<img[^>]*src="([^"?]+)[^"]*"([^>]*)>', block)
+            chosen = s_match.group(1) if s_match else (img_match.group(1) if img_match else "")
+            rest = img_match.group(2) if img_match else ' width="100%"'
+            uri = (root / chosen).resolve().as_uri() if chosen.startswith("./") else chosen
+            return f'<img src="{uri}"{rest}>'
+
+        md_theme = re.sub(r"<picture>.*?</picture>", _resolve_picture, md_raw, flags=re.DOTALL)
+        md_theme = re.sub(
+            r'https://img\.shields\.io/badge/[^\s")>]+',
+            lambda m: _offline_badge_uri(m.group(0)),
+            md_theme,
+        )
+        proc = subprocess.run([pandoc, "-f", "gfm", "-t", "html"], input=md_theme.encode("utf-8"), capture_output=True, check=True)
+        body = proc.stdout.decode("utf-8")
+
+        bg = "#ffffff" if light else "#0d1117"
+        fg = "#1f2328" if light else "#e6edf3"
+        muted = "#59636e" if light else "#8b949e"
+        border = "#d1d9e0" if light else "#30363d"
+        subtle = "#f6f8fa" if light else "#161b22"
+        link = "#0969da" if light else "#58a6ff"
+
+        html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+* {{ box-sizing: border-box; }}
+html, body {{ margin: 0; padding: 0; width: 944px; background: {bg}; color: {fg};
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; -webkit-font-smoothing: antialiased; }}
+.markdown-body {{ width: 880px; margin: 0 auto; padding: 32px 0 48px; font-size: 15px; line-height: 1.6; }}
+.markdown-body h1 {{ font-size: 26px; padding-bottom: 10px; border-bottom: 1px solid {border}; margin: 24px 0 16px; }}
+.markdown-body p {{ margin: 0 0 14px; }}
+.markdown-body a {{ color: {link}; text-decoration: none; }}
+.markdown-body img {{ max-width: 100%; height: auto; }}
+.markdown-body pre {{ background: {subtle}; border: 1px solid {border}; border-radius: 6px; padding: 14px 16px; font-size: 13px; overflow: hidden; }}
+.markdown-body code, .markdown-body samp {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 86%; }}
+.markdown-body table {{ width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }}
+.markdown-body th, .markdown-body td {{ border: 1px solid {border}; padding: 8px 12px; }}
+.markdown-body th {{ background: {subtle}; }}
+.markdown-body kbd {{ display: inline-block; padding: 3px 7px; font: 11.5px ui-monospace, Menlo, monospace;
+  background: {subtle}; border: 1px solid {border}; border-radius: 5px; color: {fg}; }}
+.markdown-body sub {{ color: {muted}; font-size: 83%; }}
+.markdown-body hr {{ border: 0; border-top: 1px solid {border}; margin: 24px 0; }}
+.markdown-body details {{ border: 1px solid {border}; border-radius: 6px; padding: 8px 14px; margin: 12px 0; background: {subtle}; }}
+</style></head><body><article class="markdown-body" id="root">{body}</article></body></html>"""
+
+        with tempfile.TemporaryDirectory(prefix="ttt_qa_page_") as tmp_s:
+            tmp = Path(tmp_s)
+            prof = tmp / "prof"
+            prof.mkdir()
+            hfile = tmp / f"page_{tag}.html"
+            raw_png = tmp / f"raw_{tag}.png"
+            hfile.write_text(html, encoding="utf-8")
+            subprocess.run(
+                [
+                    chrome,
+                    "--headless=new",
+                    f"--user-data-dir={prof}",
+                    "--disable-gpu",
+                    "--no-sandbox",
+                    "--hide-scrollbars",
+                    "--window-size=944,3200",
+                    "--force-device-scale-factor=2",
+                    f"--screenshot={raw_png}",
+                    hfile.as_uri(),
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            im = Image.open(raw_png).convert("RGB")
+            # Trim excess solid background at bottom while keeping 64px clean margin
+            bg_rgb = (255, 255, 255) if light else (13, 17, 23)
+            w_px, h_px = im.size
+            # Ignore bottom 180px macOS headless frame strip
+            scan_bottom = h_px - 180
+            last_content_y = 400
+            for y in range(scan_bottom - 1, 200, -4):
+                row_diff = any(
+                    abs(im.getpixel((x, y))[0] - bg_rgb[0]) > 6
+                    or abs(im.getpixel((x, y))[1] - bg_rgb[1]) > 6
+                    or abs(im.getpixel((x, y))[2] - bg_rgb[2]) > 6
+                    for x in range(80, w_px - 80, 24)
+                )
+                if row_diff:
+                    last_content_y = min(scan_bottom, y + 96)
+                    break
+            cropped = im.crop((0, 0, w_px, last_content_y))
+            p880 = out_dir / f"page_{tag}_880.png"
+            cropped.resize((944, round(last_content_y * (944 / w_px))), Image.Resampling.LANCZOS).save(p880, optimize=True)
+            p480 = out_dir / f"squint_{tag}_480.png"
+            cropped.resize((480, round(last_content_y * (480 / w_px))), Image.Resampling.LANCZOS).save(p480, optimize=True)
+            outputs.extend([p880, p480])
+
+    return outputs
 
 
 def main() -> int:
