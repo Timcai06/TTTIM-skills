@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 296" width="840" height="296" role="img">
+  <title>TTTIM-skills: distribution and the two build paths</title>
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="rgba(24, 28, 32, 0.24)"/>
+    </marker>
+    <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#9a6700"/>
+    </marker>
+  </defs>
+  <text x="20" y="18" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" font-weight="400" fill="#9a6700">SOURCE  /  01</text>
+  <text x="20" y="48" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="28" font-weight="650" fill="#181c20">TTTIM-skills</text>
+  <text x="20" y="68" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" font-weight="400" fill="#4b5563">AGENTS.md  +  .claude-plugin/marketplace.json</text>
+  <text x="20" y="89" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" font-weight="400" fill="#4b5563">Install: npx skills  /  ./install.sh</text>
+  <path d="M374.0,58.0 L573.0,58.0" fill="none" stroke="rgba(24, 28, 32, 0.24)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M573.0,20.0 L573.0,89.0" fill="none" stroke="rgba(24, 28, 32, 0.24)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M573.0,20.0 L606.0,20.0" fill="none" stroke="rgba(24, 28, 32, 0.24)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-ink)"/>
+  <text x="618" y="24" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="14" font-weight="550" fill="#181c20">Claude Code</text>
+  <path d="M573.0,43.0 L606.0,43.0" fill="none" stroke="rgba(24, 28, 32, 0.24)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-ink)"/>
+  <text x="618" y="47" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="14" font-weight="550" fill="#181c20">Antigravity / Gemini</text>
+  <path d="M573.0,66.0 L606.0,66.0" fill="none" stroke="rgba(24, 28, 32, 0.24)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-ink)"/>
+  <text x="618" y="70" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="14" font-weight="550" fill="#181c20">Codex</text>
+  <path d="M573.0,89.0 L606.0,89.0" fill="none" stroke="rgba(24, 28, 32, 0.24)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-ink)"/>
+  <text x="618" y="93" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="14" font-weight="550" fill="#181c20">Cursor</text>
+  <path d="M30.0,99.0 L30.0,116.0 L448.0,116.0 L448.0,136.0" fill="none" stroke="rgba(24, 28, 32, 0.24)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30.0,116.0 L30.0,136.0" fill="none" stroke="rgba(24, 28, 32, 0.24)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="20" y="158" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="19" font-weight="650" fill="#181c20">skills/TTT-MonoPDF-skill</text>
+  <path d="M20.0,169.0 L402.0,169.0" fill="none" stroke="rgba(24, 28, 32, 0.24)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="20" y="191" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" font-weight="400" fill="#9a6700">READ</text>
+  <text x="74" y="191" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="13" font-weight="400" fill="#181c20">SKILL.md + references/template.tex</text>
+  <text x="20" y="219" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" font-weight="400" fill="#9a6700">PLOT</text>
+  <text x="74" y="219" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="13" font-weight="400" fill="#181c20">scripts/sci_plot.py</text>
+  <text x="20" y="238" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" font-weight="400" fill="#9a6700"></text>
+  <text x="74" y="238" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="12" font-weight="400" fill="#4b5563">1:1 mm vector .pdf · 1:5 contours · .evidence.json</text>
+  <text x="20" y="266" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" font-weight="400" fill="#9a6700">CHECK</text>
+  <text x="74" y="266" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="13" font-weight="400" fill="#181c20">XeLaTeX ×2 → pdftoppm page QA</text>
+  <text x="438" y="158" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="19" font-weight="650" fill="#181c20">skills/TTT-Readme-skill</text>
+  <path d="M438.0,169.0 L820.0,169.0" fill="none" stroke="rgba(24, 28, 32, 0.24)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="438" y="191" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" font-weight="400" fill="#9a6700">READ</text>
+  <text x="492" y="191" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="13" font-weight="400" fill="#181c20">SKILL.md + repository inspection</text>
+  <text x="438" y="219" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" font-weight="400" fill="#9a6700">DRAW</text>
+  <text x="492" y="219" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="13" font-weight="400" fill="#181c20">arch_diagram.py + browser_stage.py</text>
+  <text x="438" y="238" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" font-weight="400" fill="#9a6700"></text>
+  <text x="492" y="238" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="12" font-weight="400" fill="#4b5563">@2x transparent RGBA spreads · OFL fonts</text>
+  <text x="438" y="266" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" font-weight="400" fill="#9a6700">CHECK</text>
+  <text x="492" y="266" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="13" font-weight="400" fill="#181c20">verify_readme.py</text>
+  <text x="438" y="285" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" font-weight="400" fill="#9a6700"></text>
+  <text x="492" y="285" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif' font-size="12" font-weight="400" fill="#4b5563">Humanizer · polarity · 480px squint QA</text>
+</svg>

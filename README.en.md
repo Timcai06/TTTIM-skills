@@ -23,6 +23,7 @@
 
 <p align="center">
   <a href="#showcase"><kbd>Showcase ↓</kbd></a>
+  <a href="#architecture"><kbd>Architecture ↓</kbd></a>
   <a href="#quickstart"><kbd>Quick install ↓</kbd></a>
   <a href="#catalog"><kbd>Catalog ↓</kbd></a>
   <a href="./AGENTS.md"><kbd>AGENTS.md ↗</kbd></a>
@@ -35,13 +36,13 @@
 <p align="center">
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=1679fccc">
-      <img src="./assets/readme/poster-monopdf.png?v=cfb5ef52" width="100%" alt="TTT-MonoPDF-skill specimen: cover KPIs and flat TikZ routing paired with a 2x2 Python vector scientific figure and three-line table">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=2eaf30a6">
+      <img src="./assets/readme/poster-monopdf.png?v=45b281b2" width="100%" alt="TTT-MonoPDF-skill specimen: cover KPIs and flat TikZ routing paired with a 2x2 Python vector scientific figure and three-line table">
     </picture>
   </a>
 </p>
 <p align="center">
-  <sub><b>Executive Briefs &amp; Scientific Figure PDFs</b>: Pairs XeLaTeX and TikZ topologies with Python 2×2 vector composite plots (Pareto frontiers, contour surfaces, ridgeline KDEs, and accounting-closed waterfalls).</sub><br>
+  <sub><b>Routing cost and latency, in two pages.</b> The left sheet maps the fast and slow paths in TikZ. The right prints the Python vector figures at 1:1 mm scale. In panel b, the 1:5 topographic contours mark every fifth level in bold; short ticks point toward lower cost. The figures use illustrative data.</sub><br>
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md"><kbd>View TTT-MonoPDF-skill ↗</kbd></a>
 </p>
 
@@ -60,7 +61,7 @@
   <a href="./skills/TTT-Readme-skill/SKILL.md"><kbd>View TTT-Readme-skill ↗</kbd></a>
 </p>
 
-<details>
+<details open>
 <summary><kbd>Self-dogfooding</kbd> &nbsp;See how <b>TTTIM-skills</b> evolved from its initial commit (<code>a0a1807</code>)</summary>
 
 <p align="center">
@@ -74,7 +75,39 @@
 
 <br>
 
-<h1 id="quickstart" align="center"><sub><samp>02</samp></sub><br>Quick install<br><sub>One-command setup</sub></h1>
+<h1 id="architecture" align="center"><sub><samp>02</samp></sub><br>Architecture &amp; layout<br><sub>Source and build paths</sub></h1>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=bc1b7cbe">
+    <img src="./assets/readme/arch-light.svg?v=724ad131" width="100%" alt="Four agent runtimes share one source. MonoPDF builds and checks PDF pages; Readme renders spreads and checks the repository homepage.">
+  </picture>
+</p>
+
+```text
+TTTIM-skills/
+├── AGENTS.md                          # Contributor rules; CLAUDE.md links here
+├── .claude-plugin/marketplace.json    # Claude Code plugin and skill list
+├── install.sh                         # Link skills into local agent directories
+├── assets/readme/                     # Headers, specimens and architecture SVGs
+└── skills/
+    ├── TTT-MonoPDF-skill/
+    │   ├── SKILL.md                   # Steps from data to report
+    │   ├── references/template.tex    # Bilingual report template
+    │   ├── references/scientific-figures.md  # Figure sizes, contours and checks
+    │   └── scripts/sci_plot.py        # Export vectors, previews and evidence files
+    └── TTT-Readme-skill/
+        ├── SKILL.md                   # Choose what to show from the repository
+        ├── references/                # Page structures, layouts and copy rules
+        ├── assets/fonts/              # Display fonts and their OFL licenses
+        └── scripts/
+            ├── arch_diagram.py        # Draw architecture SVGs for both themes
+            ├── browser_stage.py       # Composite transparent spreads in Chromium
+            ├── editorial_panel.py     # Lay out panels in Pillow without a browser
+            └── verify_readme.py       # Check links, copy and dark/light previews
+```
+
+<h1 id="quickstart" align="center"><sub><samp>03</samp></sub><br>Quick install<br><sub>One-command setup</sub></h1>
 
 ```sh
 # Install all skills globally across supported coding agents
@@ -100,7 +133,7 @@ cd TTTIM-skills && ./install.sh
 
 <br>
 
-<h1 id="catalog" align="center"><sub><samp>03</samp></sub><br>Catalog<br><sub>Included skills</sub></h1>
+<h1 id="catalog" align="center"><sub><samp>04</samp></sub><br>Catalog<br><sub>Included skills</sub></h1>
 
 | Skill | What it does | Entrypoints |
 | :--- | :--- | :--- |
@@ -109,7 +142,7 @@ cd TTTIM-skills && ./install.sh
 
 <br>
 
-<h1 id="notes" align="center"><sub><samp>04</samp></sub><br>Prerequisites &amp; notes<br><sub>Runtime requirements</sub></h1>
+<h1 id="notes" align="center"><sub><samp>05</samp></sub><br>Prerequisites &amp; notes<br><sub>Runtime requirements</sub></h1>
 
 - **PDF &amp; scientific figures**: **TTT-MonoPDF-skill** expects XeLaTeX (MacTeX or TeX Live) and Poppler (`pdftoppm`); quantitative vector figures use Python 3 with NumPy, Matplotlib, and SciPy (or run directly via `uv run`).
 - **Panel composer**: **TTT-Readme-skill** runs on Python 3, Pillow, and local headless Chrome or Chromium for `@2x` transparent spread rendering. The three SIL OFL typefaces used by the spreads are bundled inside the skill folder.

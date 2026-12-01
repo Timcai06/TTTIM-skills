@@ -23,6 +23,7 @@
 
 <p align="center">
   <a href="#showcase"><kbd>效果预览 ↓</kbd></a>
+  <a href="#architecture"><kbd>仓库架构 ↓</kbd></a>
   <a href="#quickstart"><kbd>快速安装 ↓</kbd></a>
   <a href="#catalog"><kbd>技能目录 ↓</kbd></a>
   <a href="./AGENTS.md"><kbd>开发规范 ↗</kbd></a>
@@ -35,13 +36,13 @@
 <p align="center">
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=1679fccc">
-      <img src="./assets/readme/poster-monopdf.png?v=cfb5ef52" width="100%" alt="TTT-MonoPDF-skill 编译样张：封面指标与扁平 TikZ 路由图，配合 Python 导出的 2x2 科研矢量复合图与三线表">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=2eaf30a6">
+      <img src="./assets/readme/poster-monopdf.png?v=45b281b2" width="100%" alt="TTT-MonoPDF-skill 编译样张：封面指标与扁平 TikZ 路由图，配合 Python 导出的 2x2 科研矢量复合图与三线表">
     </picture>
   </a>
 </p>
 <p align="center">
-  <sub><b>瑞士编辑风报告与科研论文图表 PDF</b>：用 XeLaTeX 混排扁平 TikZ 架构图、Python 科研级 2×2 矢量复合图（帕累托前沿、响应等高面、核密度山脊与费用瀑布图）及三线表。</sub><br>
+  <sub><b>路由成本与延迟，两页报告。</b>左页用 TikZ 标出快慢通道，右页按 1:1 毫米原尺寸排入 Python 科研矢量图。图 b 的 1:5 测绘等高线每五级加粗一条，短线指向成本下降的一侧。图中数据用于展示绘图方法。</sub><br>
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md"><kbd>查看 TTT-MonoPDF-skill ↗</kbd></a>
 </p>
 
@@ -60,7 +61,7 @@
   <a href="./skills/TTT-Readme-skill/SKILL.md"><kbd>查看 TTT-Readme-skill ↗</kbd></a>
 </p>
 
-<details>
+<details open>
 <summary><kbd>本仓自举对比</kbd> &nbsp;查看 <b>TTTIM-skills</b> 从初始纯文本版（<code>a0a1807</code>）到当前画册版的演进</summary>
 
 <p align="center">
@@ -74,7 +75,39 @@
 
 <br>
 
-<h1 id="quickstart" align="center"><sub><samp>02</samp></sub><br>快速安装<br><sub>Quick install</sub></h1>
+<h1 id="architecture" align="center"><sub><samp>02</samp></sub><br>架构与目录结构<br><sub>Architecture &amp; layout</sub></h1>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=bc1b7cbe">
+    <img src="./assets/readme/arch-light.svg?v=724ad131" width="100%" alt="四种 Agent 共用一套技能文件。MonoPDF 编译并检查 PDF；Readme 生成展板，检查仓库首页。">
+  </picture>
+</p>
+
+```text
+TTTIM-skills/
+├── AGENTS.md                          # 开发约定，CLAUDE.md 指向此文件
+├── .claude-plugin/marketplace.json    # Claude Code 插件与技能清单
+├── install.sh                         # 把技能软链到本机 Agent 目录
+├── assets/readme/                     # 首页的头图、样张与架构图
+└── skills/
+    ├── TTT-MonoPDF-skill/
+    │   ├── SKILL.md                   # 从数据到报告的步骤
+    │   ├── references/template.tex    # 双语报告的排版底稿
+    │   ├── references/scientific-figures.md  # 图幅、等高线与数值校验规则
+    │   └── scripts/sci_plot.py        # 导出矢量图、预览和校验记录
+    └── TTT-Readme-skill/
+        ├── SKILL.md                   # 从仓库内容选取展示素材
+        ├── references/                # 页面结构、展板布局与用词规范
+        ├── assets/fonts/              # 展板所用字体及 OFL 许可证
+        └── scripts/
+            ├── arch_diagram.py        # 绘制双主题架构 SVG
+            ├── browser_stage.py       # 用 Chromium 合成透明展板
+            ├── editorial_panel.py     # 不用浏览器时用 Pillow 排版
+            └── verify_readme.py       # 检查链接、文案和深浅色预览
+```
+
+<h1 id="quickstart" align="center"><sub><samp>03</samp></sub><br>快速安装<br><sub>Quick install</sub></h1>
 
 ```sh
 # 全局安装仓库内全部技能（支持主流编码 Agent）
@@ -100,7 +133,7 @@ cd TTTIM-skills && ./install.sh
 
 <br>
 
-<h1 id="catalog" align="center"><sub><samp>03</samp></sub><br>技能目录<br><sub>Catalog</sub></h1>
+<h1 id="catalog" align="center"><sub><samp>04</samp></sub><br>技能目录<br><sub>Catalog</sub></h1>
 
 | 技能 | 做什么 | 入口 |
 | :--- | :--- | :--- |
@@ -109,7 +142,7 @@ cd TTTIM-skills && ./install.sh
 
 <br>
 
-<h1 id="notes" align="center"><sub><samp>04</samp></sub><br>运行前提与说明<br><sub>Prerequisites &amp; notes</sub></h1>
+<h1 id="notes" align="center"><sub><samp>05</samp></sub><br>运行前提与说明<br><sub>Prerequisites &amp; notes</sub></h1>
 
 - **PDF 与科研绘图环境**：使用 **TTT-MonoPDF-skill** 需要本机装好 XeLaTeX（MacTeX 或 TeX Live）与 Poppler（提供 `pdftoppm`）；生成定量科研矢量图依赖 Python 3 与 NumPy、Matplotlib、SciPy（也可直接用 `uv run` 自动拉取运行）。
 - **展板渲染环境**：**TTT-Readme-skill** 的展板合成与检查脚本基于 Python 3、Pillow 及本机 Chrome / Chromium 无头渲染运行；所需的 3 款 SIL OFL 开源字体已经放在技能目录内，不需要另外安装。
