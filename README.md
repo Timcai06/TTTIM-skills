@@ -71,9 +71,9 @@
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=bec2e184">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=31934f47">
-    <img src="./assets/readme/arch-light.svg?v=31934f47" width="100%" alt="四端 Agent 共用仓库技能：install.sh 软链目录，驱动 MonoPDF 与 Readme 两条构建与门禁链路">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=f1ede086">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=eb48371a">
+    <img src="./assets/readme/arch-light.svg?v=eb48371a" width="100%" alt="四端 Agent 共用仓库技能：install.sh 软链目录，驱动 MonoPDF 与 Readme 两条构建与门禁链路">
   </picture>
 </p>
 <p>
@@ -97,8 +97,8 @@ TTTIM-skills/
         ├── assets/fonts/              # 内置 SIL OFL 开源字体
         └── scripts/
             ├── probe.py · deps.py · cast.py          # 指纹、依赖图与终端回放
-            ├── masthead.py · section_plate.py        # 刊头与章节眉板 SVG
-            ├── cartograph.py · browser_stage.py      # 测绘拓扑图与 @2x 展板
+            ├── masthead.py · section_plate.py        # 刊头与章节眉板（含 paper 预设）
+            ├── cartograph.py · paper_plot.py         # 测绘拓扑、Pareto/消融与学术表
             └── verify_readme.py · qa_*.py            # 文案、几何与 390px 门禁
 ```
 
@@ -145,7 +145,7 @@ cd TTTIM-skills && ./install.sh
 | 技能 | 做什么 | 入口 |
 | :--- | :--- | :--- |
 | **TTT&#8209;MonoPDF&#8209;skill** | 用 XeLaTeX 编译瑞士编辑风汇报、白皮书与建模报告 PDF，内置扁平 TikZ 架构图、1:1 毫米级 Python 科研矢量图（含 1:5 测绘等高图）与算术守恒校验 | [技能说明](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[绘图](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
-| **TTT&#8209;Readme&#8209;skill** | 先用 probe/deps/cast 采集仓库真实依赖与终端回放，经 masthead/section_plate/cartograph 生成内嵌字体的专著级双主题 SVG，再过 390px/880px 可读性与去 AI 味门禁 | [技能说明](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[制图](./skills/TTT-Readme-skill/scripts/cartograph.py) |
+| **TTT&#8209;Readme&#8209;skill** | 先用 probe/deps/cast 采集仓库真实依赖与终端回放，经 masthead/section_plate/cartograph/paper_plot 生成专著与顶会论文风双主题 SVG 及学术结果表（兼容本地 conda 科研绘图导出），再过 390px/880px 可读性与去 AI 味门禁 | [技能说明](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[制图](./skills/TTT-Readme-skill/scripts/cartograph.py) |
 
 <a id="notes"></a>
 <p>

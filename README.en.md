@@ -71,9 +71,9 @@
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=bec2e184">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=31934f47">
-    <img src="./assets/readme/arch-light.svg?v=31934f47" width="100%" alt="Four agent runtimes share one source: install.sh symlinks local skill dirs feeding MonoPDF and Readme build and QA pipelines">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=f1ede086">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=eb48371a">
+    <img src="./assets/readme/arch-light.svg?v=eb48371a" width="100%" alt="Four agent runtimes share one source: install.sh symlinks local skill dirs feeding MonoPDF and Readme build and QA pipelines">
   </picture>
 </p>
 <p>
@@ -97,8 +97,8 @@ TTTIM-skills/
         ├── assets/fonts/              # Bundled SIL OFL display fonts
         └── scripts/
             ├── probe.py · deps.py · cast.py          # Probe, import graph, PTY cast
-            ├── masthead.py · section_plate.py        # Masthead and section SVGs
-            ├── cartograph.py · browser_stage.py      # Topology plates and spreads
+            ├── masthead.py · section_plate.py        # Mastheads & plates (monograph/paper)
+            ├── cartograph.py · paper_plot.py         # Topology, Pareto/ablation & tables
             └── verify_readme.py · qa_*.py            # Copy, geometry, 390px QA
 ```
 
@@ -145,7 +145,7 @@ cd TTTIM-skills && ./install.sh
 | Skill | What it does | Entrypoints |
 | :--- | :--- | :--- |
 | **TTT&#8209;MonoPDF&#8209;skill** | Compiles Swiss-style Chinese/English briefs, benchmark reports, and modeling papers via XeLaTeX with TikZ diagrams, 1:1 mm Python vector plots (including 1:5 topographic contours), and conservation checks | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[SciPlot](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
-| **TTT&#8209;Readme&#8209;skill** | Captures import graphs and PTY terminal replays via probe, deps, and cast, builds font-embedded monograph mastheads, section plates, and topology SVGs, and gates 390px/880px legibility and Humanizer copy | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[Cartograph](./skills/TTT-Readme-skill/scripts/cartograph.py) |
+| **TTT&#8209;Readme&#8209;skill** | Captures import graphs and PTY replays via probe, deps, and cast, builds monograph and AI-paper mastheads, section plates, topology SVGs, and Pareto/ablation charts via paper_plot (plus dual-theme local conda plot exports), and gates 390px/880px legibility | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[Cartograph](./skills/TTT-Readme-skill/scripts/cartograph.py) |
 
 <a id="notes"></a>
 <p>

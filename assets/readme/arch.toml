@@ -65,8 +65,8 @@ layer = "tooling"
 
 [[nodes]]
 id = "readme_out"
-label = "masthead · cartograph"
-note = "plates + 390px/880px QA"
+label = "cartograph · paper_plot"
+note = "masthead + 390px/880px QA"
 layer = "tooling"
 accent = true
 

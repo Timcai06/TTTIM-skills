@@ -17,7 +17,7 @@
   <g stroke="#8c959f" stroke-width="0.9" opacity="0.65" vector-effect="non-scaling-stroke"><line x1="5.0" y1="10.0" x2="15.0" y2="10.0"/><line x1="10.0" y1="5.0" x2="10.0" y2="15.0"/></g>
   <g stroke="#8c959f" stroke-width="0.9" opacity="0.65" vector-effect="non-scaling-stroke"><line x1="745.0" y1="10.0" x2="755.0" y2="10.0"/><line x1="750.0" y1="5.0" x2="750.0" y2="15.0"/></g>
   <text x="24.0" y="30.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#161614" letter-spacing="0.8" data-w="238.40">PLATE II — SYSTEM TOPOLOGY</text>
-  <text x="736.0" y="30.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#59636e" text-anchor="end" data-w="201.60">SCALE 1:1 · REV @c0d13e3</text>
+  <text x="736.0" y="30.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#59636e" text-anchor="end" data-w="201.60">SCALE 1:1 · REV @e7ca4f5</text>
   <rect x="24.0" y="48.0" width="712.0" height="392.0" fill="url(#gridpat)"/>
   <line x1="24.0" y1="48.0" x2="736.0" y2="48.0" stroke="#d0d7de" stroke-width="1" vector-effect="non-scaling-stroke"/>
   <text x="24.0" y="83.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#59636e" letter-spacing="0.9" data-w="92.10">DISTRIBUTE</text>
@@ -80,15 +80,15 @@
   <text x="402.6" y="386.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#59636e" text-anchor="end" data-in="mono_out" data-w="16.80">06</text>
   <text x="170.0" y="387.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="17" font-weight="500" fill="#161614" data-in="mono_out" data-w="193.80">sci_plot -&gt; XeLaTeX</text>
   <text x="170.0" y="408.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#59636e" data-in="mono_out" data-w="201.60">1:1 mm PDF + pdftoppm QA</text>
-  <rect data-box="readme_out" x="432.6" y="366.0" width="277.0" height="54.0" fill="none" stroke="#9a6700" stroke-width="0.9" stroke-opacity="0.72" vector-effect="non-scaling-stroke"/>
+  <rect data-box="readme_out" x="432.6" y="366.0" width="297.4" height="54.0" fill="none" stroke="#9a6700" stroke-width="0.9" stroke-opacity="0.72" vector-effect="non-scaling-stroke"/>
   <path d="M437.6,366.0 L432.6,366.0 L432.6,371.0" fill="none" stroke="#9a6700" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
-  <path d="M704.6,366.0 L709.6,366.0 L709.6,371.0" fill="none" stroke="#9a6700" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+  <path d="M725.0,366.0 L730.0,366.0 L730.0,371.0" fill="none" stroke="#9a6700" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
   <path d="M437.6,420.0 L432.6,420.0 L432.6,415.0" fill="none" stroke="#9a6700" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
-  <path d="M704.6,420.0 L709.6,420.0 L709.6,415.0" fill="none" stroke="#9a6700" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+  <path d="M725.0,420.0 L730.0,420.0 L730.0,415.0" fill="none" stroke="#9a6700" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
   <rect x="432.6" y="366.0" width="3.5" height="54.0" fill="#9a6700"/>
-  <text x="699.6" y="386.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#9a6700" text-anchor="end" data-in="readme_out" data-w="16.80">07</text>
-  <text x="446.6" y="387.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="17" font-weight="500" fill="#161614" data-in="readme_out" data-w="214.20">masthead · cartograph</text>
-  <text x="446.6" y="408.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#59636e" data-in="readme_out" data-w="193.20">plates + 390px/880px QA</text>
+  <text x="720.0" y="386.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#9a6700" text-anchor="end" data-in="readme_out" data-w="16.80">07</text>
+  <text x="446.6" y="387.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="17" font-weight="500" fill="#161614" data-in="readme_out" data-w="234.60">cartograph · paper_plot</text>
+  <text x="446.6" y="408.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#59636e" data-in="readme_out" data-w="210.00">masthead + 390px/880px QA</text>
   <path d="M504.4,95.0 L524.4,95.0" fill="none" stroke="#8c959f" stroke-width="0.75" vector-effect="non-scaling-stroke" marker-end="url(#arr-line)" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="504.4" cy="95.0" r="2.5" fill="#8c959f"/>
   <path d="M622.4,122.0 L622.4,132.0 L354.8,132.0 L354.8,178.0" fill="none" stroke="#9a6700" stroke-width="1.25" vector-effect="non-scaling-stroke" marker-end="url(#arr-acc)" stroke-dasharray="2 3" stroke-linecap="round"/>
@@ -101,16 +101,16 @@
   <path d="M358.8,232.0 L358.8,252.0 L525.2,252.0 L525.2,272.0" class="pulse" pathLength="200" fill="none" stroke="#9a6700" stroke-width="1.75" stroke-dasharray="10 190" stroke-linecap="round" opacity="0.8" vector-effect="non-scaling-stroke"/>
   <path d="M274.1,326.0 L274.1,346.0 L284.3,346.0 L284.3,366.0" fill="none" stroke="#8c959f" stroke-width="1.25" vector-effect="non-scaling-stroke" marker-end="url(#arr-line)" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="274.1" cy="326.0" r="2.5" fill="#8c959f"/>
-  <path d="M525.2,326.0 L525.2,346.0 L571.1,346.0 L571.1,366.0" fill="none" stroke="#9a6700" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#arr-acc)" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M525.2,326.0 L525.2,346.0 L581.3,346.0 L581.3,366.0" fill="none" stroke="#9a6700" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#arr-acc)" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="525.2" cy="326.0" r="2.5" fill="#9a6700"/>
-  <path d="M525.2,326.0 L525.2,346.0 L571.1,346.0 L571.1,366.0" class="pulse" pathLength="200" fill="none" stroke="#9a6700" stroke-width="2.75" stroke-dasharray="10 190" stroke-linecap="round" opacity="0.8" vector-effect="non-scaling-stroke"/>
+  <path d="M525.2,326.0 L525.2,346.0 L581.3,346.0 L581.3,366.0" class="pulse" pathLength="200" fill="none" stroke="#9a6700" stroke-width="2.75" stroke-dasharray="10 190" stroke-linecap="round" opacity="0.8" vector-effect="non-scaling-stroke"/>
   <line x1="24.0" y1="460.0" x2="46.0" y2="460.0" stroke="#8c959f" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
   <text x="52.0" y="464.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#59636e" data-w="33.60">sync</text>
   <line x1="103.6" y1="460.0" x2="125.6" y2="460.0" stroke="#8c959f" stroke-width="1.25" stroke-dasharray="2 3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
   <text x="131.6" y="464.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#59636e" data-w="42.00">write</text>
   <rect x="191.6" y="454.0" width="18" height="12" fill="none" stroke="#59636e" stroke-width="1" stroke-dasharray="5 2 2 2" vector-effect="non-scaling-stroke"/>
   <text x="215.6" y="464.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#59636e" data-w="67.20">boundary</text>
-  <text x="736.0" y="464.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#59636e" text-anchor="end" data-w="226.80">source · arch.toml @c0d13e3</text>
+  <text x="736.0" y="464.0" font-family="&#x27;TTTMono&#x27;, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" fill="#59636e" text-anchor="end" data-w="226.80">source · arch.toml @e7ca4f5</text>
   <g stroke="#8c959f" stroke-width="0.9" opacity="0.65" vector-effect="non-scaling-stroke"><line x1="5.0" y1="484.0" x2="15.0" y2="484.0"/><line x1="10.0" y1="479.0" x2="10.0" y2="489.0"/></g>
   <g stroke="#8c959f" stroke-width="0.9" opacity="0.65" vector-effect="non-scaling-stroke"><line x1="745.0" y1="484.0" x2="755.0" y2="484.0"/><line x1="750.0" y1="479.0" x2="750.0" y2="489.0"/></g>
 </svg>
