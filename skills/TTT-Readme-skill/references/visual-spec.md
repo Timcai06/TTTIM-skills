@@ -17,7 +17,9 @@ To avoid "script-generated template syndrome", assign **different** archetypes t
 
 ### Archetype III — Open-Canvas Topology (`开放画布无框结构图`)
 - **Best for**: Engines, protocols, routing pipelines, CLI workflows.
-- **Structure**: Draw nodes, hairlines, and typographic callouts directly on the transparent stage (`≥ 45%` open air) with zero outer card border.
+- **Structure**: Draw nodes, hairlines, and typographic callouts directly on the transparent stage (`≥ 45%` open air) with zero outer card border. Match the shape to the source: layers for a verified stack, arrows for actual execution/build steps, branches for real fan-out.
+- **Build the pair**: Import `SvgArchCanvas` and `export_arch_svg_pair` from `scripts/arch_diagram.py`. Define `build(palette)` to draw the same verified nodes and connectors and return its canvas; call `export_arch_svg_pair(build, "assets/readme")` from the target repo root. Leave the SVG root transparent (`rgba(0,0,0,0)`); never paint a full-canvas rect. Check dark ink/line contrast on GitHub Dark (`#0d1117`) and Dark Dimmed (`#22272e`), and light-theme artwork on Light (`#ffffff`).
+- **Publish in view**: In an open Architecture & Structure section, use `<picture>` with a dark-scheme source for `./assets/readme/arch-dark.svg` and an `<img>` fallback for `./assets/readme/arch-light.svg` with alt text describing the flow. For a hybrid, place the annotated tree or module entrypoint table immediately below. No diagram, tree, table of entrypoints, or core explanation belongs inside a closed `<details>`, even indirectly; use `<details open>` if grouping is needed.
 
 ---
 

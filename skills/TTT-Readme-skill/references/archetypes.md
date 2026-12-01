@@ -1,6 +1,6 @@
 # README Archetype Skeletons (`TTT-Readme-skill`)
 
-Target **85–135 lines** for project repositories. Keep narrative prose crisp and free of inline-code backtick clutter.
+Target **85–135 lines** for project repositories. Choose the architecture section from Pass 1 evidence, not from the template. Keep diagrams, topology spreads, trees, module tables, and core explanations on the page or inside `<details open>` with no closed ancestor. Only alternate installs, exhaustive CLI flags, and historical commit footnotes may start closed.
 
 ---
 
@@ -8,7 +8,7 @@ Target **85–135 lines** for project repositories. Keep narrative prose crisp a
 
 Use when visitors want to **see real outputs first** and install/run in one command.
 
-```markdown
+````markdown
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg">
@@ -51,7 +51,7 @@ Use when visitors want to **see real outputs first** and install/run in one comm
 
 <p align="center"><sub><One-sentence caption explaining what is shown above and when it triggers.></sub></p>
 
-<!-- Optional second poster or <details> gallery for multi-item collections -->
+<!-- Optional second poster for multi-item collections -->
 
 <br>
 
@@ -82,7 +82,13 @@ Use when visitors want to **see real outputs first** and install/run in one comm
 
 <br>
 
-<h1 id="notes" align="center"><sub><samp>04</samp></sub><br>运行前提与说明<br><sub>Prerequisites &amp; boundaries</sub></h1>
+<h1 id="architecture" align="center"><sub><samp>04</samp></sub><br>架构与目录<br><sub>Architecture &amp; structure</sub></h1>
+
+<!-- Insert the source-verified topology picture, 10–22-line annotated tree, or hybrid here, outside any closed details. For collections, show where an item lives and how it is discovered or installed. -->
+
+<br>
+
+<h1 id="notes" align="center"><sub><samp>05</samp></sub><br>运行前提与说明<br><sub>Prerequisites &amp; boundaries</sub></h1>
 
 - **<Runtime requirement>**：<Only prerequisites that affect users running the tool.>
 - **<Honest boundary>**：<What is demo-only, macOS-only, or not yet live.>
@@ -90,7 +96,7 @@ Use when visitors want to **see real outputs first** and install/run in one comm
 
 <hr>
 <p align="center"><sub><Project Name> &nbsp;·&nbsp; <a href="./README.en.md">English</a> &nbsp;·&nbsp; <a href="./AGENTS.md">Contributing</a></sub></p>
-```
+````
 
 ---
 
@@ -99,12 +105,9 @@ Use when visitors want to **see real outputs first** and install/run in one comm
 Use when the core value is an **execution pipeline, state machine, or verifiable algorithm**.
 
 - **Header**: Same 5-part centered editorial header (may include a verified `Self_Tests-X/X_PASS` badge).
-- **`01` 怎么工作 / How it works**:
-  - 1 minimal dual-theme flow SVG (`flow-dark.svg` / `flow-light.svg`, 3–4 flat nodes, ≥ 40% whitespace) OR real terminal/trace exhibition panel.
-  - 1 plain-language paragraph explaining **how a single request / turn / frame executes**.
-  - 3–4 bullet invariants (`- **确定性裁决**：...`).
+- **`01` 架构与目录 / Architecture & structure**: Show how one real request, turn, or frame executes. For a pipeline, lead with the dual-theme `arch-*.svg`; if readers need file ownership too, put `模块 | 职责 | 入口` directly beneath it. For a small file-oriented tool, use the annotated tree instead. Keep the map and “How it works” paragraph visible without a click.
 - **`02` 跑一遍自检 / Quick start**: 1-line runtime requirement + 3 runnable commands (`self-test`, `baseline`, `dev`).
-- **`03` 模块与验证口径 / Modules & verification**: 3-column table (`模块 | 职责 | 入口`) + `<details>` containing **truthful benchmark scope** (explicitly separating locally verified runs from historical/un-rerun numbers).
+- **`03` 验证口径 / Verification**: State what was run locally and distinguish historical numbers that were not rerun.
 - **`04` 当前边界 / Honest boundaries**: `<details open>` stating rule placeholders, dataset size limits, or non-production parts.
 
 ---
@@ -114,5 +117,5 @@ Use when the core value is an **execution pipeline, state machine, or verifiable
 - **Opening**: Dual-theme Hero SVG + flat-square social badges + dual-theme tagline SVG + concise bilingual bio (zero clutter) + optional workspace illustration.
 - **`01` 重点作品 / Featured work**:
   - `<details open>` **主推 / Lead projects**: 1–2 flagship projects, each presented with a `1800px` transparent exhibition panel (`editorial_panel.py`, using 4-branch `<picture>` if animated), 1-paragraph summary, tech badges, and `<kbd>Repo ↗</kbd>`.
-  - `<details>` **精选 / Also featured**: 2-column `<table>` (`44%` compact card visual left, `56%` title + summary + badges right).
-- **`02+` Thematic / Toolbox / Live sections**: Centered numbered `<h1>` headers, progressive `<details>` folding for deeper galleries, auto-stamped `?v=<sha8>` URLs.
+  - `<details open>` **精选 / Also featured**: 2-column `<table>` (`44%` compact card visual left, `56%` title + summary + badges right).
+- **`02+` Thematic / Toolbox / Live sections**: Centered numbered `<h1>` headers, open-page galleries, auto-stamped `?v=<sha8>` URLs.

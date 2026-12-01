@@ -1,6 +1,6 @@
 ---
 name: TTT-Readme-skill
-description: Create or refactor clean, Swiss-editorial GitHub READMEs (README.md and optional README.en.md) with tactile @2x transparent exhibition spreads, varied non-repetitive layouts, Humanizer anti-AI copy checks, and 480px squint + blind visual QA. Use when the user asks to write, redesign, polish, or bilingualize a GitHub repository README or profile README. Do NOT use for internal API specs, changelogs, ADRs, or one-paragraph quick notes.
+description: Create or refactor clean, Swiss-editorial GitHub READMEs (README.md and optional README.en.md) with codebase-first architecture maps visible on page load, transparent dual-theme visuals, Humanizer copy checks, and 480px visual QA. Use when the user asks to write, redesign, polish, or bilingualize a GitHub repository README or profile README. Do NOT use for internal API specs, changelogs, ADRs, or one-paragraph quick notes.
 ---
 
 # Swiss-Editorial GitHub README (`TTT-Readme-skill`)
@@ -11,7 +11,7 @@ Design calm, human-crafted GitHub READMEs whose visuals sit naturally on GitHub'
 
 1. **Same-Polarity Surface & Tactile Materiality**:
    - Never mix dark and light slabs inside one image (zero white paper bricks on dark pages, zero `#000000` slabs on light pages).
-   - Both Hero SVGs and Exhibition PNGs use a **transparent outer root/canvas** (`rgba(0,0,0,0)`).
+   - Hero and architecture SVGs and exhibition PNGs use a **transparent outer root/canvas** (`rgba(0,0,0,0)`).
    - Prefer `scripts/browser_stage.py` (Headless Chromium `@2x` RGBA compositing) over flat PIL boxes so spreads gain true optical kerning, `1px` specular top rims, and soft layered sheet elevation (`scripts/editorial_panel.py` remains available when Chromium is absent).
 2. **One Focal Hero, Varied Skeletons & Zero Box-in-Box**:
    - **Never repeat the same poster skeleton twice in a row** on one README (read `references/visual-spec.md` for the 3 distinct archetypes: *Tactile Specimen Spread*, *Frameless Overlapping Loupe*, and *Open-Canvas Topology*).
@@ -24,10 +24,19 @@ Design calm, human-crafted GitHub READMEs whose visuals sit naturally on GitHub'
    - Serve first-time visitors in 15 seconds: *(1) Real visual proof → (2) One-command install/run → (3) Product catalog → (4) Runtime prerequisites*.
    - Strip AI writing tells: zero buzzwords (*seamless, elevate, delve, publication-grade, 赋能, 打造, 沉淀, 闭环*), zero `"not just X, it's Y"` / `不仅…更…`, **at most 1 em dash (`—` / `——`) per file**, and **≤ 1–2 inline code pills per prose paragraph**.
 
+5. **Open by default（好看的架构图与核心说明绝不默认关上）**: Put architecture/flow diagrams and topology spreads, curated trees, module entrypoint tables, and the core “How it works” explanation directly on the page. If grouping them, use `<details open>` with no closed ancestor. Reserve closed `<details>` only for secondary install variants, exhaustive CLI flag appendices, or historical commit footnotes.
+
 ## Mandatory Three-Pass Workflow
 
-### Pass 1 — Brief, Cut List & Skeleton Assignment
-Inspect the target repo and decide before writing code:
+### Pass 1 — 先读代码仓库整理真实架构
+Before writing any Markdown or drawing a visual, inspect the actual directory layout and manifests present (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `Makefile`). Follow a real run, build, or install from its entrypoint through the files it calls. Note what crosses each process, storage, or external-service boundary and where the output goes. Verify each proposed path, node, and connection in source; do not copy stale docs or invent layers.
+
+Every non-trivial repository README needs a visible **Architecture & Structure** section. Choose the form that answers the reader’s question:
+- **A · Topology**: For a layered stack, execution/build pipeline, or hub-and-branch system, use `scripts/arch_diagram.py` to export `assets/readme/arch-dark.svg` and `arch-light.svg`. Keep the SVG root transparent on all three GitHub surfaces (see `references/visual-spec.md`).
+- **B · Annotated tree**: When ownership matters more than flow, curate 10–22 lines using `├──` / `└──`. Give each meaningful directory or entry script a one-phrase responsibility. Omit `node_modules`, `.venv`, lockfiles, and build caches; never paste a raw `tree` dump.
+- **C · Hybrid**: When both flow and ownership matter, place the SVG pair directly above a concise annotated tree or three-column **Module | Responsibility | Entrypoint** table.
+
+With the evidence in hand, choose:
 1. **Repo Archetype** (`references/archetypes.md`): *Showcase / Collection*, *Engine / Agent / Algorithm*, or *Profile / Portfolio*.
 2. **Distinct Visual Skeletons** (`references/visual-spec.md`): Assign a *different* composition archetype to each visual block so consecutive sections never share the same frame formula; pick the 5% accent pair.
 3. **Cut List**: Strip maintainer noise and draft plain prose following `references/humanizer.md` (target **80–125 lines**).

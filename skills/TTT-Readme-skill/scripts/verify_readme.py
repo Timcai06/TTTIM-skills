@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from xml.etree import ElementTree as ET
 from PIL import Image
 
 ASSET_ATTR_RE = re.compile(r'((?:src|srcset)=")(\./assets/[^"?]+)(?:\?v=[0-9a-f]+)?(")')
@@ -39,6 +40,10 @@ META_NOISE_SVG_RE = re.compile(
 )
 
 
+DETAILS_TAG = re.compile(r'''<(/?)details\b((?:[^>"']|"[^"]*"|'[^']*')*)>''', re.I)
+HIDDEN_MAP = re.compile(r"arch-|flow-|topo-|architecture|system\.png|[├└]──|\|[ \t]*(?:模块|目录|路径|Module\b|Directory\b|Path\b)", re.I)
+
+
 def check_links_and_clutter(root: Path, md_file: Path) -> list[str]:
     issues: list[str] = []
     text = md_file.read_text(encoding="utf-8")
@@ -48,6 +53,19 @@ def check_links_and_clutter(root: Path, md_file: Path) -> list[str]:
         target = (root / rel).resolve()
         if not target.exists():
             issues.append(f"[{md_file.name}] Missing relative target: {rel}")
+
+    # Track nesting: an open child cannot reveal a map inside a closed ancestor.
+    details = []
+    for tag in DETAILS_TAG.finditer(text):
+        if not tag[1]:
+            attrs = re.sub(r'''\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)''', '', tag[2])
+            details.append((tag, 'open' in attrs.lower().split()))
+        elif details:
+            start, is_open = details.pop()
+            if not is_open and HIDDEN_MAP.search(text, start.end(), tag.start()):
+                line = text.count('\n', 0, start.start()) + 1
+                issues.append(f"[{md_file.name}:{line}] Closed <details> hides an architecture visual, tree, or module map. "
+                              "Move it onto the page or use <details open>.")
 
     top_chunk = "\n".join(text.splitlines()[:45])
     badge_count = len(BADGE_RE.findall(top_chunk))
@@ -95,6 +113,51 @@ def check_links_and_clutter(root: Path, md_file: Path) -> list[str]:
     return issues
 
 
+def _has_opaque_canvas(svg: ET.Element) -> bool:
+    viewbox = svg.get('viewBox', '').replace(',', ' ').split()
+    canvas_width = viewbox[2] if len(viewbox) == 4 else svg.get('width', '')
+
+    def length(value: str) -> float:
+        try:
+            return float(value.strip().removesuffix('px'))
+        except ValueError:
+            return float('nan')
+
+    def full(value: str) -> bool:
+        return length(value[:-1]) >= 100 if value.endswith('%') else length(value) >= 1
+
+    def painted(node: ET.Element, inherited: dict[str, str]) -> bool:
+        # Only inspect painted elements, not rects inside masks, clips, or defs.
+        tag = node.tag.split('}')[-1]
+        if tag not in ('svg', 'g', 'rect'):
+            return False
+        props = {**inherited, **node.attrib}
+        for declaration in node.get('style', '').split(';'):
+            key, sep, value = declaration.partition(':')
+            if sep:
+                props[key.strip()] = value.strip()
+        if not full(props.get('opacity', '1')):
+            return False
+        if tag != 'rect':
+            return any(painted(child, {k: props[k] for k in ('fill', 'fill-opacity') if k in props}) for child in node)
+        if any(length(props.get(axis, '0').rstrip('%')) != 0 for axis in ('x', 'y')):
+            return False
+        width = props.get('width', '')
+        if not (full(width) if width.endswith('%') else length(width) >= length(canvas_width)):
+            return False
+        fill = props.get('fill', 'black').lower()
+        if fill in ('none', 'transparent') or fill.startswith('url(') or not full(props.get('fill-opacity', '1')):
+            return False
+        if fill.startswith('#') and len(fill) in (5, 9) and not fill.endswith('f' if len(fill) == 5 else 'ff'):
+            return False
+        if fill.startswith(('rgba(', 'hsla(')) or '/' in fill:
+            alpha = re.search(r'[,/]\s*([.\d]+%?)\s*\)$', fill)
+            return bool(alpha and full(alpha[1]))
+        return True
+
+    return painted(svg, {})
+
+
 def check_asset_polarity_and_svg_copy(root: Path) -> list[str]:
     """Check SVG text against Humanizer buzzwords and verify PNG dark/light surface polarity."""
     issues: list[str] = []
@@ -104,11 +167,13 @@ def check_asset_polarity_and_svg_copy(root: Path) -> list[str]:
 
     for svg in sorted(assets_dir.glob("*.svg")):
         content = svg.read_text(encoding="utf-8")
-        if svg.name.startswith("hero-") and re.search(r'<rect[^>]+width="840"[^>]+fill="#[0-9a-fA-F]{6}"', content):
-            issues.append(
-                f"[{svg.name}] Hero SVG has a hardcoded opaque canvas <rect>. "
-                "Use a transparent SVG root so it blends into Dark, Dark Dimmed (#22272e), and Light themes."
-            )
+        if svg.name.startswith(('hero-', 'arch-', 'flow-', 'tree-')):
+            try:
+                if _has_opaque_canvas(ET.fromstring(content)):
+                    issues.append(f"[{svg.name}] Opaque canvas <rect> at (0,0). Use a transparent SVG root "
+                                  "for Dark, Dark Dimmed (#22272e), and Light themes.")
+            except ET.ParseError as exc:
+                issues.append(f"[{svg.name}] Invalid SVG: {exc}")
         for lineno, line in enumerate(content.splitlines(), start=1):
             for m in EN_AI_BUZZWORDS.finditer(line):
                 issues.append(f"[{svg.name}:{lineno}] Humanizer: banned AI buzzword '{m.group(0)}' inside SVG.")
@@ -282,7 +347,7 @@ html, body {{ margin: 0; padding: 0; width: 944px; background: {bg}; color: {fg}
                     "--disable-gpu",
                     "--no-sandbox",
                     "--hide-scrollbars",
-                    "--window-size=944,3200",
+                    "--window-size=944,5200",
                     "--force-device-scale-factor=2",
                     f"--screenshot={raw_png}",
                     hfile.as_uri(),
