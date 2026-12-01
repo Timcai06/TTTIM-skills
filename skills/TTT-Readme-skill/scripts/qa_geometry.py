@@ -129,7 +129,7 @@ def check_svg_geometry(svg_paths: list[Path], chrome: str | None = None) -> list
         )
 
     js = r"""
-(() => {
+document.fonts.ready.then(() => {
   const out = [];
   for (const wrap of document.querySelectorAll('.svg-wrap')) {
     const file = wrap.dataset.file;
@@ -215,7 +215,7 @@ def check_svg_geometry(svg_paths: list[Path], chrome: str | None = None) -> list
     }
   }
   document.getElementById('qa-result').textContent = JSON.stringify({ issues: out });
-})();
+});
 """
     page_html = f"""<!doctype html><html><head><meta charset="utf-8"></head>
 <body style="margin:0;padding:16px;background:#0d1117;">

@@ -301,6 +301,10 @@ def check_svg_typography(svg_path: Path) -> list[tuple[str, str]]:
     return issues
 
 
+def _is_section_plate(src: str) -> bool:
+    return bool(re.search(r"/sec-[^/]+\.svg$", src, re.I))
+
+
 def _find_figures_with_lines(md_text: str) -> list[tuple[int, int, str, str]]:
     """Return list of (start_line_idx, end_line_idx, block_text, first_src) outside code fences."""
     clean = _strip_fences(md_text)
@@ -325,10 +329,14 @@ def _find_figures_with_lines(md_text: str) -> list[tuple[int, int, str, str]]:
         e_ln = _char_to_line(m.end())
         img_m = IMG_ASSET_RE.search(m.group(0))
         src = img_m.group(2) if img_m else ""
+        if _is_section_plate(src):
+            continue
         figures.append((s_ln, e_ln, m.group(0), src))
 
     for m in IMG_ASSET_RE.finditer(clean):
         if any(a <= m.start() < b for a, b in pic_spans):
+            continue
+        if _is_section_plate(m.group(2)):
             continue
         s_ln = _char_to_line(m.start())
         figures.append((s_ln, s_ln, m.group(0), m.group(2)))
@@ -489,7 +497,7 @@ def section_signatures(root: Path, md_text: str) -> list[tuple]:
             continue
         if in_fence:
             continue
-        if re.match(r"^(#{1,2}\s|<h[12]\b)", st, re.I):
+        if re.match(r"^(#{1,2}\s|<h[12]\b|<a\s+id=)", st, re.I):
             sec_starts.append(idx)
 
     if not sec_starts:
