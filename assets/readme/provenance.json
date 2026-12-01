@@ -1,9 +1,9 @@
 {
   "assets": {
     "assets/readme/arch-dark.svg": {
-      "captured_at": "2026-12-01T05:25:08+00:00",
+      "captured_at": "2026-12-01T05:38:50+00:00",
       "cmd": "cartograph.py /Users/tim/DEV/Skill/assets/readme/arch.toml --out /Users/tim/DEV/Skill/assets/readme --stem arch --repo /Users/tim/DEV/Skill",
-      "commit": "b4fdfa9",
+      "commit": "14a6754",
       "inputs": [
         {
           "path": "assets/readme/arch.toml",
@@ -12,12 +12,12 @@
       ],
       "legacy": false,
       "note": "cartograph strata diagram",
-      "sha256_8": "9a7a21e0"
+      "sha256_8": "a82c5897"
     },
     "assets/readme/arch-light.svg": {
-      "captured_at": "2026-12-01T05:25:08+00:00",
+      "captured_at": "2026-12-01T05:38:50+00:00",
       "cmd": "cartograph.py /Users/tim/DEV/Skill/assets/readme/arch.toml --out /Users/tim/DEV/Skill/assets/readme --stem arch --repo /Users/tim/DEV/Skill",
-      "commit": "b4fdfa9",
+      "commit": "14a6754",
       "inputs": [
         {
           "path": "assets/readme/arch.toml",
@@ -26,7 +26,79 @@
       ],
       "legacy": false,
       "note": "cartograph strata diagram",
-      "sha256_8": "1e7e0307"
+      "sha256_8": "e8649083"
+    },
+    "assets/readme/hero-dark.svg": {
+      "captured_at": "2026-12-01T05:26:09+00:00",
+      "cmd": "/Users/tim/DEV/Skill/skills/TTT-Readme-skill/scripts/provenance.py record --repo /Users/tim/DEV/Skill --legacy --note hand-authored SVG /Users/tim/DEV/Skill/assets/readme/hero-dark.svg /Users/tim/DEV/Skill/assets/readme/hero-light.svg",
+      "commit": "14a6754",
+      "inputs": [],
+      "legacy": true,
+      "note": "hand-authored SVG",
+      "sha256_8": "99e230ee"
+    },
+    "assets/readme/hero-light.svg": {
+      "captured_at": "2026-12-01T05:26:09+00:00",
+      "cmd": "/Users/tim/DEV/Skill/skills/TTT-Readme-skill/scripts/provenance.py record --repo /Users/tim/DEV/Skill --legacy --note hand-authored SVG /Users/tim/DEV/Skill/assets/readme/hero-dark.svg /Users/tim/DEV/Skill/assets/readme/hero-light.svg",
+      "commit": "14a6754",
+      "inputs": [],
+      "legacy": true,
+      "note": "hand-authored SVG",
+      "sha256_8": "3d43a40a"
+    },
+    "assets/readme/poster-monopdf-light.png": {
+      "captured_at": "2026-12-01T05:26:10+00:00",
+      "cmd": "/Users/tim/DEV/Skill/skills/TTT-Readme-skill/scripts/provenance.py record --repo /Users/tim/DEV/Skill --legacy --note composed with browser_stage.py before provenance tracking /Users/tim/DEV/Skill/assets/readme/poster-monopdf-light.png /Users/tim/DEV/Skill/assets/readme/poster-monopdf.png /Users/tim/DEV/Skill/assets/readme/poster-readme-light.png /Users/tim/DEV/Skill/assets/readme/poster-readme.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution-light.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution.png",
+      "commit": "14a6754",
+      "inputs": [],
+      "legacy": true,
+      "note": "composed with browser_stage.py before provenance tracking",
+      "sha256_8": "2eaf30a6"
+    },
+    "assets/readme/poster-monopdf.png": {
+      "captured_at": "2026-12-01T05:26:10+00:00",
+      "cmd": "/Users/tim/DEV/Skill/skills/TTT-Readme-skill/scripts/provenance.py record --repo /Users/tim/DEV/Skill --legacy --note composed with browser_stage.py before provenance tracking /Users/tim/DEV/Skill/assets/readme/poster-monopdf-light.png /Users/tim/DEV/Skill/assets/readme/poster-monopdf.png /Users/tim/DEV/Skill/assets/readme/poster-readme-light.png /Users/tim/DEV/Skill/assets/readme/poster-readme.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution-light.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution.png",
+      "commit": "14a6754",
+      "inputs": [],
+      "legacy": true,
+      "note": "composed with browser_stage.py before provenance tracking",
+      "sha256_8": "45b281b2"
+    },
+    "assets/readme/poster-readme-light.png": {
+      "captured_at": "2026-12-01T05:26:10+00:00",
+      "cmd": "/Users/tim/DEV/Skill/skills/TTT-Readme-skill/scripts/provenance.py record --repo /Users/tim/DEV/Skill --legacy --note composed with browser_stage.py before provenance tracking /Users/tim/DEV/Skill/assets/readme/poster-monopdf-light.png /Users/tim/DEV/Skill/assets/readme/poster-monopdf.png /Users/tim/DEV/Skill/assets/readme/poster-readme-light.png /Users/tim/DEV/Skill/assets/readme/poster-readme.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution-light.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution.png",
+      "commit": "14a6754",
+      "inputs": [],
+      "legacy": true,
+      "note": "composed with browser_stage.py before provenance tracking",
+      "sha256_8": "7d58f151"
+    },
+    "assets/readme/poster-readme.png": {
+      "captured_at": "2026-12-01T05:26:10+00:00",
+      "cmd": "/Users/tim/DEV/Skill/skills/TTT-Readme-skill/scripts/provenance.py record --repo /Users/tim/DEV/Skill --legacy --note composed with browser_stage.py before provenance tracking /Users/tim/DEV/Skill/assets/readme/poster-monopdf-light.png /Users/tim/DEV/Skill/assets/readme/poster-monopdf.png /Users/tim/DEV/Skill/assets/readme/poster-readme-light.png /Users/tim/DEV/Skill/assets/readme/poster-readme.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution-light.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution.png",
+      "commit": "14a6754",
+      "inputs": [],
+      "legacy": true,
+      "note": "composed with browser_stage.py before provenance tracking",
+      "sha256_8": "e92d927a"
+    },
+    "assets/readme/poster-self-evolution-light.png": {
+      "captured_at": "2026-12-01T05:26:10+00:00",
+      "cmd": "/Users/tim/DEV/Skill/skills/TTT-Readme-skill/scripts/provenance.py record --repo /Users/tim/DEV/Skill --legacy --note composed with browser_stage.py before provenance tracking /Users/tim/DEV/Skill/assets/readme/poster-monopdf-light.png /Users/tim/DEV/Skill/assets/readme/poster-monopdf.png /Users/tim/DEV/Skill/assets/readme/poster-readme-light.png /Users/tim/DEV/Skill/assets/readme/poster-readme.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution-light.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution.png",
+      "commit": "14a6754",
+      "inputs": [],
+      "legacy": true,
+      "note": "composed with browser_stage.py before provenance tracking",
+      "sha256_8": "20339ca5"
+    },
+    "assets/readme/poster-self-evolution.png": {
+      "captured_at": "2026-12-01T05:26:10+00:00",
+      "cmd": "/Users/tim/DEV/Skill/skills/TTT-Readme-skill/scripts/provenance.py record --repo /Users/tim/DEV/Skill --legacy --note composed with browser_stage.py before provenance tracking /Users/tim/DEV/Skill/assets/readme/poster-monopdf-light.png /Users/tim/DEV/Skill/assets/readme/poster-monopdf.png /Users/tim/DEV/Skill/assets/readme/poster-readme-light.png /Users/tim/DEV/Skill/assets/readme/poster-readme.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution-light.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution.png",
+      "commit": "14a6754",
+      "inputs": [],
+      "legacy": true,
+      "note": "composed with browser_stage.py before provenance tracking",
+      "sha256_8": "60e1ce52"
     }
   },
   "version": 1

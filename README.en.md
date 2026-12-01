@@ -1,27 +1,27 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg?v=ac4d3b85">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg?v=d0737b89">
-    <img src="./assets/readme/hero-light.svg?v=d0737b89" width="100%" alt="TTTIM / skills: Reusable PDF report and GitHub README workflows for coding agents">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg?v=99e230ee">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg?v=3d43a40a">
+    <img src="./assets/readme/hero-light.svg?v=3d43a40a" width="100%" alt="TTTIM / skills: Reusable PDF report and GitHub README workflows for coding agents">
   </picture>
 </p>
 
-<p align="center">
+<p>
   <a href="./README.md"><kbd>中文 ↗</kbd></a> · <kbd>English</kbd>
 </p>
 
-<p align="center">
-  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-Open_Spec-9a6700?style=flat-square" alt="Agent Skills Open Spec"></a>
-  <img src="https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code">
+<p>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-Open_Spec-24292f?style=flat-square" alt="Agent Skills Open Spec"></a>
+  <img src="https://img.shields.io/badge/Claude_Code-24292f?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code">
   <img src="https://img.shields.io/badge/Gemini_·_Codex_·_Cursor-24292f?style=flat-square" alt="Gemini, Codex, and Cursor">
 </p>
 
-<p align="center">
+<p>
   <b>My personal collection of reusable AI Agent skills.</b><br>
-  <sub>Layout scripts, open-source fonts, and verification checks for executive PDFs and GitHub READMEs, maintained in one repo for Claude Code, Gemini, Codex, and Cursor.</sub>
+  <sub>Layout scripts, evidence probes, open-source fonts, and verification gates for executive PDFs and GitHub READMEs, maintained in one repo for Claude Code, Gemini, Codex, and Cursor.</sub>
 </p>
 
-<p align="center">
+<p>
   <a href="#showcase"><kbd>Showcase ↓</kbd></a>
   <a href="#architecture"><kbd>Architecture ↓</kbd></a>
   <a href="#quickstart"><kbd>Quick install ↓</kbd></a>
@@ -29,11 +29,9 @@
   <a href="./AGENTS.md"><kbd>AGENTS.md ↗</kbd></a>
 </p>
 
-<br>
+<h2 id="showcase">Selected skills</h2>
 
-<h1 id="showcase" align="center"><sub><samp>01</samp></sub><br>Selected skills<br><sub>Sample outputs</sub></h1>
-
-<p align="center">
+<p>
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md">
     <picture>
       <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-monopdf-light.png?v=2eaf30a6">
@@ -41,14 +39,12 @@
     </picture>
   </a>
 </p>
-<p align="center">
-  <sub><b>Executive Briefs &amp; 1:1 mm Scientific Figure PDFs</b>: Pairs flat TikZ routing diagrams on the left sheet with 1:1 natural-scale Python 2×2 vector plots on the right (including 21-level 1:5 topographic contours, downhill hachures, and a feasible-envelope reticle) plus a three-line table.</sub><br>
+<p>
+  <sub>Fig. 1 &nbsp;<b>Editorial PDF output</b>. Left sheet pairs flat TikZ routing with 1:1 2×2 contours and a three-line table on the right.</sub><br>
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md"><kbd>View TTT-MonoPDF-skill ↗</kbd></a>
 </p>
 
-<br>
-
-<p align="center">
+<p>
   <a href="./skills/TTT-Readme-skill/SKILL.md">
     <picture>
       <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-readme-light.png?v=7d58f151">
@@ -56,59 +52,61 @@
     </picture>
   </a>
 </p>
-<p align="center">
-  <sub><b>GitHub Repository README Refactoring</b>: Turns raw maintainer notes and directory tables into clear repository homepages with transparent headers, dual-theme stages, and plain copy.</sub><br>
+<p>
+  <sub>Fig. 2 &nbsp;<b>Repository README refactor</b>. Raw maintainer tables on the left become a dual-theme homepage with plain prose on the right.</sub><br>
   <a href="./skills/TTT-Readme-skill/SKILL.md"><kbd>View TTT-Readme-skill ↗</kbd></a>
 </p>
 
 <details open>
 <summary><kbd>Self-dogfooding</kbd> &nbsp;See how <b>TTTIM-skills</b> evolved from its initial commit (<code>a0a1807</code>)</summary>
 
-<p align="center">
+<p>
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="./assets/readme/poster-self-evolution-light.png?v=20339ca5">
     <img src="./assets/readme/poster-self-evolution.png?v=60e1ce52" width="100%" alt="TTTIM-skills self-refactoring comparison: plain Markdown table and ASCII tree vs. dual-theme hero and one-line install">
   </picture>
 </p>
+<p>
+  <sub>Fig. 3 &nbsp;<b>Self-hosted homepage evolution</b>. Compares initial commit a0a1807 against the dual-theme spreads and one-line install.</sub>
+</p>
 
 </details>
 
-<br>
+<h2 id="architecture">Architecture &amp; layout</h2>
 
-<h1 id="architecture" align="center"><sub><samp>02</samp></sub><br>Architecture &amp; layout<br><sub>Source and build paths</sub></h1>
-
-<p align="center">
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=bc1b7cbe">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=724ad131">
-    <img src="./assets/readme/arch-light.svg?v=724ad131" width="100%" alt="Four agent runtimes share one source: MonoPDF builds and preflights PDF pages and scientific figures, while Readme inspects the repo to render spreads and architecture maps">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=a82c5897">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=e8649083">
+    <img src="./assets/readme/arch-light.svg?v=e8649083" width="100%" alt="Four agent runtimes share one source: install.sh symlinks local skill dirs feeding MonoPDF and Readme build and QA pipelines">
   </picture>
+</p>
+<p>
+  <sub>Fig. 4 &nbsp;<b>Distribution and build pipelines</b>. Dashed lines write symlinks; amber marks the README pipeline. Source: arch.toml</sub>
 </p>
 
 ```text
 TTTIM-skills/
 ├── AGENTS.md                          # Contributor rules; CLAUDE.md links here
 ├── .claude-plugin/marketplace.json    # Claude Code plugin and skill list
-├── install.sh                         # Link skills into local agent directories
-├── assets/readme/                     # Headers, specimens and architecture SVGs
+├── install.sh                         # Symlink skills into local agent dirs
+├── assets/readme/                     # Headers, spreads, arch.toml, provenance
 └── skills/
     ├── TTT-MonoPDF-skill/
     │   ├── SKILL.md                   # Steps from data to report
-    │   ├── references/template.tex    # Bilingual report template
-    │   ├── references/scientific-figures.md  # Figure sizes, contours and checks
-    │   └── scripts/sci_plot.py        # Export vectors, previews and evidence files
+    │   ├── references/                # Bilingual LaTeX template and figure spec
+    │   └── scripts/sci_plot.py        # Export vectors, previews, evidence
     └── TTT-Readme-skill/
-        ├── SKILL.md                   # Choose what to show from the repository
-        ├── references/                # Page structures, layouts and copy rules
-        ├── assets/fonts/              # Display fonts and their OFL licenses
+        ├── SKILL.md                   # Evidence-first README workflow
+        ├── references/                # Page skeletons, visual spec, copy rules
+        ├── assets/fonts/              # Bundled SIL OFL display fonts
         └── scripts/
-            ├── arch_diagram.py        # Draw architecture SVGs for both themes
-            ├── browser_stage.py       # Composite transparent spreads in Chromium
-            ├── editorial_panel.py     # Lay out panels in Pillow without a browser
-            └── verify_readme.py       # Check links, copy and dark/light previews
+            ├── probe.py · deps.py · cast.py     # Probe, import graph, PTY cast
+            ├── cartograph.py · browser_stage.py # Declarative SVG and spreads
+            └── verify_readme.py · qa_*.py       # Copy, geometry, 390px QA
 ```
 
-<h1 id="quickstart" align="center"><sub><samp>03</samp></sub><br>Quick install<br><sub>One-command setup</sub></h1>
+<h2 id="quickstart">Quick install</h2>
 
 ```sh
 # Install all skills globally across supported coding agents
@@ -132,21 +130,17 @@ cd TTTIM-skills && ./install.sh
 
 </details>
 
-<br>
-
-<h1 id="catalog" align="center"><sub><samp>04</samp></sub><br>Catalog<br><sub>Included skills</sub></h1>
+<h2 id="catalog">Catalog</h2>
 
 | Skill | What it does | Entrypoints |
 | :--- | :--- | :--- |
 | **TTT&#8209;MonoPDF&#8209;skill** | Compiles Swiss-style Chinese/English briefs, benchmark reports, and modeling papers via XeLaTeX with TikZ diagrams, 1:1 mm Python vector plots (including 1:5 topographic contours), and conservation checks | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[SciPlot](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
-| **TTT&#8209;Readme&#8209;skill** | Inspects codebases first to build open dual-theme architecture SVGs and curated trees, paired with `@2x` transparent browser spreads, OFL fonts, and Humanizer copy checks | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[Scripts](./skills/TTT-Readme-skill/scripts/browser_stage.py) |
+| **TTT&#8209;Readme&#8209;skill** | Captures import graphs and PTY terminal replays via probe, deps, and cast, draws font-embedded dual-theme diagrams with cartograph, and gates 390px/880px legibility and Humanizer copy | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[Cartograph](./skills/TTT-Readme-skill/scripts/cartograph.py) |
 
-<br>
+<h2 id="notes">Prerequisites &amp; notes</h2>
 
-<h1 id="notes" align="center"><sub><samp>05</samp></sub><br>Prerequisites &amp; notes<br><sub>Runtime requirements</sub></h1>
-
-- **PDF &amp; scientific figures**: **TTT-MonoPDF-skill** expects XeLaTeX (MacTeX or TeX Live) and Poppler (`pdftoppm`); quantitative vector figures use Python 3 with NumPy, Matplotlib, and SciPy (or run directly via `uv run`).
-- **Panel composer**: **TTT-Readme-skill** runs on Python 3, Pillow, and local headless Chrome or Chromium for `@2x` transparent spread rendering. The three SIL OFL typefaces used by the spreads are bundled inside the skill folder.
+- **PDF &amp; scientific figures**: **TTT-MonoPDF-skill** expects XeLaTeX (MacTeX or TeX Live) and Poppler (`pdftoppm`); quantitative vector figures use Python 3 with NumPy, Matplotlib, and SciPy (or run via `uv run`).
+- **Evidence, diagrams &amp; QA**: **TTT-Readme-skill** runs on Python 3, Pillow, and local headless Chrome or Chromium for geometry and 390px/880px QA renders. Bundled SIL OFL fonts embed directly, and optional fontTools WOFF2 subsetting runs via `uv`.
 - **Contributing**: The local symlink installer targets macOS and Linux. Directory layout and naming rules are documented in [AGENTS.md](./AGENTS.md).
 
 <hr>
