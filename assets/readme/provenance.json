@@ -1,0 +1,33 @@
+{
+  "assets": {
+    "assets/readme/arch-dark.svg": {
+      "captured_at": "2026-12-01T05:25:08+00:00",
+      "cmd": "cartograph.py /Users/tim/DEV/Skill/assets/readme/arch.toml --out /Users/tim/DEV/Skill/assets/readme --stem arch --repo /Users/tim/DEV/Skill",
+      "commit": "b4fdfa9",
+      "inputs": [
+        {
+          "path": "assets/readme/arch.toml",
+          "sha256_8": "acb4a965"
+        }
+      ],
+      "legacy": false,
+      "note": "cartograph strata diagram",
+      "sha256_8": "9a7a21e0"
+    },
+    "assets/readme/arch-light.svg": {
+      "captured_at": "2026-12-01T05:25:08+00:00",
+      "cmd": "cartograph.py /Users/tim/DEV/Skill/assets/readme/arch.toml --out /Users/tim/DEV/Skill/assets/readme --stem arch --repo /Users/tim/DEV/Skill",
+      "commit": "b4fdfa9",
+      "inputs": [
+        {
+          "path": "assets/readme/arch.toml",
+          "sha256_8": "acb4a965"
+        }
+      ],
+      "legacy": false,
+      "note": "cartograph strata diagram",
+      "sha256_8": "1e7e0307"
+    }
+  },
+  "version": 1
+}

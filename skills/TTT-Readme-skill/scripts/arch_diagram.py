@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Composable primitives for transparent dual-theme SVG architecture & tree diagrams.
+"""Legacy builder; prefer cartograph.py (declarative spec, measured text, embedded font, legend).
+
+Composable primitives for transparent dual-theme SVG architecture & tree diagrams.
 
 Generates paired `arch-dark.svg` and `arch-light.svg` files with a transparent SVG root
 (`rgba(0,0,0,0)`) so architecture diagrams sit natively on GitHub Dark (#0d1117),
