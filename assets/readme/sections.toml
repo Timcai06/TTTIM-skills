@@ -1,0 +1,65 @@
+theme = "monograph"
+accent_dark = "#e0a96d"
+accent_light = "#9a6700"
+
+# Chinese section plates (README.md)
+[[sections]]
+stem = "sec-01"
+index = "01"
+title = "实际产出预览"
+kicker = "PLATE I · SPECIMENS"
+
+[[sections]]
+stem = "sec-02"
+index = "02"
+title = "架构与目录结构"
+kicker = "PLATE II · TOPOLOGY"
+
+[[sections]]
+stem = "sec-03"
+index = "03"
+title = "快速安装"
+kicker = "PLATE III · INSTALL"
+
+[[sections]]
+stem = "sec-04"
+index = "04"
+title = "技能目录"
+kicker = "PLATE IV · CATALOG"
+
+[[sections]]
+stem = "sec-05"
+index = "05"
+title = "运行前提与说明"
+kicker = "PLATE V · RUNTIME"
+
+# English section plates (README.en.md)
+[[sections]]
+stem = "sec-01-en"
+index = "01"
+title = "Selected skills"
+kicker = "PLATE I · SPECIMENS"
+
+[[sections]]
+stem = "sec-02-en"
+index = "02"
+title = "Architecture & layout"
+kicker = "PLATE II · TOPOLOGY"
+
+[[sections]]
+stem = "sec-03-en"
+index = "03"
+title = "Quick install"
+kicker = "PLATE III · INSTALL"
+
+[[sections]]
+stem = "sec-04-en"
+index = "04"
+title = "Catalog"
+kicker = "PLATE IV · CATALOG"
+
+[[sections]]
+stem = "sec-05-en"
+index = "05"
+title = "Prerequisites & notes"
+kicker = "PLATE V · RUNTIME"

@@ -1,8 +1,11 @@
 title = "TTTIM-skills distribution and build pipelines"
 desc = "Distribution manifest and install.sh symlink targets feeding TTT-MonoPDF-skill and TTT-Readme-skill toolchains"
+theme = "monograph"
 layout = "strata"
-width = 720
-source = "manifest + source check @{sha}"
+width = 760
+plate = "PLATE II — SYSTEM TOPOLOGY"
+rev = "SCALE 1:1 · REV @{sha}"
+source = "arch.toml @{sha}"
 accent_dark = "#e0a96d"
 accent_light = "#9a6700"
 
@@ -62,8 +65,8 @@ layer = "tooling"
 
 [[nodes]]
 id = "readme_out"
-label = "cartograph -> verify"
-note = "browser_stage + 390px QA"
+label = "masthead · cartograph"
+note = "plates + 390px/880px QA"
 layer = "tooling"
 accent = true
 

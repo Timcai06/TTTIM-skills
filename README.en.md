@@ -1,35 +1,23 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg?v=99e230ee">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg?v=3d43a40a">
-    <img src="./assets/readme/hero-light.svg?v=3d43a40a" width="100%" alt="TTTIM / skills: Reusable PDF report and GitHub README workflows for coding agents">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg?v=a14bd0d6">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg?v=60405528">
+    <img src="./assets/readme/hero-light.svg?v=60405528" width="100%" alt="TTTIM / SKILLS: Swiss-editorial PDF reports and zero-mockup GitHub README toolchains for coding agents">
   </picture>
 </p>
 
-<p>
-  <a href="./README.md"><kbd>中文 ↗</kbd></a> · <kbd>English</kbd>
-</p>
+<p><a href="./README.md">中文 ↗</a> · English &nbsp;&nbsp;|&nbsp;&nbsp; <a href="#showcase">01 Specimens</a> · <a href="#architecture">02 Topology</a> · <a href="#quickstart">03 Install</a> · <a href="#catalog">04 Catalog</a> · <a href="#notes">05 Runtime</a> · <a href="./AGENTS.md">AGENTS.md ↗</a></p>
 
-<p>
-  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-Open_Spec-24292f?style=flat-square" alt="Agent Skills Open Spec"></a>
-  <img src="https://img.shields.io/badge/Claude_Code-24292f?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code">
-  <img src="https://img.shields.io/badge/Gemini_·_Codex_·_Cursor-24292f?style=flat-square" alt="Gemini, Codex, and Cursor">
-</p>
+<p><b>My personal collection of reusable AI Agent skills.</b> Maintains Swiss-editorial PDF layouts, static codebase probes, monograph SVG plates, and legibility gates in one repository for Claude Code, Gemini, Codex, and Cursor.</p>
 
+<a id="showcase"></a>
 <p>
-  <b>My personal collection of reusable AI Agent skills.</b><br>
-  <sub>Layout scripts, evidence probes, open-source fonts, and verification gates for executive PDFs and GitHub READMEs, maintained in one repo for Claude Code, Gemini, Codex, and Cursor.</sub>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/sec-01-en-dark.svg?v=581cfa24">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/sec-01-en-light.svg?v=3c4ae21e">
+    <img src="./assets/readme/sec-01-en-light.svg?v=3c4ae21e" width="100%" alt="01 Selected skills: PLATE I SPECIMENS section header">
+  </picture>
 </p>
-
-<p>
-  <a href="#showcase"><kbd>Showcase ↓</kbd></a>
-  <a href="#architecture"><kbd>Architecture ↓</kbd></a>
-  <a href="#quickstart"><kbd>Quick install ↓</kbd></a>
-  <a href="#catalog"><kbd>Catalog ↓</kbd></a>
-  <a href="./AGENTS.md"><kbd>AGENTS.md ↗</kbd></a>
-</p>
-
-<h2 id="showcase">Selected skills</h2>
 
 <p>
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md">
@@ -72,13 +60,20 @@
 
 </details>
 
-<h2 id="architecture">Architecture &amp; layout</h2>
+<a id="architecture"></a>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/sec-02-en-dark.svg?v=45d2a3db">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/sec-02-en-light.svg?v=03317077">
+    <img src="./assets/readme/sec-02-en-light.svg?v=03317077" width="100%" alt="02 Architecture and layout: PLATE II TOPOLOGY section header">
+  </picture>
+</p>
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=a82c5897">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=e8649083">
-    <img src="./assets/readme/arch-light.svg?v=e8649083" width="100%" alt="Four agent runtimes share one source: install.sh symlinks local skill dirs feeding MonoPDF and Readme build and QA pipelines">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=bec2e184">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=31934f47">
+    <img src="./assets/readme/arch-light.svg?v=31934f47" width="100%" alt="Four agent runtimes share one source: install.sh symlinks local skill dirs feeding MonoPDF and Readme build and QA pipelines">
   </picture>
 </p>
 <p>
@@ -90,23 +85,31 @@ TTTIM-skills/
 ├── AGENTS.md                          # Contributor rules; CLAUDE.md links here
 ├── .claude-plugin/marketplace.json    # Claude Code plugin and skill list
 ├── install.sh                         # Symlink skills into local agent dirs
-├── assets/readme/                     # Headers, spreads, arch.toml, provenance
+├── assets/readme/                     # hero/sections/arch specs, SVGs, provenance
 └── skills/
     ├── TTT-MonoPDF-skill/
     │   ├── SKILL.md                   # Steps from data to report
     │   ├── references/                # Bilingual LaTeX template and figure spec
     │   └── scripts/sci_plot.py        # Export vectors, previews, evidence
     └── TTT-Readme-skill/
-        ├── SKILL.md                   # Evidence-first README workflow
-        ├── references/                # Page skeletons, visual spec, copy rules
+        ├── SKILL.md                   # Evidence-first monograph README workflow
+        ├── references/                # Visual spec, repo-gene skeletons, copy rules
         ├── assets/fonts/              # Bundled SIL OFL display fonts
         └── scripts/
-            ├── probe.py · deps.py · cast.py     # Probe, import graph, PTY cast
-            ├── cartograph.py · browser_stage.py # Declarative SVG and spreads
-            └── verify_readme.py · qa_*.py       # Copy, geometry, 390px QA
+            ├── probe.py · deps.py · cast.py          # Probe, import graph, PTY cast
+            ├── masthead.py · section_plate.py        # Masthead and section SVGs
+            ├── cartograph.py · browser_stage.py      # Topology plates and spreads
+            └── verify_readme.py · qa_*.py            # Copy, geometry, 390px QA
 ```
 
-<h2 id="quickstart">Quick install</h2>
+<a id="quickstart"></a>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/sec-03-en-dark.svg?v=cfad177f">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/sec-03-en-light.svg?v=5666da55">
+    <img src="./assets/readme/sec-03-en-light.svg?v=5666da55" width="100%" alt="03 Quick install: PLATE III INSTALL section header">
+  </picture>
+</p>
 
 ```sh
 # Install all skills globally across supported coding agents
@@ -130,17 +133,31 @@ cd TTTIM-skills && ./install.sh
 
 </details>
 
-<h2 id="catalog">Catalog</h2>
+<a id="catalog"></a>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/sec-04-en-dark.svg?v=b6dc94fd">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/sec-04-en-light.svg?v=e99e32bf">
+    <img src="./assets/readme/sec-04-en-light.svg?v=e99e32bf" width="100%" alt="04 Catalog: PLATE IV CATALOG section header">
+  </picture>
+</p>
 
 | Skill | What it does | Entrypoints |
 | :--- | :--- | :--- |
 | **TTT&#8209;MonoPDF&#8209;skill** | Compiles Swiss-style Chinese/English briefs, benchmark reports, and modeling papers via XeLaTeX with TikZ diagrams, 1:1 mm Python vector plots (including 1:5 topographic contours), and conservation checks | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[SciPlot](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
-| **TTT&#8209;Readme&#8209;skill** | Captures import graphs and PTY terminal replays via probe, deps, and cast, draws font-embedded dual-theme diagrams with cartograph, and gates 390px/880px legibility and Humanizer copy | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[Cartograph](./skills/TTT-Readme-skill/scripts/cartograph.py) |
+| **TTT&#8209;Readme&#8209;skill** | Captures import graphs and PTY terminal replays via probe, deps, and cast, builds font-embedded monograph mastheads, section plates, and topology SVGs, and gates 390px/880px legibility and Humanizer copy | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[Cartograph](./skills/TTT-Readme-skill/scripts/cartograph.py) |
 
-<h2 id="notes">Prerequisites &amp; notes</h2>
+<a id="notes"></a>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/sec-05-en-dark.svg?v=a06503ba">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/sec-05-en-light.svg?v=22b598ec">
+    <img src="./assets/readme/sec-05-en-light.svg?v=22b598ec" width="100%" alt="05 Prerequisites and notes: PLATE V RUNTIME section header">
+  </picture>
+</p>
 
 - **PDF &amp; scientific figures**: **TTT-MonoPDF-skill** expects XeLaTeX (MacTeX or TeX Live) and Poppler (`pdftoppm`); quantitative vector figures use Python 3 with NumPy, Matplotlib, and SciPy (or run via `uv run`).
-- **Evidence, diagrams &amp; QA**: **TTT-Readme-skill** runs on Python 3, Pillow, and local headless Chrome or Chromium for geometry and 390px/880px QA renders. Bundled SIL OFL fonts embed directly, and optional fontTools WOFF2 subsetting runs via `uv`.
+- **Mastheads, plates &amp; QA**: **TTT-Readme-skill** runs on Python 3, Pillow, and local headless Chrome or Chromium for geometry and 390px/880px QA renders. Bundled SIL OFL fonts embed directly, and optional fontTools WOFF2 subsetting runs via `uv`.
 - **Contributing**: The local symlink installer targets macOS and Linux. Directory layout and naming rules are documented in [AGENTS.md](./AGENTS.md).
 
 <hr>
