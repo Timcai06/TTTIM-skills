@@ -1,8 +1,8 @@
-# Publication-Grade Scientific Figures (`TTT-MonoPDF-skill`)
+# Publication-Grade Scientific Figures & Topographic Surveys (`TTT-MonoPDF-skill`)
 
-When an executive report, benchmark whitepaper, or modeling paper contains **quantitative evidence** (trade-off frontiers, parameter sensitivity surfaces, latency/error distributions, flow conservation, or cost attribution), **never** draw crude hand-coded TikZ bar rectangles or dump default rainbow `matplotlib` PNGs.
+When an executive report, benchmark whitepaper, or modeling paper contains **quantitative evidence** (trade-off frontiers, parameter response surfaces, latency/error distributions, flow conservation, or cost attribution), **never** draw crude hand-coded TikZ bar rectangles, rainbow `imshow` heatmaps, or symmetric `(x-x0)^2 + (y-y0)^2` concentric toy circles.
 
-Use `scripts/sci_plot.py` to generate **1:1 physical-scale vector `.pdf` figures (`pdf.fonttype = 42`)** with arithmetic conservation checks, and embed them cleanly into XeLaTeX via `\includegraphics[width=\linewidth]{...}`.
+Use `scripts/sci_plot.py` to generate **1:1 natural-size millimeter vector `.pdf` figures (`pdf.fonttype = 42`)** with `pdfinfo`/`pdffonts` preflight checks and SHA-256 `.evidence.json` arithmetic conservation proofs.
 
 ---
 
@@ -11,45 +11,44 @@ Use `scripts/sci_plot.py` to generate **1:1 physical-scale vector `.pdf` figures
 | Evidence Type | Tool | Examples |
 | :--- | :--- | :--- |
 | **Qualitative Architecture & State Flow** | **TikZ** (inline `.tex`) | Swimlane responsibility boundaries, layered decoupling stacks, stage pipelines |
-| **Quantitative Data, Distributions & Surfaces** | **`scripts/sci_plot.py`** (vector `.pdf`) | `2×2` composite evidence closures: Pareto frontiers (`★`), contour heatmaps, ridgeline KDEs, proportional Sankey ribbons, accounting-closed waterfalls, solid/hollow bubble matrices |
-| **Exact Multi-Metric Ledger** | **`booktabs` Three-Line Table** | Exact precision numbers across baselines and ablations |
+| **Quantitative Data, Distributions & Surfaces** | **`scripts/sci_plot.py`** (1:1 mm vector `.pdf`) | `2×2` composite closures: Pareto frontiers, `1:5` scientific topographic contour surveys (`SurveyReticle` + downhill hachures), ridgeline KDEs, accounting-closed waterfalls |
+| **Exact Multi-Metric Ledger** | **`booktabs` Three-Line Table** | Exact precision numbers across baselines and ablations (`siunitx` / tabular figures) |
 
 ---
 
-## 2. Five Non-Negotiable Journal Standards
+## 2. Six Non-Negotiable Paper-Grade Standards
 
-1. **1:1 Physical Width & Vector TrueType (`pdf.fonttype = 42`)**:
-   - Design figures at `figsize=(6.693, H)` (`17.0 cm`, exact A4 `\linewidth` with `2 cm` margins in `references/template.tex`).
-   - Set `base_size = 8.4–9.0` in `apply_pub_style()` using `Helvetica Neue` + `PingFang SC` so axis labels and callouts match surrounding `9.5–10pt` XeLaTeX prose with zero scaling distortion.
-2. **2×2 Composite Evidence Closure Over Sparse Single Charts**:
-   - Group related proofs into a tight `2×2` or `1×2` `layout="constrained"` multi-panel figure with left-aligned bold lowercase panel headers (`a  Title`, `b  Title` via `panel_title()`, no parentheses).
-3. **Tufte Data-Ink Discipline**:
-   - Despine top and right borders (`clean_axis()`), use quiet `0.55pt` structural gridlines, and prefer inline `direct_label()` callouts + `★` optimal markers over boxed corner legends.
-4. **Two Validated Color Modes**:
-   - `mode="mono"` (**Default for Swiss Monochrome Executive PDFs**): `#14181F` ink + calibrated grays + hollow/solid markers (`○`/`●`) + `////` hatching + `★` knee-point star. Survives black-and-white laser printing with zero loss.
-   - `mode="academic"` (**Low-Saturation Journal Mode**): `#252B31` ink + `#2878A5` blue + `#238B85` teal + `#D57C35` ochre accent (reserved for `★` selected optimum, threshold lines, or adverse tails).
-5. **Arithmetic Conservation & Anti-Hallucination Audit (`save_verified_figure()`)**:
-   - Assert quantitative invariants in Python before saving:
-     - Flow / Sankey diagrams: `assert abs(sum_in - sum_out) < 1e-6`
-     - Cost / metric waterfalls: `assert abs(baseline + sum(deltas) - final) < 1e-6`
-     - Sample counts & table parity: numbers plotted in figures **must** match the numbers cited in `booktabs` tables and prose.
-   - Emit `<stem>.evidence.json` alongside `<stem>.pdf` recording the SHA256 digest and verified invariants.
+1. **1:1 Natural Millimeter Geometry — Zero `\includegraphics` Scaling**:
+   - Size every figure in exact millimeters (`MM = 1 / 25.4`, e.g. `170.0 × 114.0 mm` matching A4 `\linewidth` with `20 mm` margins) using explicit `GridSpec` or `make_mm_figure(width_mm, height_mm, margins_mm)` rather than `tight_layout` or `bbox_inches="tight"`.
+   - Embed in XeLaTeX at **100% natural scale** (`\includegraphics{figs/benchmark_quad_mono.pdf}` with **no `width=` scaling**), so `7.7pt` axis labels, `8.7pt` panel titles, `0.5pt` spines, and `0.42pt` grid hairlines never distort, and stacked panels align vertically to `< 0.1 mm`.
+2. **Cartographic Topographic Contours (`topographic_contour_survey()`) — Ban Toy Bullseyes**:
+   - Real loss/cost/parameter landscapes exhibit **asymmetric penalty ridges, domain-warped gullies, saddle cols (`◇`), and a quiet convergence basin**—never concentric ellipses from a textbook quadratic.
+   - Render **20+ elevation levels in a Swisstopo `1:5` cadence**: 4 fine intermediate contours (`0.33pt` muted stroke, progressive opacity) per **1 bold index contour (`0.76pt` primary ink / deep pine `#1D6A4F`)**, paired with **perpendicular downhill hachure ticks (`-∇Z`)** and a **`SurveyReticle`** (dashed feasible envelope + 4-corner L-bracket target sector + center datum dot) instead of a cartoon 5-point star.
+3. **Honest State Encoding & Grayscale Separability (`chart-ref` Rules)**:
+   - Never conflate zero, missing, and incomplete buckets: encode **real `0`** as a `1.5pt` baseline ink cap, **missing data** as a baseline hollow circle `○` + note (excluded from denominators, never bridged across days), and **partial/open windows** as stroked hollow bars/markers.
+   - Insert a `0.4pt` white hairline gap between stacked segments of similar luminance so charts remain legible in monochrome print.
+4. **Two Validated Palettes**:
+   - `mode="mono"` (**Default for Monochrome Executive PDFs**): `#14181F` ink + multi-stop survey grays + `////` hatching + precision reticle/markers.
+   - `mode="academic"` (**Restrained Scientific Survey Mode**): `#1B1D1C` ink + `#1D6A4F` pine index contours + `#2878A5` steel blue + `#C26D27` ochre threshold/knee accent.
+5. **Preflight & Arithmetic Conservation Audit (`save_verified_figure()`)**:
+   - `verify_pdf_figure()` runs `pdfinfo` + `pdffonts` to assert physical size within `±0.25 mm` and **zero Type 3 bitmap fonts**.
+   - Assert exact conservation (`abs(baseline + sum(deltas) - final) < 1e-9`, integer half-up share rounding noted in captions when `≠ 100.0%`) and write `<stem>.evidence.json`.
 
 ---
 
 ## 3. Running & Embedding Into XeLaTeX
 
 ```bash
-# Run with uv (auto-resolves numpy/matplotlib/scipy) or any scientific Python environment:
-uv run "<skill-dir>/scripts/sci_plot.py" --demo /tmp/figs --mode mono
+# Run with uv or scientific Python (numpy, matplotlib, scipy):
+uv run "<skill-dir>/scripts/sci_plot.py" --demo /tmp/figs --mode academic
 ```
 
-In your `.tex` document (`\usepackage{graphicx}`):
+In `.tex` (`\usepackage{graphicx}`, natural 1:1 inclusion at `170 mm` `\linewidth`):
 
 ```latex
 \begin{center}
-  \includegraphics[width=\linewidth]{figs/benchmark_quad_mono.pdf}
+  \includegraphics{figs/benchmark_quad_academic.pdf}
 \end{center}
 \vspace{-0.2cm}
-\Note{图 1\hspace{0.6em}\textbf{路由门控机制实证闭环（$N=1{,}248$ 条线上回放）}：a 为 48 组候选的成本—漏召非支配前沿（$\star$ 为选定方案 D）；b 为门控阈值 $\tau$ 与摘要窗口响应等高面；c 为四组策略端到端延迟核密度山脊与 2.0\,s SLA 超时尾部；d 为单轮均摊成本增减闭合。}
+\Note{图 1\hspace{0.6em}\textbf{路由门控机制实证与参数势能面测绘（$N=1{,}248$）}：a 为 53 组候选的成本—漏召非支配前沿；b 为门控阈值 $\tau$ 与摘要窗口 $W$ 的 21 层 1:5 计曲线测绘等高图（含示坡线、鞍部 $\diamond$ 与可行包络准星）；c 为四组策略延迟核密度山脊；d 为单轮均摊成本增减闭合。}
 ```

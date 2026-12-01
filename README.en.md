@@ -42,7 +42,7 @@
   </a>
 </p>
 <p align="center">
-  <sub><b>Routing cost and latency, in two pages.</b> The left sheet maps the fast and slow paths in TikZ. The right prints the Python vector figures at 1:1 mm scale. In panel b, the 1:5 topographic contours mark every fifth level in bold; short ticks point toward lower cost. The figures use illustrative data.</sub><br>
+  <sub><b>Executive Briefs &amp; 1:1 mm Scientific Figure PDFs</b>: Pairs flat TikZ routing diagrams on the left sheet with 1:1 natural-scale Python 2×2 vector plots on the right (including 21-level 1:5 topographic contours, downhill hachures, and a feasible-envelope reticle) plus a three-line table.</sub><br>
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md"><kbd>View TTT-MonoPDF-skill ↗</kbd></a>
 </p>
 
@@ -80,7 +80,8 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=bc1b7cbe">
-    <img src="./assets/readme/arch-light.svg?v=724ad131" width="100%" alt="Four agent runtimes share one source. MonoPDF builds and checks PDF pages; Readme renders spreads and checks the repository homepage.">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=724ad131">
+    <img src="./assets/readme/arch-light.svg?v=724ad131" width="100%" alt="Four agent runtimes share one source: MonoPDF builds and preflights PDF pages and scientific figures, while Readme inspects the repo to render spreads and architecture maps">
   </picture>
 </p>
 
@@ -137,8 +138,8 @@ cd TTTIM-skills && ./install.sh
 
 | Skill | What it does | Entrypoints |
 | :--- | :--- | :--- |
-| **TTT&#8209;MonoPDF&#8209;skill** | Compiles Swiss-style Chinese/English briefs, benchmark reports, and modeling papers via XeLaTeX with TikZ diagrams, Python vector scientific plots, and conservation checks | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[SciPlot](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
-| **TTT&#8209;Readme&#8209;skill** | Designs and refactors bilingual GitHub READMEs using bundled OFL fonts, `@2x` transparent browser spreads, and Humanizer copy validation | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[Scripts](./skills/TTT-Readme-skill/scripts/browser_stage.py) |
+| **TTT&#8209;MonoPDF&#8209;skill** | Compiles Swiss-style Chinese/English briefs, benchmark reports, and modeling papers via XeLaTeX with TikZ diagrams, 1:1 mm Python vector plots (including 1:5 topographic contours), and conservation checks | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[SciPlot](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
+| **TTT&#8209;Readme&#8209;skill** | Inspects codebases first to build open dual-theme architecture SVGs and curated trees, paired with `@2x` transparent browser spreads, OFL fonts, and Humanizer copy checks | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[Scripts](./skills/TTT-Readme-skill/scripts/browser_stage.py) |
 
 <br>
 

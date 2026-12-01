@@ -42,7 +42,7 @@
   </a>
 </p>
 <p align="center">
-  <sub><b>路由成本与延迟，两页报告。</b>左页用 TikZ 标出快慢通道，右页按 1:1 毫米原尺寸排入 Python 科研矢量图。图 b 的 1:5 测绘等高线每五级加粗一条，短线指向成本下降的一侧。图中数据用于展示绘图方法。</sub><br>
+  <sub><b>瑞士编辑风报告与 1:1 毫米级科研图表 PDF</b>：左页用扁平 TikZ 排布快慢双通道路由，右页按 1:1 物理尺寸嵌入 Python 导出的 2×2 科研矢量图（含 21 层 1:5 计曲线测绘等高图、示坡短刻度与可行域准星）及三线表。</sub><br>
   <a href="./skills/TTT-MonoPDF-skill/SKILL.md"><kbd>查看 TTT-MonoPDF-skill ↗</kbd></a>
 </p>
 
@@ -80,7 +80,8 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=bc1b7cbe">
-    <img src="./assets/readme/arch-light.svg?v=724ad131" width="100%" alt="四种 Agent 共用一套技能文件。MonoPDF 编译并检查 PDF；Readme 生成展板，检查仓库首页。">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=724ad131">
+    <img src="./assets/readme/arch-light.svg?v=724ad131" width="100%" alt="四种 Agent 共用一套技能文件：MonoPDF 编译并预检 PDF 与科研图表，Readme 扫描仓库生成透明展板与架构图">
   </picture>
 </p>
 
@@ -137,8 +138,8 @@ cd TTTIM-skills && ./install.sh
 
 | 技能 | 做什么 | 入口 |
 | :--- | :--- | :--- |
-| **TTT&#8209;MonoPDF&#8209;skill** | 用 XeLaTeX 编译瑞士编辑风汇报、白皮书与建模报告 PDF，内置扁平 TikZ 架构图、Python 科研论文矢量复合图脚本与算术守恒校验 | [技能说明](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[绘图](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
-| **TTT&#8209;Readme&#8209;skill** | 为 GitHub 仓库或个人主页编写中英双语 README，内置开源展示字体、透明画布渲染引擎与去 AI 味校验工具 | [技能说明](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[脚本](./skills/TTT-Readme-skill/scripts/browser_stage.py) |
+| **TTT&#8209;MonoPDF&#8209;skill** | 用 XeLaTeX 编译瑞士编辑风汇报、白皮书与建模报告 PDF，内置扁平 TikZ 架构图、1:1 毫米级 Python 科研矢量图（含 1:5 测绘等高图）与算术守恒校验 | [技能说明](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[绘图](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
+| **TTT&#8209;Readme&#8209;skill** | 先扫描代码仓提炼双主题透明架构图与职责树，配合 `@2x` 透明画布展板、开源字体与去 AI 味校验编写中英双语仓库首页 | [技能说明](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[脚本](./skills/TTT-Readme-skill/scripts/browser_stage.py) |
 
 <br>
 
