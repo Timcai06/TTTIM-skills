@@ -207,7 +207,7 @@ def check_asset_polarity_and_svg_copy(root: Path) -> list[tuple[str, str]]:
 
     for svg in sorted(assets_dir.glob("*.svg")):
         content = svg.read_text(encoding="utf-8")
-        if svg.name.startswith(('hero-', 'arch-', 'flow-', 'tree-', 'cast-', 'sec-')):
+        if svg.name.startswith(('hero-', 'arch-', 'flow-', 'tree-', 'cast-', 'sec-', 'plot-', 'fig-', 'pareto-', 'ablation-')):
             try:
                 if _has_opaque_canvas(ET.fromstring(content)):
                     issues.append((

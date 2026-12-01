@@ -45,6 +45,29 @@ def render_section_svg(
             f"</svg>\n"
         )
 
+    if theme == "paper":
+        ink = "#161614" if light else "#f3f1ec"
+        muted = "#59636e" if light else "#9da7b3"
+        hairline = "#d0d7de" if light else "#30363d"
+        accent = acc_light if light else acc_dark
+        sec_num = f"§ {index}"
+        css = (
+            svgfont.embed_font(svgfont.CRIMSON_ITALIC_TTF, sec_num, "TTTSecSerif", 400, "italic")
+            + svgfont.embed_font(svgfont.DM_MONO_TTF, kicker, "TTTSecMono", 400, "normal")
+        )
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 52" width="840" height="52" role="img">\n'
+            f"  <title>{escape(sec_num + ' ' + title)}</title>\n"
+            f"  <style>{css}</style>\n"
+            f'  <line x1="0" y1="5" x2="840" y2="5" stroke="{ink}" stroke-opacity="0.75" stroke-width="1.6"/>\n'
+            f'  <line x1="0" y1="9" x2="840" y2="9" stroke="{hairline}" stroke-width="0.8"/>\n'
+            f'  <line x1="0" y1="5" x2="54" y2="5" stroke="{accent}" stroke-width="2.2"/>\n'
+            f'  <text x="0" y="38" font-family="\'TTTSecSerif\', Georgia, serif" font-style="italic" font-size="26" fill="{accent}">{escape(sec_num)}</text>\n'
+            f'  <text x="58" y="37" font-family="{CJK_STACK}" font-size="20" font-weight="600" fill="{ink}">{escape(title)}</text>\n'
+            f'  <text x="840" y="35" text-anchor="end" font-family="\'TTTSecMono\', ui-monospace, Menlo, monospace" font-size="15.5" letter-spacing="0.8" fill="{muted}">{escape(kicker)}</text>\n'
+            f"</svg>\n"
+        )
+
     # monograph (default)
     ink = "#161614" if light else "#f3f1ec"
     muted = "#59636e" if light else "#9da7b3"
@@ -78,8 +101,8 @@ def main() -> int:
     spec_path = args.spec.resolve()
     spec = tomllib.loads(spec_path.read_text(encoding="utf-8"))
     theme = str(spec.get("theme", "monograph")).lower()
-    acc_d = str(spec.get("accent_dark", "#ff6b2b" if theme == "instrument" else "#e0a96d"))
-    acc_l = str(spec.get("accent_light", "#d9480f" if theme == "instrument" else "#9a6700"))
+    acc_d = str(spec.get("accent_dark", "#ff6b2b" if theme == "instrument" else ("#8fe3c0" if theme == "paper" else "#e0a96d")))
+    acc_l = str(spec.get("accent_light", "#d9480f" if theme == "instrument" else ("#1d6a4f" if theme == "paper" else "#9a6700")))
 
     out_dir = args.out.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)

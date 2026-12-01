@@ -204,10 +204,108 @@ def _render_instrument(spec: dict, light: bool) -> str:
     )
 
 
+def _render_paper(spec: dict, light: bool) -> str:
+    """Top-tier AI conference / Nature Machine Intelligence paper masthead."""
+    acc_d = str(spec.get("accent_dark", "#8fe3c0"))
+    acc_l = str(spec.get("accent_light", "#1d6a4f"))
+    p = _palette("monograph", light, acc_d, acc_l)
+
+    t_serif = str(spec.get("title_serif", "MODEL"))
+    t_sep = str(spec.get("title_sep", ":"))
+    t_sans = str(spec.get("title_sans", "NAME"))
+    subtitle = str(spec.get("subtitle", ""))
+    authors = str(spec.get("authors", ""))
+    eb_l = str(spec.get("eyebrow_left", "RESEARCH ARTIFACT · PREPRINT 2026"))
+    eb_r = str(spec.get("eyebrow_right", "CODE & REPRODUCTION"))
+    colophon = list(spec.get("colophon", []))[:3]
+    kpis = list(spec.get("kpis", []))[:4]
+
+    mono_chars = (
+        eb_l + eb_r + authors
+        + "".join(str(c.get("label", "")) + str(c.get("value", "")) for c in colophon)
+        + "".join(str(k.get("label", "")) for k in kpis)
+    )
+    bs_chars = t_sep + t_sans + "".join(str(k.get("value", "")) for k in kpis)
+    cp_chars = t_serif
+
+    css = (
+        svgfont.embed_font(svgfont.DM_MONO_TTF, mono_chars, "TTTMastMono", 400, "normal")
+        + svgfont.embed_font(svgfont.BIG_SHOULDERS_TTF, bs_chars, "TTTMastDisp", 700, "normal")
+        + svgfont.embed_font(svgfont.CRIMSON_ITALIC_TTF, cp_chars, "TTTMastSerif", 400, "italic")
+    )
+    mono = "'TTTMastMono', ui-monospace, Menlo, monospace"
+    disp = "'TTTMastDisp', 'Helvetica Neue', sans-serif"
+    serif = "'TTTMastSerif', Georgia, serif"
+
+    sep_spaced = f" {t_sep} " if t_sep not in (":", "") else (f"{t_sep} " if t_sep == ":" else " ")
+
+    el: list[str] = [
+        _crosshair(12, 12, 5, p["line"]),
+        _crosshair(828, 12, 5, p["line"]),
+        _crosshair(12, 272, 5, p["line"]),
+        _crosshair(828, 272, 5, p["line"]),
+        # Iconic academic journal double-rule top bar
+        f'<line x1="24" y1="18" x2="816" y2="18" stroke="{p["ink"]}" stroke-opacity="0.78" stroke-width="1.8"/>',
+        f'<line x1="24" y1="22" x2="816" y2="22" stroke="{p["hairline"]}" stroke-width="0.8"/>',
+        f'<line x1="24" y1="18" x2="112" y2="18" stroke="{p["accent"]}" stroke-width="2.2"/>',
+        f'<text x="28" y="40" font-family="{mono}" font-size="13.5" letter-spacing="1.0" fill="{p["muted"]}">{escape(eb_l)}</text>',
+        f'<text x="812" y="40" text-anchor="end" font-family="{mono}" font-size="13.5" letter-spacing="1.0" fill="{p["muted"]}">{escape(eb_r)}</text>',
+        f'<line x1="24" y1="50" x2="816" y2="50" stroke="{p["hairline"]}" stroke-width="1"/>',
+        f'<line x1="532" y1="50" x2="532" y2="210" stroke="{p["hairline"]}" stroke-width="1"/>',
+        # Left title + technical subtitle + author/affiliation line
+        f'<text x="28" y="120" fill="{p["ink"]}">'
+        f'<tspan font-family="{serif}" font-style="italic" font-size="64" letter-spacing="-0.8">{escape(t_serif)}</tspan>'
+        f'<tspan font-family="{disp}" font-size="64" font-weight="700" fill="{p["accent"]}">{escape(sep_spaced)}</tspan>'
+        f'<tspan font-family="{disp}" font-size="64" font-weight="700" letter-spacing="0.5">{escape(t_sans)}</tspan>'
+        f"</text>",
+        f'<text x="28" y="158" font-family="{SANS_STACK}" font-size="16" fill="{p["ink"]}" fill-opacity="0.88">{escape(subtitle)}</text>',
+    ]
+    if authors:
+        el.append(f'<text x="28" y="188" font-family="{mono}" font-size="13.5" fill="{p["muted"]}">{escape(authors)}</text>')
+
+    row_ys = [(74, 93, 105), (124, 143, 155), (174, 193, None)]
+    for item, (ly, vy, rule_y) in zip(colophon, row_ys):
+        el.append(f'<text x="548" y="{ly}" font-family="{mono}" font-size="13.5" fill="{p["muted"]}">{escape(str(item.get("label", "")))}</text>')
+        el.append(f'<text x="548" y="{vy}" font-family="{mono}" font-size="13.5" fill="{p["ink"]}">{escape(str(item.get("value", "")))}</text>')
+        if rule_y is not None:
+            el.append(f'<line x1="548" y1="{rule_y}" x2="812" y2="{rule_y}" stroke="{p["hairline"]}" stroke-width="0.8"/>')
+
+    # Bottom 4-col empirical KPI bar + double bottom rule
+    el.append(f'<line x1="24" y1="210" x2="816" y2="210" stroke="{p["hairline"]}" stroke-width="1"/>')
+    if kpis:
+        n_k = len(kpis)
+        col_w = (816.0 - 24.0) / n_k
+        for idx, k in enumerate(kpis):
+            if idx > 0:
+                vx = 24.0 + idx * col_w
+                el.append(f'<line x1="{vx:.1f}" y1="210" x2="{vx:.1f}" y2="266" stroke="{p["hairline"]}" stroke-width="1"/>')
+            kx = 24.0 + idx * col_w + 12.0
+            el.append(
+                f'<text x="{kx:.1f}" y="241" font-family="{disp}" font-size="28" font-weight="700" '
+                f'letter-spacing="0.5" fill="{p["ink"]}">{escape(str(k.get("value", "")))}</text>'
+            )
+            el.append(
+                f'<text x="{kx:.1f}" y="259" font-family="{mono}" font-size="13.5" fill="{p["muted"]}">{escape(str(k.get("label", "")))}</text>'
+            )
+    el.append(f'<line x1="24" y1="268" x2="816" y2="268" stroke="{p["hairline"]}" stroke-width="0.8"/>')
+    el.append(f'<line x1="24" y1="272" x2="816" y2="272" stroke="{p["ink"]}" stroke-opacity="0.72" stroke-width="1.5"/>')
+
+    title_tag = str(spec.get("svg_title", f"{t_serif}{sep_spaced}{t_sans}: {subtitle}"))
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 284" width="840" height="284" role="img">\n'
+        f"  <title>{escape(title_tag)}</title>\n"
+        f"  <style>{css}</style>\n"
+        + "\n".join("  " + line for line in el)
+        + "\n</svg>\n"
+    )
+
+
 def render_masthead(spec: dict, light: bool) -> str:
     theme = str(spec.get("theme", "monograph")).lower()
     if theme == "instrument":
         return _render_instrument(spec, light)
+    if theme == "paper":
+        return _render_paper(spec, light)
     return _render_monograph(spec, light)
 
 

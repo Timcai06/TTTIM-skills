@@ -156,8 +156,8 @@ def _validate_spec(spec: dict) -> None:
         raise ValueError(f"Unsupported layout '{layout}'; expected 'strata' or 'bus'.")
 
     theme_mode = spec.get("theme", "monograph")
-    if theme_mode not in ("monograph", "instrument", "minimal"):
-        raise ValueError(f"Unsupported theme '{theme_mode}'; expected 'monograph', 'instrument', or 'minimal'.")
+    if theme_mode not in ("monograph", "paper", "instrument", "minimal"):
+        raise ValueError(f"Unsupported theme '{theme_mode}'; expected 'monograph', 'paper', 'instrument', or 'minimal'.")
 
     nodes = spec.get("nodes", [])
     node_ids: set[str] = set()
@@ -511,7 +511,7 @@ def _render_strata(spec: dict, theme: Theme, width: int, top_y: float) -> tuple[
         stroke = theme.accent if critical else theme.line
         marker = "arr-acc" if critical else "arr-line"
         elements.append(f'<path d="{d}" {_edge_attrs(kind, weight, stroke, marker)}/>')
-        if theme.mode == "monograph":
+        if theme.mode in ("monograph", "paper"):
             elements.append(f'<circle cx="{pts[0][0]:.1f}" cy="{pts[0][1]:.1f}" r="2.5" fill="{stroke}"/>')
         elif theme.mode == "instrument":
             elements.append(f'<circle cx="{pts[0][0]:.1f}" cy="{pts[0][1]:.1f}" r="2.5" fill="{theme.surface_bg}" stroke="{stroke}" stroke-width="1.2"/>')
@@ -521,6 +521,23 @@ def _render_strata(spec: dict, theme: Theme, width: int, top_y: float) -> tuple[
                 f'stroke-width="{EDGE_WIDTHS.get(weight, 0.75) + 0.5:g}" stroke-dasharray="10 190" '
                 f'stroke-linecap="round" opacity="0.8" vector-effect="non-scaling-stroke"/>'
             )
+        elbl = str(e.get("label", "") or "").strip()
+        if elbl:
+            chars_acc.append(elbl)
+            if len(pts) == 2:
+                mx, my = (pts[0][0] + pts[1][0]) / 2.0, pts[0][1] - 6.0
+                elements.append(_text_el(mx, my, elbl, size=14, fill=theme.accent if critical else theme.muted, anchor="middle"))
+            else:
+                mx = (pts[1][0] + pts[2][0]) / 2.0
+                my = pts[1][1] - 6.0
+                if abs(pts[1][0] - pts[2][0]) < 56.0:
+                    ymid = (pts[0][1] + pts[-1][1]) / 2.0 + 4.0
+                    if pts[2][0] < pts[1][0]:
+                        elements.append(_text_el(min(pts[1][0], pts[2][0]) - 8.0, ymid, elbl, size=14, fill=theme.accent if critical else theme.muted, anchor="end"))
+                    else:
+                        elements.append(_text_el(max(pts[1][0], pts[2][0]) + 8.0, ymid, elbl, size=14, fill=theme.accent if critical else theme.muted, anchor="start"))
+                else:
+                    elements.append(_text_el(mx, my, elbl, size=14, fill=theme.accent if critical else theme.muted, anchor="middle"))
 
     return (elements, cur_y, used_features, chars_acc)
 
@@ -643,21 +660,36 @@ def render_diagram(spec: dict, theme: Theme) -> str:
     top_y = pad
 
     if theme.mode != "minimal":
-        top_y = 48.0
-        plate_l = str(spec.get("plate") or ("PLATE II — SYSTEM TOPOLOGY" if theme.mode == "monograph" else "[SYS.02] SYSTEM TOPOLOGY"))
+        top_y = 52.0 if theme.mode == "paper" else 48.0
+        default_plate = (
+            "FIG. 2 — METHOD ARCHITECTURE"
+            if theme.mode == "paper"
+            else ("PLATE II — SYSTEM TOPOLOGY" if theme.mode == "monograph" else "[SYS.02] SYSTEM TOPOLOGY")
+        )
+        plate_l = str(spec.get("plate") or default_plate)
         plate_r = str(spec.get("rev") or "")
         chars_acc.extend([plate_l, plate_r])
-        if theme.mode == "monograph":
+        if theme.mode == "paper":
+            header_els.append(_crosshair(10, 10, 5, theme.line))
+            header_els.append(_crosshair(width - 10, 10, 5, theme.line))
+            header_els.append(f'<line x1="{pad:.1f}" y1="16" x2="{width - pad:.1f}" y2="16" stroke="{theme.ink}" stroke-opacity="0.78" stroke-width="1.6"/>')
+            header_els.append(f'<line x1="{pad:.1f}" y1="20" x2="{width - pad:.1f}" y2="20" stroke="{theme.hairline}" stroke-width="0.8"/>')
+            header_els.append(_text_el(pad, 39.0, plate_l, size=14, fill=theme.ink, letter_spacing=0.8))
+            if plate_r:
+                header_els.append(_text_el(width - pad, 39.0, plate_r, size=14, fill=theme.muted, anchor="end"))
+        elif theme.mode == "monograph":
             header_els.append(_crosshair(10, 10, 5, theme.line))
             header_els.append(_crosshair(width - 10, 10, 5, theme.line))
             header_els.append(_text_el(pad, 30.0, plate_l, size=14, fill=theme.ink, letter_spacing=0.8))
+            if plate_r:
+                header_els.append(_text_el(width - pad, 30.0, plate_r, size=14, fill=theme.muted, anchor="end"))
         else:
             header_els.append(_l_bracket(8, 8, 1, 1, 10, theme.line, 1.3))
             header_els.append(_l_bracket(width - 8, 8, -1, 1, 10, theme.line, 1.3))
             header_els.append(f'<circle cx="{pad + 4:.1f}" cy="25.0" r="3.5" fill="{theme.accent}"/>')
             header_els.append(_text_el(pad + 15.0, 30.0, plate_l, size=14, fill=theme.ink))
-        if plate_r:
-            header_els.append(_text_el(width - pad, 30.0, plate_r, size=14, fill=theme.muted, anchor="end"))
+            if plate_r:
+                header_els.append(_text_el(width - pad, 30.0, plate_r, size=14, fill=theme.muted, anchor="end"))
 
     if layout == "strata":
         elements, bottom_y, used_features, body_chars = _render_strata(spec, theme, width, top_y)
@@ -722,7 +754,7 @@ def render_diagram(spec: dict, theme: Theme) -> str:
     elements.extend(legend_svg)
     height = int(math.ceil(final_bottom + pad))
 
-    if theme.mode == "monograph":
+    if theme.mode in ("monograph", "paper"):
         elements.append(_crosshair(10, height - 10, 5, theme.line))
         elements.append(_crosshair(width - 10, height - 10, 5, theme.line))
     elif theme.mode == "instrument":
@@ -739,7 +771,7 @@ def render_diagram(spec: dict, theme: Theme) -> str:
         else ""
     )
 
-    if theme.mode == "monograph":
+    if theme.mode in ("monograph", "paper"):
         grid_pat = f'<pattern id="gridpat" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="0.85" fill="{theme.line}" opacity="0.22"/></pattern>'
     else:
         grid_pat = (
@@ -795,8 +827,8 @@ def main() -> int:
                 spec[key] = str(spec[key]).replace("{sha}", sha)
 
     theme_mode = str(spec.get("theme", "monograph")).lower()
-    default_acc_d = "#ff6b2b" if theme_mode == "instrument" else "#e0a96d"
-    default_acc_l = "#d9480f" if theme_mode == "instrument" else "#9a6700"
+    default_acc_d = "#ff6b2b" if theme_mode == "instrument" else ("#8fe3c0" if theme_mode == "paper" else "#e0a96d")
+    default_acc_l = "#d9480f" if theme_mode == "instrument" else ("#1d6a4f" if theme_mode == "paper" else "#9a6700")
     acc_dark = str(spec.get("accent_dark", default_acc_d))
     acc_light = str(spec.get("accent_light", default_acc_l))
 

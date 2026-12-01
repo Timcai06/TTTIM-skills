@@ -128,20 +128,16 @@ def check(repo_root: Path, md_texts: list[str]) -> list[tuple[str, str]]:
             issues.append(("WARN", f"[provenance] {ref} was edited after capture (sha256 mismatch)."))
         if entry.get("legacy"):
             legacy_count += 1
-        rec_commit = entry.get("commit")
-        rec_inputs = [i.get("path") for i in entry.get("inputs", []) if isinstance(i, dict) and i.get("path")]
-        if rec_commit and head and rec_commit != head and rec_inputs:
-            try:
-                proc = subprocess.run(
-                    ["git", "-C", str(repo), "diff", "--name-only", rec_commit, "HEAD", "--", *rec_inputs],
-                    capture_output=True,
-                    text=True,
-                    timeout=5,
-                )
-                if proc.returncode == 0 and proc.stdout.strip():
-                    issues.append(("WARN", f"[provenance] {ref} evidence stale (inputs changed since {rec_commit})."))
-            except Exception:
-                pass
+        rec_inputs = [i for i in entry.get("inputs", []) if isinstance(i, dict) and i.get("path")]
+        changed_inputs: list[str] = []
+        for inp in rec_inputs:
+            inp_path = repo / inp["path"]
+            if not inp_path.exists():
+                changed_inputs.append(inp["path"])
+            elif inp.get("sha256_8") and sha256_8(inp_path) != inp["sha256_8"]:
+                changed_inputs.append(inp["path"])
+        if changed_inputs:
+            issues.append(("WARN", f"[provenance] {ref} evidence stale (inputs modified: {', '.join(changed_inputs)})."))
 
     if legacy_count:
         issues.append(("WARN", f"[provenance] {legacy_count} legacy asset(s) predate automated capture."))

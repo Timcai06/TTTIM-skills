@@ -37,3 +37,6 @@ Never use in prose, headings, or SVG text:
    - Avoid mechanical three-part adjective+noun lists (*"clean design, deterministic scripts, and visual QA"*). Vary sentence length and rhythm naturally.
 4. **No Self-Congratulatory Poster Copy**:
    - Inside exhibition panels, never write meta-slogans praising the design itself (*"Zero boxy containers"*, *"Edited like a monograph"*). Label actual screens, files, metrics, or stages calmly.
+5. **Empirical Honesty for AI & Modeling Papers**:
+   - Never write ungrounded claims like `"achieves SOTA"`, `"outperforms all baselines"`, `"revolutionary"`, or `"novel end-to-end framework"` without citing the exact benchmark, split, and numbers from repository logs.
+   - Always include metric direction (`↑`/`↓`), units, sample size or seed count (`± std`), and separate locally re-run numbers from historical paper numbers that were not re-executed.
