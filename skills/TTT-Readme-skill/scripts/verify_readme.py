@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate README links, Humanizer anti-AI writing rules, surface polarity harmony, and 3-surface QA sheets."""
+"""Validate README links, Humanizer anti-AI writing rules, typography, geometry, polarity, and QA sheets."""
 from __future__ import annotations
 
 import argparse
@@ -13,6 +13,15 @@ import tempfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import qa_geometry  # noqa: E402
+import qa_typography  # noqa: E402
+
+try:
+    import provenance  # type: ignore  # noqa: E402
+except ImportError:
+    provenance = None
 
 ASSET_ATTR_RE = re.compile(r'((?:src|srcset)=")(\./assets/[^"?]+)(?:\?v=[0-9a-f]+)?(")')
 REL_HREF_RE = re.compile(r'(?:href|src|srcset)="(\./[^"#?]+)')
@@ -39,20 +48,19 @@ META_NOISE_SVG_RE = re.compile(
     re.IGNORECASE,
 )
 
-
 DETAILS_TAG = re.compile(r'''<(/?)details\b((?:[^>"']|"[^"]*"|'[^']*')*)>''', re.I)
 HIDDEN_MAP = re.compile(r"arch-|flow-|topo-|architecture|system\.png|[├└]──|\|[ \t]*(?:模块|目录|路径|Module\b|Directory\b|Path\b)", re.I)
 
 
-def check_links_and_clutter(root: Path, md_file: Path) -> list[str]:
-    issues: list[str] = []
+def check_links_and_clutter(root: Path, md_file: Path) -> list[tuple[str, str]]:
+    issues: list[tuple[str, str]] = []
     text = md_file.read_text(encoding="utf-8")
 
     rel_targets = set(REL_HREF_RE.findall(text)) | set(MD_LINK_RE.findall(text))
     for rel in sorted(rel_targets):
         target = (root / rel).resolve()
         if not target.exists():
-            issues.append(f"[{md_file.name}] Missing relative target: {rel}")
+            issues.append(("ERROR", f"[{md_file.name}] Missing relative target: {rel}"))
 
     # Track nesting: an open child cannot reveal a map inside a closed ancestor.
     details = []
@@ -64,51 +72,84 @@ def check_links_and_clutter(root: Path, md_file: Path) -> list[str]:
             start, is_open = details.pop()
             if not is_open and HIDDEN_MAP.search(text, start.end(), tag.start()):
                 line = text.count('\n', 0, start.start()) + 1
-                issues.append(f"[{md_file.name}:{line}] Closed <details> hides an architecture visual, tree, or module map. "
-                              "Move it onto the page or use <details open>.")
+                issues.append((
+                    "ERROR",
+                    f"[{md_file.name}:{line}] Closed <details> hides an architecture visual, tree, or module map. "
+                    "Move it onto the page or use <details open>.",
+                ))
 
     top_chunk = "\n".join(text.splitlines()[:45])
     badge_count = len(BADGE_RE.findall(top_chunk))
     if badge_count > 5:
-        issues.append(f"[{md_file.name}] Too many shields.io badges in header ({badge_count} > 5). Trim filler badges.")
+        issues.append(("ERROR", f"[{md_file.name}] Too many shields.io badges in header ({badge_count} > 5). Trim filler badges."))
 
     in_fence = False
     em_dash_count = 0
+    para_lines: list[str] = []
+    para_start_line = 1
+
+    def _flush_paragraph() -> None:
+        nonlocal para_lines
+        if not para_lines:
+            return
+        para = "\n".join(para_lines)
+        para_lines = []
+        backticks = len(re.findall(r"`[^`]+`", para))
+        code_tags = len(re.findall(r"<code>.*?</code>", para, re.S))
+        pills = backticks + code_tags
+        if pills > 2:
+            issues.append((
+                "ERROR",
+                f"[{md_file.name}:{para_start_line}] High inline-code pill density ({pills} > 2 in paragraph). "
+                "Prefer bold or plain prose to avoid gray-pill clutter.",
+            ))
+
     for lineno, line in enumerate(text.splitlines(), start=1):
         stripped = line.strip()
         if stripped.startswith("```"):
+            _flush_paragraph()
             in_fence = not in_fence
             continue
         if in_fence or stripped.startswith("<!--"):
+            if in_fence:
+                continue
+            _flush_paragraph()
             continue
 
-        # Count em dashes outside code fences
-        em_dash_count += line.count("—") + line.count("——")
+        # Count em dashes outside code fences (collapsed runs like '——' count as 1)
+        em_dash_count += len(re.findall(r"—+", line))
 
         # Check Humanizer buzzwords & binary clichés
         for m in EN_AI_BUZZWORDS.finditer(line):
-            issues.append(f"[{md_file.name}:{lineno}] Humanizer: banned AI buzzword '{m.group(0)}'. Use plain language.")
+            issues.append(("ERROR", f"[{md_file.name}:{lineno}] Humanizer: banned AI buzzword '{m.group(0)}'. Use plain language."))
         for m in ZH_AI_BUZZWORDS.finditer(line):
-            issues.append(f"[{md_file.name}:{lineno}] Humanizer: 禁用 AI 套话「{m.group(0)}」，请改用平实表述。")
+            issues.append(("ERROR", f"[{md_file.name}:{lineno}] Humanizer: 禁用 AI 套话「{m.group(0)}」，请改用平实表述。"))
         for m in BINARY_CLICHE_RE.finditer(line):
-            issues.append(f"[{md_file.name}:{lineno}] Humanizer: binary cliché '{m.group(0)}'. State facts directly.")
+            issues.append(("ERROR", f"[{md_file.name}:{lineno}] Humanizer: binary cliché '{m.group(0)}'. State facts directly."))
 
-        if stripped.startswith("|"):
+        if not stripped or stripped.startswith("|"):
+            _flush_paragraph()
             continue
-        backticks = len(re.findall(r"`[^`]+`", line))
-        code_tags = len(re.findall(r"<code>.*?</code>", line))
-        pills = backticks + code_tags
-        if pills > 3:
-            issues.append(
-                f"[{md_file.name}:{lineno}] High inline-code pill density ({pills} in one line). "
-                "Prefer bold or plain prose to avoid gray-pill clutter."
-            )
+
+        if re.match(r"^(?:[-*]|\d+\.)\s+", stripped) or re.match(r"^<(?:h[1-6]|hr|details|/details|picture|/picture|summary)\b", stripped, re.I):
+            _flush_paragraph()
+            para_start_line = lineno
+            para_lines.append(line)
+            if re.match(r"^<(?:h[1-6]|hr|details|/details)\b", stripped, re.I):
+                _flush_paragraph()
+        else:
+            if not para_lines:
+                para_start_line = lineno
+            para_lines.append(line)
+
+    _flush_paragraph()
 
     if em_dash_count > 1:
-        issues.append(
+        issues.append((
+            "ERROR",
             f"[{md_file.name}] Humanizer: excessive em dashes ({em_dash_count} > 1). "
-            "Replace '—' / '——' slogan connectors with periods, commas, or colons."
-        )
+            "Replace '—' / '——' slogan connectors with periods, commas, or colons.",
+        ))
 
     return issues
 
@@ -127,7 +168,6 @@ def _has_opaque_canvas(svg: ET.Element) -> bool:
         return length(value[:-1]) >= 100 if value.endswith('%') else length(value) >= 1
 
     def painted(node: ET.Element, inherited: dict[str, str]) -> bool:
-        # Only inspect painted elements, not rects inside masks, clips, or defs.
         tag = node.tag.split('}')[-1]
         if tag not in ('svg', 'g', 'rect'):
             return False
@@ -158,53 +198,42 @@ def _has_opaque_canvas(svg: ET.Element) -> bool:
     return painted(svg, {})
 
 
-def check_asset_polarity_and_svg_copy(root: Path) -> list[str]:
+def check_asset_polarity_and_svg_copy(root: Path) -> list[tuple[str, str]]:
     """Check SVG text against Humanizer buzzwords and verify PNG dark/light surface polarity."""
-    issues: list[str] = []
+    issues: list[tuple[str, str]] = []
     assets_dir = root / "assets" / "readme"
     if not assets_dir.exists():
         return issues
 
     for svg in sorted(assets_dir.glob("*.svg")):
         content = svg.read_text(encoding="utf-8")
-        if svg.name.startswith(('hero-', 'arch-', 'flow-', 'tree-')):
+        if svg.name.startswith(('hero-', 'arch-', 'flow-', 'tree-', 'cast-')):
             try:
                 if _has_opaque_canvas(ET.fromstring(content)):
-                    issues.append(f"[{svg.name}] Opaque canvas <rect> at (0,0). Use a transparent SVG root "
-                                  "for Dark, Dark Dimmed (#22272e), and Light themes.")
+                    issues.append((
+                        "ERROR",
+                        f"[{svg.name}] Opaque canvas <rect> at (0,0). Use a transparent SVG root "
+                        "for Dark, Dark Dimmed (#22272e), and Light themes.",
+                    ))
             except ET.ParseError as exc:
-                issues.append(f"[{svg.name}] Invalid SVG: {exc}")
+                issues.append(("ERROR", f"[{svg.name}] Invalid SVG: {exc}"))
         for lineno, line in enumerate(content.splitlines(), start=1):
             for m in EN_AI_BUZZWORDS.finditer(line):
-                issues.append(f"[{svg.name}:{lineno}] Humanizer: banned AI buzzword '{m.group(0)}' inside SVG.")
+                issues.append(("ERROR", f"[{svg.name}:{lineno}] Humanizer: banned AI buzzword '{m.group(0)}' inside SVG."))
             for m in ZH_AI_BUZZWORDS.finditer(line):
-                issues.append(f"[{svg.name}:{lineno}] Humanizer: SVG 内含 AI 套话「{m.group(0)}」。")
+                issues.append(("ERROR", f"[{svg.name}:{lineno}] Humanizer: SVG 内含 AI 套话「{m.group(0)}」。"))
             for m in META_NOISE_SVG_RE.finditer(line):
-                issues.append(
-                    f"[{svg.name}:{lineno}] Canvas 90/10 rule: construction meta-note '{m.group(0)}' printed on SVG."
-                )
+                issues.append((
+                    "ERROR",
+                    f"[{svg.name}:{lineno}] Canvas 90/10 rule: construction meta-note '{m.group(0)}' printed on SVG.",
+                ))
+        issues.extend(qa_typography.check_svg_typography(svg))
 
     for png in sorted(assets_dir.glob("*.png")):
-        im = Image.open(png).convert("RGBA").resize((360, 260), Image.Resampling.BILINEAR)
-        pixels = list(im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata())
-        total = len(pixels)
-        is_light = png.stem.endswith("-light")
-        if not is_light:
-            bright_white = sum(1 for r, g, b, a in pixels if a > 200 and r > 232 and g > 232 and b > 232)
-            ratio = bright_white / total
-            if ratio > 0.12:
-                issues.append(
-                    f"[{png.name}] Dark-mode poster contains {ratio:.1%} bright white pixels (>12% limit) — "
-                    "causes glaring white patches on dark GitHub pages."
-                )
-        else:
-            pitch_black = sum(1 for r, g, b, a in pixels if a > 200 and r < 24 and g < 24 and b < 24)
-            ratio = pitch_black / total
-            if ratio > 0.14:
-                issues.append(
-                    f"[{png.name}] Light-mode poster contains {ratio:.1%} pitch-black pixels (>14% limit) — "
-                    "causes heavy black bricks on light GitHub pages."
-                )
+        with Image.open(png) as im:
+            issue = qa_geometry.polarity_issue(im, png.stem.endswith("-light"), png.name)
+            if issue:
+                issues.append(issue)
     return issues
 
 
@@ -225,33 +254,6 @@ def stamp_assets(root: Path, md_file: Path) -> int:
     return count
 
 
-def render_qa_previews(root: Path, out_dir: Path) -> list[Path]:
-    """Composite transparent PNGs onto GitHub Dark (#0d1117), Dark Dimmed (#22272e), and Light (#ffffff)."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    assets_dir = root / "assets" / "readme"
-    if not assets_dir.exists():
-        return []
-
-    generated: list[Path] = []
-    for png in sorted(assets_dir.rglob("*.png")):
-        im = Image.open(png).convert("RGBA")
-        is_light = png.stem.endswith("-light")
-        surfaces = [("light", "#ffffff")] if is_light else [("dark", "#0d1117"), ("dimmed", "#22272e")]
-        for tag, bg_hex in surfaces:
-            pad = 48
-            sheet = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), bg_hex)
-            sheet.alpha_composite(im, (pad, pad))
-            if sheet.width > 1280:
-                ratio = 1280 / sheet.width
-                sheet = sheet.resize((1280, round(sheet.height * ratio)), Image.Resampling.LANCZOS)
-            target = out_dir / f"qa_{png.stem}_{tag}.png"
-            sheet.convert("RGB").save(target, optimize=True)
-            generated.append(target)
-
-    generated.extend(render_full_readme_pages(root, out_dir))
-    return generated
-
-
 def _offline_badge_uri(url: str) -> str:
     """Replace external shields.io URLs with local SVG data URIs so offline QA renders cleanly."""
     m = re.search(r"img\.shields\.io/badge/([^?]+)", url)
@@ -269,19 +271,52 @@ def _offline_badge_uri(url: str) -> str:
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
 
 
-def render_full_readme_pages(root: Path, out_dir: Path) -> list[Path]:
-    """Render full-page GitHub Dark & Light READMEs (880px) + 480px 3-second squint thumbnails."""
+def build_page_html(body: str, light: bool, content_width: int, page_width: int | None = None) -> str:
+    pw = page_width if page_width is not None else content_width
+    bg = "#ffffff" if light else "#0d1117"
+    fg = "#1f2328" if light else "#e6edf3"
+    muted = "#59636e" if light else "#8b949e"
+    border = "#d1d9e0" if light else "#30363d"
+    subtle = "#f6f8fa" if light else "#161b22"
+    link = "#0969da" if light else "#58a6ff"
+    pad_v = "16px 0 32px" if content_width < 500 else "32px 0 48px"
+
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+* {{ box-sizing: border-box; }}
+html, body {{ margin: 0; padding: 0; width: {pw}px; background: {bg}; color: {fg};
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; -webkit-font-smoothing: antialiased; }}
+.markdown-body {{ width: {content_width}px; margin: 0 auto; padding: {pad_v}; font-size: 16px; line-height: 1.5; }}
+.markdown-body h1 {{ font-size: 2em; padding-bottom: .3em; border-bottom: 1px solid {border}; margin: 24px 0 16px; }}
+.markdown-body h2 {{ font-size: 1.5em; padding-bottom: .3em; border-bottom: 1px solid {border}; margin: 24px 0 16px; }}
+.markdown-body p {{ margin: 0 0 16px; }}
+.markdown-body a {{ color: {link}; text-decoration: none; }}
+.markdown-body img {{ max-width: 100%; height: auto; }}
+.markdown-body pre {{ background: {subtle}; border: 1px solid {border}; border-radius: 6px; padding: 14px 16px; font-size: 13.6px; overflow: hidden; }}
+.markdown-body code, .markdown-body samp {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 85%; }}
+.markdown-body table {{ width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; display: table; }}
+.markdown-body th, .markdown-body td {{ border: 1px solid {border}; padding: 8px 12px; }}
+.markdown-body th {{ background: {subtle}; }}
+.markdown-body kbd {{ display: inline-block; padding: 3px 7px; font: 11.5px ui-monospace, Menlo, monospace;
+  background: {subtle}; border: 1px solid {border}; border-radius: 5px; color: {fg}; }}
+.markdown-body sub {{ color: {muted}; font-size: 83%; }}
+.markdown-body hr {{ border: 0; border-top: 1px solid {border}; margin: 24px 0; }}
+.markdown-body details {{ border: 1px solid {border}; border-radius: 6px; padding: 8px 14px; margin: 12px 0; background: {subtle}; }}
+</style></head><body><article class="markdown-body" id="root">{body}</article></body></html>"""
+
+
+def render_full_readme_pages(root: Path, out_dir: Path, chrome: str) -> tuple[list[Path], list[tuple[str, str]]]:
+    """Render full-page GitHub Dark & Light READMEs (880px + 390px) + 480px squint thumbnails."""
     pandoc = shutil.which("pandoc") or ("/opt/homebrew/bin/pandoc" if Path("/opt/homebrew/bin/pandoc").exists() else None)
-    chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
     readme = root / "README.md"
-    if not pandoc or not Path(chrome).exists() or not readme.exists():
-        return []
+    if not pandoc or not readme.exists():
+        msg = "pandoc not found; skipped full-page QA renders." if not pandoc else "README.md missing."
+        return ([], [("WARN", msg)])
 
     md_raw = readme.read_text(encoding="utf-8")
     outputs: list[Path] = []
+    issues: list[tuple[str, str]] = []
 
     for light, tag in [(False, "dark"), (True, "light")]:
-        # Resolve <picture> blocks deterministically for target theme and local file:// URIs
         def _resolve_picture(match: re.Match[str]) -> str:
             block = match.group(0)
             scheme = "light" if light else "dark"
@@ -304,41 +339,32 @@ def render_full_readme_pages(root: Path, out_dir: Path) -> list[Path]:
         proc = subprocess.run([pandoc, "-f", "gfm", "-t", "html"], input=md_theme.encode("utf-8"), capture_output=True, check=True)
         body = proc.stdout.decode("utf-8")
 
-        bg = "#ffffff" if light else "#0d1117"
-        fg = "#1f2328" if light else "#e6edf3"
-        muted = "#59636e" if light else "#8b949e"
-        border = "#d1d9e0" if light else "#30363d"
-        subtle = "#f6f8fa" if light else "#161b22"
-        link = "#0969da" if light else "#58a6ff"
-
-        html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
-* {{ box-sizing: border-box; }}
-html, body {{ margin: 0; padding: 0; width: 944px; background: {bg}; color: {fg};
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; -webkit-font-smoothing: antialiased; }}
-.markdown-body {{ width: 880px; margin: 0 auto; padding: 32px 0 48px; font-size: 15px; line-height: 1.6; }}
-.markdown-body h1 {{ font-size: 26px; padding-bottom: 10px; border-bottom: 1px solid {border}; margin: 24px 0 16px; }}
-.markdown-body p {{ margin: 0 0 14px; }}
-.markdown-body a {{ color: {link}; text-decoration: none; }}
-.markdown-body img {{ max-width: 100%; height: auto; }}
-.markdown-body pre {{ background: {subtle}; border: 1px solid {border}; border-radius: 6px; padding: 14px 16px; font-size: 13px; overflow: hidden; }}
-.markdown-body code, .markdown-body samp {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 86%; }}
-.markdown-body table {{ width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }}
-.markdown-body th, .markdown-body td {{ border: 1px solid {border}; padding: 8px 12px; }}
-.markdown-body th {{ background: {subtle}; }}
-.markdown-body kbd {{ display: inline-block; padding: 3px 7px; font: 11.5px ui-monospace, Menlo, monospace;
-  background: {subtle}; border: 1px solid {border}; border-radius: 5px; color: {fg}; }}
-.markdown-body sub {{ color: {muted}; font-size: 83%; }}
-.markdown-body hr {{ border: 0; border-top: 1px solid {border}; margin: 24px 0; }}
-.markdown-body details {{ border: 1px solid {border}; border-radius: 6px; padding: 8px 14px; margin: 12px 0; background: {subtle}; }}
-</style></head><body><article class="markdown-body" id="root">{body}</article></body></html>"""
+        html_880 = build_page_html(body, light, content_width=880, page_width=944)
+        probe_880 = html_880.replace(
+            "</body>",
+            '<pre id="qa-result" style="display:none"></pre>'
+            '<script>'
+            'const pre=document.querySelector(".markdown-body pre");'
+            'document.getElementById("qa-result").textContent=JSON.stringify({'
+            'scrollHeight:document.documentElement.scrollHeight,'
+            'firstPreTop:pre?pre.getBoundingClientRect().top:null'
+            '});'
+            '</script></body>',
+        )
 
         with tempfile.TemporaryDirectory(prefix="ttt_qa_page_") as tmp_s:
             tmp = Path(tmp_s)
+            pfile = tmp / f"probe_{tag}.html"
+            pfile.write_text(probe_880, encoding="utf-8")
+            metrics = qa_geometry.dump_dom_json(chrome, pfile, width=944, height=1200)
+            scroll_h = int(metrics.get("scrollHeight", 3200))
+            issues.extend(qa_geometry.first_code_block_check(metrics.get("firstPreTop"), tag))
+
             prof = tmp / "prof"
             prof.mkdir()
             hfile = tmp / f"page_{tag}.html"
             raw_png = tmp / f"raw_{tag}.png"
-            hfile.write_text(html, encoding="utf-8")
+            hfile.write_text(html_880, encoding="utf-8")
             subprocess.run(
                 [
                     chrome,
@@ -347,7 +373,7 @@ html, body {{ margin: 0; padding: 0; width: 944px; background: {bg}; color: {fg}
                     "--disable-gpu",
                     "--no-sandbox",
                     "--hide-scrollbars",
-                    "--window-size=944,5200",
+                    f"--window-size=944,{scroll_h + 200}",
                     "--force-device-scale-factor=2",
                     f"--screenshot={raw_png}",
                     hfile.as_uri(),
@@ -357,12 +383,10 @@ html, body {{ margin: 0; padding: 0; width: 944px; background: {bg}; color: {fg}
                 stderr=subprocess.DEVNULL,
             )
             im = Image.open(raw_png).convert("RGB")
-            # Trim excess solid background at bottom while keeping 64px clean margin
             bg_rgb = (255, 255, 255) if light else (13, 17, 23)
             w_px, h_px = im.size
-            # Ignore bottom 180px macOS headless frame strip
             scan_bottom = h_px - 180
-            last_content_y = 400
+            last_content_y = min(scan_bottom, 400)
             for y in range(scan_bottom - 1, 200, -4):
                 row_diff = any(
                     abs(im.getpixel((x, y))[0] - bg_rgb[0]) > 6
@@ -379,12 +403,57 @@ html, body {{ margin: 0; padding: 0; width: 944px; background: {bg}; color: {fg}
             p480 = out_dir / f"squint_{tag}_480.png"
             cropped.resize((480, round(last_content_y * (480 / w_px))), Image.Resampling.LANCZOS).save(p480, optimize=True)
             outputs.extend([p880, p480])
+            issues.extend(qa_geometry.ink_profile_checks(p880, bg_rgb, tag))
 
-    return outputs
+        html_390 = build_page_html(body, light, content_width=358, page_width=390)
+        ref_issues, ref_png = qa_geometry.check_reflow(out_dir, tag, html_390, chrome=chrome)
+        issues.extend(ref_issues)
+        if ref_png:
+            outputs.append(ref_png)
+
+    return (outputs, issues)
+
+
+def render_qa_previews(root: Path, out_dir: Path) -> tuple[list[Path], list[tuple[str, str]]]:
+    """Composite transparent PNGs and run Chrome-based geometry, polarity, and reflow QA."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    assets_dir = root / "assets" / "readme"
+    issues: list[tuple[str, str]] = []
+    generated: list[Path] = []
+
+    if assets_dir.exists():
+        for png in sorted(assets_dir.rglob("*.png")):
+            im = Image.open(png).convert("RGBA")
+            is_light = png.stem.endswith("-light")
+            surfaces = [("light", "#ffffff")] if is_light else [("dark", "#0d1117"), ("dimmed", "#22272e")]
+            for tag, bg_hex in surfaces:
+                pad = 48
+                sheet = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), bg_hex)
+                sheet.alpha_composite(im, (pad, pad))
+                if sheet.width > 1280:
+                    ratio = 1280 / sheet.width
+                    sheet = sheet.resize((1280, round(sheet.height * ratio)), Image.Resampling.LANCZOS)
+                target = out_dir / f"qa_{png.stem}_{tag}.png"
+                sheet.convert("RGB").save(target, optimize=True)
+                generated.append(target)
+
+    chrome = qa_geometry.find_chrome()
+    if not chrome:
+        issues.append(("WARN", "Chrome not found; skipped geometry, SVG polarity, 390px reflow, and page renders."))
+        return (generated, issues)
+
+    svgs = sorted(assets_dir.glob("*.svg")) if assets_dir.exists() else []
+    issues.extend(qa_geometry.check_svg_geometry(svgs, chrome=chrome))
+    issues.extend(qa_geometry.rasterize_svg_polarity(svgs, chrome=chrome))
+
+    page_outs, page_issues = render_full_readme_pages(root, out_dir, chrome=chrome)
+    generated.extend(page_outs)
+    issues.extend(page_issues)
+    return (generated, issues)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify README links, Humanizer rules, polarity, and QA sheets.")
+    parser = argparse.ArgumentParser(description="Verify README links, Humanizer rules, typography, geometry, polarity, and QA sheets.")
     parser.add_argument("repo_root", type=Path, nargs="?", default=Path("."), help="Target repository root.")
     parser.add_argument("--stamp", action="store_true", help="Stamp ./assets/... URLs with ?v=<sha8> content hash.")
     parser.add_argument("--render-qa", type=Path, default=None, help="Directory to output dark/dimmed/light QA PNGs.")
@@ -401,24 +470,46 @@ def main() -> int:
             n = stamp_assets(root, md)
             print(f"Stamped {n} asset URL(s) in {md.name}")
 
-    all_issues: list[str] = []
+    all_issues: list[tuple[str, str]] = []
+    md_texts: list[str] = []
     for md in readme_files:
+        text = md.read_text(encoding="utf-8")
+        md_texts.append(text)
         all_issues.extend(check_links_and_clutter(root, md))
+        all_issues.extend(qa_typography.check_captions(text, md.name))
+        all_issues.extend(qa_typography.check_centering(text, md.name))
+        all_issues.extend(qa_typography.check_alt(text, md.name))
+        all_issues.extend(qa_typography.check_repetition(root, text, md.name))
+        all_issues.extend(qa_typography.check_dhash(root, text, md.name))
+
     all_issues.extend(check_asset_polarity_and_svg_copy(root))
+    if provenance is not None:
+        all_issues.extend(provenance.check(root, md_texts))
 
     if args.render_qa:
-        qa_files = render_qa_previews(root, args.render_qa.resolve())
+        qa_files, qa_issues = render_qa_previews(root, args.render_qa.resolve())
+        all_issues.extend(qa_issues)
         print(f"Rendered {len(qa_files)} QA preview image(s) to {args.render_qa}:")
         for p in qa_files:
             print(f"  - {p}")
 
-    if all_issues:
-        print("\nValidation warnings / errors:", file=sys.stderr)
-        for item in all_issues:
+    errors = [msg for lvl, msg in all_issues if lvl == "ERROR"]
+    warns = [msg for lvl, msg in all_issues if lvl != "ERROR"]
+
+    if errors:
+        print(f"\nERROR ({len(errors)}):", file=sys.stderr)
+        for item in errors:
             print(f"  ! {item}", file=sys.stderr)
+    if warns:
+        print(f"\nWARN ({len(warns)}):", file=sys.stderr)
+        for item in warns:
+            print(f"  ~ {item}", file=sys.stderr)
+
+    if errors:
         return 1
 
-    print("OK: Links valid, Humanizer copy clean, and dark/light surface polarity harmonious.")
+    warn_suffix = f" ({len(warns)} warning(s))" if warns else ""
+    print(f"OK: Links valid, Humanizer copy clean, and dark/light surface polarity harmonious.{warn_suffix}")
     return 0
 
 
