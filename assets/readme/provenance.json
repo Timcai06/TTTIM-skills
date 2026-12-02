@@ -1,60 +1,60 @@
 {
   "assets": {
-    "assets/readme/arch-dark.svg": {
-      "captured_at": "2026-12-02T07:06:12+00:00",
-      "cmd": "cartograph.py assets/readme/arch.toml --out assets/readme --stem arch --repo .",
-      "commit": "a7a382a",
-      "inputs": [
-        {
-          "path": "assets/readme/arch.toml",
-          "sha256_8": "2ceaa55e"
-        }
-      ],
-      "legacy": false,
-      "note": "cartograph strata (monograph)",
-      "sha256_8": "3e1dea25"
-    },
-    "assets/readme/arch-light.svg": {
-      "captured_at": "2026-12-02T07:06:12+00:00",
-      "cmd": "cartograph.py assets/readme/arch.toml --out assets/readme --stem arch --repo .",
-      "commit": "a7a382a",
-      "inputs": [
-        {
-          "path": "assets/readme/arch.toml",
-          "sha256_8": "2ceaa55e"
-        }
-      ],
-      "legacy": false,
-      "note": "cartograph strata (monograph)",
-      "sha256_8": "ba478159"
-    },
     "assets/readme/hero-dark.svg": {
-      "captured_at": "2026-12-02T07:06:11+00:00",
-      "cmd": "masthead.py assets/readme/hero.toml --out assets/readme --stem hero --repo .",
-      "commit": "a7a382a",
+      "captured_at": "2026-12-02T07:44:57+00:00",
+      "cmd": "python3 assets/readme/build_studio_svgs.py",
+      "commit": "6239eb9",
       "inputs": [
         {
-          "path": "assets/readme/hero.toml",
-          "sha256_8": "493a2724"
+          "path": "assets/readme/build_studio_svgs.py",
+          "sha256_8": "819c4e21"
         }
       ],
       "legacy": false,
-      "note": "masthead (monograph)",
-      "sha256_8": "e2889b51"
+      "note": "bespoke Swiss Atelier hero & twin-track pipeline SVGs",
+      "sha256_8": "eeda2e70"
     },
     "assets/readme/hero-light.svg": {
-      "captured_at": "2026-12-02T07:06:11+00:00",
-      "cmd": "masthead.py assets/readme/hero.toml --out assets/readme --stem hero --repo .",
-      "commit": "a7a382a",
+      "captured_at": "2026-12-02T07:44:57+00:00",
+      "cmd": "python3 assets/readme/build_studio_svgs.py",
+      "commit": "6239eb9",
       "inputs": [
         {
-          "path": "assets/readme/hero.toml",
-          "sha256_8": "493a2724"
+          "path": "assets/readme/build_studio_svgs.py",
+          "sha256_8": "819c4e21"
         }
       ],
       "legacy": false,
-      "note": "masthead (monograph)",
-      "sha256_8": "172e33a0"
+      "note": "bespoke Swiss Atelier hero & twin-track pipeline SVGs",
+      "sha256_8": "14054df1"
+    },
+    "assets/readme/pipeline-dark.svg": {
+      "captured_at": "2026-12-02T07:44:57+00:00",
+      "cmd": "python3 assets/readme/build_studio_svgs.py",
+      "commit": "6239eb9",
+      "inputs": [
+        {
+          "path": "assets/readme/build_studio_svgs.py",
+          "sha256_8": "819c4e21"
+        }
+      ],
+      "legacy": false,
+      "note": "bespoke Swiss Atelier hero & twin-track pipeline SVGs",
+      "sha256_8": "40476213"
+    },
+    "assets/readme/pipeline-light.svg": {
+      "captured_at": "2026-12-02T07:44:57+00:00",
+      "cmd": "python3 assets/readme/build_studio_svgs.py",
+      "commit": "6239eb9",
+      "inputs": [
+        {
+          "path": "assets/readme/build_studio_svgs.py",
+          "sha256_8": "819c4e21"
+        }
+      ],
+      "legacy": false,
+      "note": "bespoke Swiss Atelier hero & twin-track pipeline SVGs",
+      "sha256_8": "5298535e"
     },
     "assets/readme/poster-monopdf-light.png": {
       "captured_at": "2026-12-01T05:26:10+00:00",
@@ -74,321 +74,33 @@
       "note": "composed with browser_stage.py before provenance tracking",
       "sha256_8": "45b281b2"
     },
-    "assets/readme/poster-readme-light.png": {
-      "captured_at": "2026-12-01T05:26:10+00:00",
-      "cmd": "/Users/tim/DEV/Skill/skills/TTT-Readme-skill/scripts/provenance.py record --repo /Users/tim/DEV/Skill --legacy --note composed with browser_stage.py before provenance tracking /Users/tim/DEV/Skill/assets/readme/poster-monopdf-light.png /Users/tim/DEV/Skill/assets/readme/poster-monopdf.png /Users/tim/DEV/Skill/assets/readme/poster-readme-light.png /Users/tim/DEV/Skill/assets/readme/poster-readme.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution-light.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution.png",
-      "commit": "14a6754",
-      "inputs": [],
-      "legacy": true,
-      "note": "composed with browser_stage.py before provenance tracking",
-      "sha256_8": "7d58f151"
-    },
-    "assets/readme/poster-readme.png": {
-      "captured_at": "2026-12-01T05:26:10+00:00",
-      "cmd": "/Users/tim/DEV/Skill/skills/TTT-Readme-skill/scripts/provenance.py record --repo /Users/tim/DEV/Skill --legacy --note composed with browser_stage.py before provenance tracking /Users/tim/DEV/Skill/assets/readme/poster-monopdf-light.png /Users/tim/DEV/Skill/assets/readme/poster-monopdf.png /Users/tim/DEV/Skill/assets/readme/poster-readme-light.png /Users/tim/DEV/Skill/assets/readme/poster-readme.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution-light.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution.png",
-      "commit": "14a6754",
-      "inputs": [],
-      "legacy": true,
-      "note": "composed with browser_stage.py before provenance tracking",
-      "sha256_8": "e92d927a"
-    },
-    "assets/readme/poster-self-evolution-light.png": {
-      "captured_at": "2026-12-01T05:26:10+00:00",
-      "cmd": "/Users/tim/DEV/Skill/skills/TTT-Readme-skill/scripts/provenance.py record --repo /Users/tim/DEV/Skill --legacy --note composed with browser_stage.py before provenance tracking /Users/tim/DEV/Skill/assets/readme/poster-monopdf-light.png /Users/tim/DEV/Skill/assets/readme/poster-monopdf.png /Users/tim/DEV/Skill/assets/readme/poster-readme-light.png /Users/tim/DEV/Skill/assets/readme/poster-readme.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution-light.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution.png",
-      "commit": "14a6754",
-      "inputs": [],
-      "legacy": true,
-      "note": "composed with browser_stage.py before provenance tracking",
-      "sha256_8": "20339ca5"
-    },
-    "assets/readme/poster-self-evolution.png": {
-      "captured_at": "2026-12-01T05:26:10+00:00",
-      "cmd": "/Users/tim/DEV/Skill/skills/TTT-Readme-skill/scripts/provenance.py record --repo /Users/tim/DEV/Skill --legacy --note composed with browser_stage.py before provenance tracking /Users/tim/DEV/Skill/assets/readme/poster-monopdf-light.png /Users/tim/DEV/Skill/assets/readme/poster-monopdf.png /Users/tim/DEV/Skill/assets/readme/poster-readme-light.png /Users/tim/DEV/Skill/assets/readme/poster-readme.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution-light.png /Users/tim/DEV/Skill/assets/readme/poster-self-evolution.png",
-      "commit": "14a6754",
-      "inputs": [],
-      "legacy": true,
-      "note": "composed with browser_stage.py before provenance tracking",
-      "sha256_8": "60e1ce52"
-    },
-    "assets/readme/sec-01-dark.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
+    "assets/readme/poster-readme-personas-light.png": {
+      "captured_at": "2026-12-02T07:43:10+00:00",
+      "cmd": "python3 assets/readme/build_personas_spread.py",
+      "commit": "6239eb9",
       "inputs": [
         {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
+          "path": "assets/readme/build_personas_spread.py",
+          "sha256_8": "0f3f3700"
         }
       ],
       "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "420af2c6"
+      "note": "@2x transparent 3-persona adaptation triptych for TTT-Readme-skill",
+      "sha256_8": "aa6239ef"
     },
-    "assets/readme/sec-01-en-dark.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
+    "assets/readme/poster-readme-personas.png": {
+      "captured_at": "2026-12-02T07:43:10+00:00",
+      "cmd": "python3 assets/readme/build_personas_spread.py",
+      "commit": "6239eb9",
       "inputs": [
         {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
+          "path": "assets/readme/build_personas_spread.py",
+          "sha256_8": "0f3f3700"
         }
       ],
       "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "581cfa24"
-    },
-    "assets/readme/sec-01-en-light.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "3c4ae21e"
-    },
-    "assets/readme/sec-01-light.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "294f5a1e"
-    },
-    "assets/readme/sec-02-dark.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "8c8e9722"
-    },
-    "assets/readme/sec-02-en-dark.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "45d2a3db"
-    },
-    "assets/readme/sec-02-en-light.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "03317077"
-    },
-    "assets/readme/sec-02-light.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "7aaabe49"
-    },
-    "assets/readme/sec-03-dark.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "26bb875d"
-    },
-    "assets/readme/sec-03-en-dark.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "cfad177f"
-    },
-    "assets/readme/sec-03-en-light.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "5666da55"
-    },
-    "assets/readme/sec-03-light.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "58628980"
-    },
-    "assets/readme/sec-04-dark.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "c2cc269d"
-    },
-    "assets/readme/sec-04-en-dark.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "b6dc94fd"
-    },
-    "assets/readme/sec-04-en-light.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "e99e32bf"
-    },
-    "assets/readme/sec-04-light.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "3cf30d48"
-    },
-    "assets/readme/sec-05-dark.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "6eef677b"
-    },
-    "assets/readme/sec-05-en-dark.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "a06503ba"
-    },
-    "assets/readme/sec-05-en-light.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "22b598ec"
-    },
-    "assets/readme/sec-05-light.svg": {
-      "captured_at": "2026-12-01T07:01:51+00:00",
-      "cmd": "section_plate.py assets/readme/sections.toml --out assets/readme --repo .",
-      "commit": "c0d13e3",
-      "inputs": [
-        {
-          "path": "assets/readme/sections.toml",
-          "sha256_8": "956734fa"
-        }
-      ],
-      "legacy": false,
-      "note": "section plates (monograph)",
-      "sha256_8": "7f4e55ee"
+      "note": "@2x transparent 3-persona adaptation triptych for TTT-Readme-skill",
+      "sha256_8": "0cba7c71"
     }
   },
   "version": 1
