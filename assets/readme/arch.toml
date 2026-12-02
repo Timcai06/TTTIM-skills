@@ -53,7 +53,7 @@ layer = "skills"
 [[nodes]]
 id = "readme"
 label = "TTT-Readme-skill"
-note = "SKILL.md + probe · deps"
+note = "art brief + probe · deps"
 layer = "skills"
 accent = true
 
@@ -65,8 +65,8 @@ layer = "tooling"
 
 [[nodes]]
 id = "readme_out"
-label = "cartograph · paper_plot"
-note = "masthead + 390px/880px QA"
+label = "bespoke SVG · stage · kit"
+note = "dual-theme + 390/880px QA"
 layer = "tooling"
 accent = true
 

@@ -25,14 +25,15 @@ import svgfont  # noqa: E402
 MONO_STACK = "'TTTMono', ui-monospace, Menlo, monospace"
 
 
-def _palette(light: bool) -> dict[str, str]:
+def _palette(light: bool, data: dict | None = None) -> dict[str, str]:
+    d = data or {}
     if light:
         return {
             "ink": "#1b1d1c",
             "muted": "#5a626a",
-            "primary": "#1d6a4f",
-            "secondary": "#2878a5",
-            "accent": "#c26d27",
+            "primary": str(d.get("primary_light", "#1d6a4f")),
+            "secondary": str(d.get("secondary_light", "#2878a5")),
+            "accent": str(d.get("accent_light", "#c26d27")),
             "line": "#6e777f",
             "grid": "#d8dee4",
             "surface": "#ffffff",
@@ -40,9 +41,9 @@ def _palette(light: bool) -> dict[str, str]:
     return {
         "ink": "#edf2f7",
         "muted": "#a6b0bb",
-        "primary": "#8fe3c0",
-        "secondary": "#80bce1",
-        "accent": "#e8a25c",
+        "primary": str(d.get("primary_dark", "#8fe3c0")),
+        "secondary": str(d.get("secondary_dark", "#80bce1")),
+        "accent": str(d.get("accent_dark", "#e8a25c")),
         "line": "#778493",
         "grid": "#344150",
         "surface": "#0d1117",
@@ -130,7 +131,7 @@ def _pareto_front(points: list[dict], x_lower_better: bool, y_higher_better: boo
 
 def render_pareto(data: dict, light: bool, sha: str) -> str:
     """Render a 2D scientific Pareto frontier / trade-off curve SVG (sizes strictly 14px & 17px)."""
-    p = _palette(light)
+    p = _palette(light, data)
     w, h = 760, 410
     pad_l, pad_r, pad_t, pad_b = 86.0, 34.0, 68.0, 86.0
     pw = w - pad_l - pad_r
@@ -261,7 +262,7 @@ def render_pareto(data: dict, light: bool, sha: str) -> str:
 
 def render_bars(data: dict, light: bool, sha: str) -> str:
     """Render a Nature/Distill Cleveland dot-and-stem ablation chart SVG (14px & 17px only)."""
-    p = _palette(light)
+    p = _palette(light, data)
     rows = list(data.get("rows", []))
     if not rows:
         raise ValueError("Bars JSON requires non-empty 'rows' list.")

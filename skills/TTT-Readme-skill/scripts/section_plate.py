@@ -113,9 +113,12 @@ def main() -> int:
         index = str(sec["index"])
         title = str(sec["title"])
         kicker = str(sec.get("kicker", ""))
+        sec_theme = str(sec.get("theme", theme)).lower()
+        sec_acc_d = str(sec.get("accent_dark", acc_d))
+        sec_acc_l = str(sec.get("accent_light", acc_l))
         for light, suf in [(False, "dark"), (True, "light")]:
             p = out_dir / f"{stem}-{suf}.svg"
-            p.write_text(render_section_svg(index, title, kicker, theme, light, acc_d, acc_l), encoding="utf-8")
+            p.write_text(render_section_svg(index, title, kicker, sec_theme, light, sec_acc_d, sec_acc_l), encoding="utf-8")
             written.append(p)
             for lvl, msg in qa_typography.check_svg_typography(p):
                 if lvl == "ERROR":

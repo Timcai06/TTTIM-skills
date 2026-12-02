@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg?v=a14bd0d6">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg?v=60405528">
-    <img src="./assets/readme/hero-light.svg?v=60405528" width="100%" alt="TTTIM / SKILLS: Swiss-editorial PDF reports and zero-mockup GitHub README toolchains for coding agents">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg?v=e2889b51">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg?v=172e33a0">
+    <img src="./assets/readme/hero-light.svg?v=172e33a0" width="100%" alt="TTTIM / SKILLS: Swiss-editorial PDF reports and zero-mockup GitHub README toolchains for coding agents">
   </picture>
 </p>
 
@@ -71,9 +71,9 @@
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=f1ede086">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=eb48371a">
-    <img src="./assets/readme/arch-light.svg?v=eb48371a" width="100%" alt="Four agent runtimes share one source: install.sh symlinks local skill dirs feeding MonoPDF and Readme build and QA pipelines">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=3e1dea25">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=ba478159">
+    <img src="./assets/readme/arch-light.svg?v=ba478159" width="100%" alt="Four agent runtimes share one source: install.sh symlinks local skill dirs feeding MonoPDF and Readme build and QA pipelines">
   </picture>
 </p>
 <p>
@@ -92,14 +92,15 @@ TTTIM-skills/
     │   ├── references/                # Bilingual LaTeX template and figure spec
     │   └── scripts/sci_plot.py        # Export vectors, previews, evidence
     └── TTT-Readme-skill/
-        ├── SKILL.md                   # Evidence-first monograph README workflow
-        ├── references/                # Visual spec, repo-gene skeletons, copy rules
+        ├── SKILL.md                   # Art-direction brief, bespoke visuals & QA workflow
+        ├── references/                # Opening gambits, native palette guide & copy rules
         ├── assets/fonts/              # Bundled SIL OFL display fonts
         └── scripts/
-            ├── probe.py · deps.py · cast.py          # Probe, import graph, PTY cast
-            ├── masthead.py · section_plate.py        # Mastheads & plates (monograph/paper)
-            ├── cartograph.py · paper_plot.py         # Topology, Pareto/ablation & tables
-            └── verify_readme.py · qa_*.py            # Copy, geometry, 390px QA
+            ├── probe.py · deps.py · cast.py          # Repo probe, import graph & PTY cast
+            ├── browser_stage.py · svgfont.py         # @2x transparent stage & WOFF2 embedding
+            ├── masthead · section_plate · cartograph # Optional scaffold blocks (custom palette)
+            ├── paper_plot.py · provenance.py         # Scientific plots/tables & provenance ledger
+            └── verify_readme.py · qa_*.py            # Optical contrast, geometry & 390/880px QA
 ```
 
 <a id="quickstart"></a>
@@ -145,7 +146,7 @@ cd TTTIM-skills && ./install.sh
 | Skill | What it does | Entrypoints |
 | :--- | :--- | :--- |
 | **TTT&#8209;MonoPDF&#8209;skill** | Compiles Swiss-style Chinese/English briefs, benchmark reports, and modeling papers via XeLaTeX with TikZ diagrams, 1:1 mm Python vector plots (including 1:5 topographic contours), and conservation checks | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[SciPlot](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
-| **TTT&#8209;Readme&#8209;skill** | Captures import graphs and PTY replays via probe, deps, and cast, builds monograph and AI-paper mastheads, section plates, topology SVGs, and Pareto/ablation charts via paper_plot (plus dual-theme local conda plot exports), and gates 390px/880px legibility | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[Cartograph](./skills/TTT-Readme-skill/scripts/cartograph.py) |
+| **TTT&#8209;Readme&#8209;skill** | Excavates each repo's native palette and persona to craft bespoke dual-theme SVGs, live interactive product spreads, and conda/Matplotlib scientific figures (backed by optional scaffold blocks), gated by 390px/880px optical QA and art-director critique | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[Verify](./skills/TTT-Readme-skill/scripts/verify_readme.py) |
 
 <a id="notes"></a>
 <p>

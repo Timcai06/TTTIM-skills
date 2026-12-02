@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg?v=a14bd0d6">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg?v=60405528">
-    <img src="./assets/readme/hero-light.svg?v=60405528" width="100%" alt="TTTIM / SKILLS: 面向主流编码 Agent 的瑞士编辑风 PDF 排版与零伪造仓库 README 技能库">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg?v=e2889b51">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg?v=172e33a0">
+    <img src="./assets/readme/hero-light.svg?v=172e33a0" width="100%" alt="TTTIM / SKILLS: 面向主流编码 Agent 的瑞士编辑风 PDF 排版与零伪造仓库 README 技能库">
   </picture>
 </p>
 
@@ -71,9 +71,9 @@
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=f1ede086">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=eb48371a">
-    <img src="./assets/readme/arch-light.svg?v=eb48371a" width="100%" alt="四端 Agent 共用仓库技能：install.sh 软链目录，驱动 MonoPDF 与 Readme 两条构建与门禁链路">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg?v=3e1dea25">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg?v=ba478159">
+    <img src="./assets/readme/arch-light.svg?v=ba478159" width="100%" alt="四端 Agent 共用仓库技能：install.sh 软链目录，驱动 MonoPDF 与 Readme 两条构建与门禁链路">
   </picture>
 </p>
 <p>
@@ -92,14 +92,15 @@ TTTIM-skills/
     │   ├── references/                # 排版底稿与科研制图规范
     │   └── scripts/sci_plot.py        # 导出 1:1 矢量图、预览与校验记录
     └── TTT-Readme-skill/
-        ├── SKILL.md                   # 读仓取证与 README 编排工作流
-        ├── references/                # 视觉规范、仓库基因骨架与去套话规则
+        ├── SKILL.md                   # 主创艺术定调、定制主图与物理门禁工作流
+        ├── references/                # 开场构图谱系、原生色板提取与去套话规范
         ├── assets/fonts/              # 内置 SIL OFL 开源字体
         └── scripts/
-            ├── probe.py · deps.py · cast.py          # 指纹、依赖图与终端回放
-            ├── masthead.py · section_plate.py        # 刊头与章节眉板（含 paper 预设）
-            ├── cartograph.py · paper_plot.py         # 测绘拓扑、Pareto/消融与学术表
-            └── verify_readme.py · qa_*.py            # 文案、几何与 390px 门禁
+            ├── probe.py · deps.py · cast.py          # 仓库指纹、依赖图与终端回放
+            ├── browser_stage.py · svgfont.py         # @2x 透明舞台渲染与字体子集内嵌
+            ├── masthead · section_plate · cartograph # 可选刊头/眉板/拓扑积木（支持原生品牌色）
+            ├── paper_plot.py · provenance.py         # 科研图表/学术表与真实来源账本
+            └── verify_readme.py · qa_*.py            # 光学对比度、几何防重叠与多视口门禁
 ```
 
 <a id="quickstart"></a>
@@ -145,7 +146,7 @@ cd TTTIM-skills && ./install.sh
 | 技能 | 做什么 | 入口 |
 | :--- | :--- | :--- |
 | **TTT&#8209;MonoPDF&#8209;skill** | 用 XeLaTeX 编译瑞士编辑风汇报、白皮书与建模报告 PDF，内置扁平 TikZ 架构图、1:1 毫米级 Python 科研矢量图（含 1:5 测绘等高图）与算术守恒校验 | [技能说明](./skills/TTT-MonoPDF-skill/SKILL.md)&nbsp;·&nbsp;[绘图](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
-| **TTT&#8209;Readme&#8209;skill** | 先用 probe/deps/cast 采集仓库真实依赖与终端回放，经 masthead/section_plate/cartograph/paper_plot 生成专著与顶会论文风双主题 SVG 及学术结果表（兼容本地 conda 科研绘图导出），再过 390px/880px 可读性与去 AI 味门禁 | [技能说明](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[制图](./skills/TTT-Readme-skill/scripts/cartograph.py) |
+| **TTT&#8209;Readme&#8209;skill** | 按仓库基因提取原生色板与气质立意，优先定制专属双主题 SVG、实机高光状态展板与本地 conda/Matplotlib 科研图（辅以可选刊头/拓扑/跑分表积木），并通过 390px/880px 光学可读性与艺术自审门禁 | [技能说明](./skills/TTT-Readme-skill/SKILL.md)&nbsp;·&nbsp;[门禁](./skills/TTT-Readme-skill/scripts/verify_readme.py) |
 
 <a id="notes"></a>
 <p>

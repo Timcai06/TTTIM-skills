@@ -52,12 +52,12 @@
   <line x1="816" y1="17" x2="816" y2="20" stroke="#d0d7de" stroke-width="0.8"/>
   <line x1="24" y1="20" x2="816" y2="20" stroke="#d0d7de" stroke-width="1"/>
   <line x1="24" y1="20" x2="96" y2="20" stroke="#9a6700" stroke-width="2"/>
-  <text x="28" y="38" font-family="'TTTMastMono', ui-monospace, Menlo, monospace" font-size="13.5" letter-spacing="1.2" fill="#59636e">VOL. 07 · MONOGRAPH SERIES</text>
+  <text x="28" y="38" font-family="'TTTMastMono', ui-monospace, Menlo, monospace" font-size="13.5" letter-spacing="1.2" fill="#59636e">CURATED AGENT STUDIO · MONOGRAPH</text>
   <text x="812" y="38" text-anchor="end" font-family="'TTTMastMono', ui-monospace, Menlo, monospace" font-size="13.5" letter-spacing="1.2" fill="#59636e">ISSUE 2026.12 · OPEN SPEC</text>
   <line x1="24" y1="48" x2="816" y2="48" stroke="#d0d7de" stroke-width="1"/>
   <line x1="532" y1="48" x2="532" y2="204" stroke="#d0d7de" stroke-width="1"/>
   <text x="28" y="122" fill="#161614"><tspan font-family="'TTTMastSerif', Georgia, serif" font-style="italic" font-size="68" letter-spacing="-1">TTTIM</tspan><tspan font-family="'TTTMastDisp', 'Helvetica Neue', sans-serif" font-size="68" font-weight="700" fill="#9a6700"> / </tspan><tspan font-family="'TTTMastDisp', 'Helvetica Neue', sans-serif" font-size="68" font-weight="700" letter-spacing="0.5">SKILLS</tspan></text>
-  <text x="28" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', sans-serif" font-size="16" fill="#59636e">Swiss-editorial PDF reports &amp; zero-mockup README tools</text>
+  <text x="28" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', sans-serif" font-size="16" fill="#59636e">Swiss PDF reports &amp; art-directed GitHub READMEs</text>
   <text x="548" y="72" font-family="'TTTMastMono', ui-monospace, Menlo, monospace" font-size="13.5" fill="#59636e">RUNTIMES</text>
   <text x="548" y="91" font-family="'TTTMastMono', ui-monospace, Menlo, monospace" font-size="13.5" fill="#161614">Claude · Gemini · Codex · Cursor</text>
   <line x1="548" y1="103" x2="812" y2="103" stroke="#d0d7de" stroke-width="0.8"/>

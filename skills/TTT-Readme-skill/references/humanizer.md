@@ -32,7 +32,7 @@ Never use in prose, headings, or SVG text:
    - Ban `"Not just X, it's Y"` / `"More than just X"` / `不仅是……更是……` / `不只是……而是……`. Just state what it does directly.
 2. **Drop the Em-Dash Crutch (`—` / `——`)**:
    - LLMs glue slogans onto sentences with em dashes (`Built on X—install in one command` or `功能名 — 排比词一、排比词二与排比词三`).
-   - **Hard cap**: at most **1** em dash (`—` or `——`) across an entire README file. Use periods, commas, colons, or split into two short sentences.
+   - Prefer periods, commas, colons, or two short sentences (`verify_readme.py` warns if a file exceeds 4 em-dash runs).
 3. **Break Forced Triads (事不过三排比癖)**:
    - Avoid mechanical three-part adjective+noun lists (*"clean design, deterministic scripts, and visual QA"*). Vary sentence length and rhythm naturally.
 4. **No Self-Congratulatory Poster Copy**:

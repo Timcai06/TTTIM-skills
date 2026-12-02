@@ -1,60 +1,60 @@
 {
   "assets": {
     "assets/readme/arch-dark.svg": {
-      "captured_at": "2026-12-01T07:53:01+00:00",
+      "captured_at": "2026-12-02T07:06:12+00:00",
       "cmd": "cartograph.py assets/readme/arch.toml --out assets/readme --stem arch --repo .",
-      "commit": "e7ca4f5",
+      "commit": "a7a382a",
       "inputs": [
         {
           "path": "assets/readme/arch.toml",
-          "sha256_8": "7216e087"
+          "sha256_8": "2ceaa55e"
         }
       ],
       "legacy": false,
       "note": "cartograph strata (monograph)",
-      "sha256_8": "f1ede086"
+      "sha256_8": "3e1dea25"
     },
     "assets/readme/arch-light.svg": {
-      "captured_at": "2026-12-01T07:53:01+00:00",
+      "captured_at": "2026-12-02T07:06:12+00:00",
       "cmd": "cartograph.py assets/readme/arch.toml --out assets/readme --stem arch --repo .",
-      "commit": "e7ca4f5",
+      "commit": "a7a382a",
       "inputs": [
         {
           "path": "assets/readme/arch.toml",
-          "sha256_8": "7216e087"
+          "sha256_8": "2ceaa55e"
         }
       ],
       "legacy": false,
       "note": "cartograph strata (monograph)",
-      "sha256_8": "eb48371a"
+      "sha256_8": "ba478159"
     },
     "assets/readme/hero-dark.svg": {
-      "captured_at": "2026-12-01T06:58:41+00:00",
+      "captured_at": "2026-12-02T07:06:11+00:00",
       "cmd": "masthead.py assets/readme/hero.toml --out assets/readme --stem hero --repo .",
-      "commit": "c0d13e3",
+      "commit": "a7a382a",
       "inputs": [
         {
           "path": "assets/readme/hero.toml",
-          "sha256_8": "5bcb9f58"
+          "sha256_8": "493a2724"
         }
       ],
       "legacy": false,
       "note": "masthead (monograph)",
-      "sha256_8": "a14bd0d6"
+      "sha256_8": "e2889b51"
     },
     "assets/readme/hero-light.svg": {
-      "captured_at": "2026-12-01T06:58:41+00:00",
+      "captured_at": "2026-12-02T07:06:11+00:00",
       "cmd": "masthead.py assets/readme/hero.toml --out assets/readme --stem hero --repo .",
-      "commit": "c0d13e3",
+      "commit": "a7a382a",
       "inputs": [
         {
           "path": "assets/readme/hero.toml",
-          "sha256_8": "5bcb9f58"
+          "sha256_8": "493a2724"
         }
       ],
       "legacy": false,
       "note": "masthead (monograph)",
-      "sha256_8": "60405528"
+      "sha256_8": "172e33a0"
     },
     "assets/readme/poster-monopdf-light.png": {
       "captured_at": "2026-12-01T05:26:10+00:00",

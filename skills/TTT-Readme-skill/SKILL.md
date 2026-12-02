@@ -1,48 +1,43 @@
 ---
 name: TTT-Readme-skill
-description: Create or refactor clean, Swiss-editorial and top-tier AI-paper GitHub READMEs (README.md and optional README.en.md) with monograph/paper mastheads, SVG section plates, scientific quantitative figures (paper_plot.py or local conda/matplotlib dual-theme exports), real evidence capture (terminal replays, import graphs), and 390px/480px/880px legibility gates. Use when the user asks to write, redesign, polish, or bilingualize a GitHub repository README or profile README. Do NOT use for internal API specs, changelogs, ADRs, or one-paragraph quick notes.
+description: Art-direct and engineer distinctive, high-craft GitHub READMEs (README.md and optional README.en.md) tailored to each repository's native identity — spanning bespoke dual-theme SVGs, live interactive product spreads, scientific paper figures (conda/Matplotlib or paper_plot.py), terminal replays, and 390px/880px optical QA gates. Use when the user asks to write, redesign, polish, or bilingualize a GitHub repository README or profile README. Do NOT use for internal API specs, changelogs, ADRs, or one-paragraph quick notes.
 ---
 
-# Swiss-Editorial & AI-Paper GitHub README (`TTT-Readme-skill`)
+# Bespoke Art-Directed GitHub README (`TTT-Readme-skill`)
 
-Design monograph-caliber or top-tier AI-conference (*Nature Machine Intelligence* / *NeurIPS* / *Distill.pub*) GitHub READMEs whose visuals sit natively on dark and light surfaces, prove real execution, and stay legible on mobile.
+Act as a **Principal Art Director & Visual Engineer**, not a template filler. Every repository has its own temperament, domain physics, and native aesthetic DNA; your job is to excavate what makes *this* project unforgettable and craft a GitHub homepage that could belong to no other codebase.
 
-## Non-Negotiable Visual & Copy Laws
+## Four Non-Negotiable Guardrails (Physics & Honesty Only)
 
-1. **Same-Polarity Surface & One Elevated Object**:
-   - Never mix dark and light slabs inside one image (zero white Matplotlib/PDF bricks on dark pages). Masthead, section plates, topology/data SVGs, and exhibition PNGs use a **transparent outer root/canvas** (`rgba(0,0,0,0)`).
-   - Allow at most **one** elevated spread (`scripts/browser_stage.py` `@2x` RGBA with `1px` specular rim and shadow) per page; keep all other diagrams and scientific charts flat.
-2. **Asymmetric Masthead, Section Plates & Zero Badge Walls**:
-   - Replace centered banners and plastic `shields.io` badge rows with `scripts/masthead.py` (`theme = "monograph"` default, `"paper"` for AI/research repos, `"instrument"` for systems tools) and `scripts/section_plate.py` (`sec-*.svg` paired with `<a id="..."></a>`).
-   - Keep body copy, navigation, captions, and tables **left-aligned** (`≤ 40%` centered blocks). Ban Droste nested boxes and consecutive skeleton repetition.
-3. **90/10 Canvas Discipline & Academic Caption Grammar**:
-   - Keep text on posters under 10%, with **zero construction meta-notes** (`DESENSITIZED`, `AUTHENTIC RENDER`, `EXAMPLE`, `仅供示意`).
-   - Pair every non-hero, non-section figure with a left-aligned `<sub>` caption (`≤ 64` width units, `≤ 4` enumerations): *Index + short title + how to read or one verified finding + source*.
-4. **Restrained Scientific Palette & Humanizer Copy** (`references/humanizer.md`):
-   - Reserve 1 dark/light accent pair (`monograph`: `#e0a96d`/`#9a6700`; `paper`: `#8fe3c0`/`#1d6a4f` pine/mint + `#e8a25c`/`#c26d27` amber; `instrument`: `#ff6b2b`/`#d9480f`).
-   - Strip AI buzzwords, unverified SOTA claims, binary clichés, `> 1` collapsed em-dash run per file, and `> 2` inline-code pills per prose paragraph.
-5. **Open by Default**: Keep method/topology plates, quantitative figures, curated trees, and core explanations visible on page load (or `<details open>`). Reserve closed `<details>` for alternate installs, exhaustive CLI flags, or BibTeX.
-6. **Zero-Mockup Evidence**: Every `./assets/readme/*` image must have an entry in `assets/readme/provenance.json`. `masthead.py`, `section_plate.py`, `cartograph.py`, `paper_plot.py`, and `cast.py` record provenance automatically; local conda/Matplotlib exports or hand-made assets require `provenance.py record --input <script/data>`.
+1. **Same-Polarity Transparent Surfaces**: Visuals must sit natively on GitHub Dark (`#0d1117`), Dark Dimmed (`#22272e`), and Light (`#ffffff`) — zero glaring white Matplotlib bricks on dark pages, zero pitch-black slabs on light pages. Keep outer SVG/PNG canvases transparent (`rgba(0,0,0,0)`) and pair `<picture>` dark/light variants whenever contrast or tone requires it.
+2. **Zero-Mockup Evidence & Strict Privacy**: Every benchmark number, CLI output, module edge, and screenshot must come from real code or live execution, recorded in `assets/readme/provenance.json` (`provenance.py`). Never leak private IPs, domains, or credentials, and never print meta-labels (`仅供示意`, `EXAMPLE`, `PLACEHOLDER`) onto artwork.
+3. **Optical Legibility & Clean Geometry**: Zero overlapping or clipped SVG text, desktop text `≥ 9px`, mobile (`358px`) effective text `≥ 5.5px` (target `≥ 6.5px`), and APCA contrast `|Lc| ≥ 30` (target `≥ 45`).
+4. **Humanizer Prose & Zero Badge Walls** (`references/humanizer.md`): Write crisp, concrete engineering or academic prose. Ban AI hype words (`赋能`, `打造`, `delve`, `seamless`, `game-changer`), binary clichés (`not just X, but Y`), and rows of `> 5` plastic `shields.io` badges.
 
-## Mandatory Three-Pass Workflow
+---
 
-### Pass 1 — Fingerprint & Static Dependency Probe
-1. Run `scripts/probe.py <repo>` to identify manifests, entrypoints, test/dev commands, and repo gene (`cli`, `sdk`, `ml`, `webapp`, `monorepo`).
-2. Run `scripts/deps.py <repo> --depth 2 --entry <entrypoint> --spec /tmp/arch.toml` to extract real static imports and a draft TOML spec. Inspect real experiment logs, JSON/CSV metrics, or local conda/Python plotting scripts in the repo.
-3. Choose the matching narrative from `references/archetypes.md` (use the **AI Paper / Research Artifact** skeleton for ML, modeling, or algorithm repos) and target **85–135 lines**.
+## Creative Studio Workflow
 
-### Pass 2 — Masthead, Section Plates, Quantitative Figures & Authoring
-1. **Masthead & Section Plates**: Author `assets/readme/hero.toml` and `sections.toml` (`theme = "monograph"` | `"paper"` | `"instrument"`), then run `scripts/masthead.py` and `scripts/section_plate.py`.
-2. **Method / Topology Plate**: Render `assets/readme/arch-{dark,light}.svg` via `scripts/cartograph.py` (supports edge tensor/data labels `label = "h in R^d"`, `external = true` hatched frozen backbones, legend & `@{sha}` stamp).
-3. **Quantitative Figures & Academic Tables** (critical for AI/modeling repos):
-   - Use `scripts/paper_plot.py` (`pareto`, `bars`, `table`) to render transparent dual-theme Pareto/ablation SVGs and verified academic Markdown tables (`↑`/`↓`, **bold** best, *italic* second-best, `± std`) directly from real JSON metrics.
-   - When the repo already has local **conda / Python (`matplotlib`/`scipy`/`numpy`)** plotting scripts (such as 2×2 composite surveys, 1:5 topographic contours, ridgeline KDEs, or training curves), **re-run them directly in the local conda env** with `transparent=True` and matched dual-theme palettes (`references/visual-spec.md` §4), then record via `provenance.py record`.
-4. **Live CLI Replays & Spreads**: Capture PTY sessions with `scripts/cast.py` for CLIs, render at most one `@2x` spread via `scripts/browser_stage.py`, and author `README.md` (+ optional `README.en.md` sharing `#id` anchors).
+### Phase 1 — Excavate Repo DNA & Set a Bespoke Design Brief
+Inspect the codebase (`scripts/probe.py`, `scripts/deps.py`), run real tests/demos, and examine existing UI styles (`tokens.css`, shaders, themes), plots, or mathematical formulations. Formulate an explicit **Design Brief** before authoring:
+- **Editorial Persona**: Choose or invent a distinct voice — *Nature / Distill* research paper, *Awwwards* 3D/product exhibition, *Teenage Engineering* instrument sheet, *Stripe* protocol guide, or razor-sharp 45-line UNIX manual. **Never stamp two different repos with the same face.**
+- **Native Palette & Visual Motif**: Extract colors and graphic motifs (contours, timelines, waveforms, state graphs, tensor shapes) from the repo itself (`accent_dark` / `accent_light`), falling back to preset palettes (`references/visual-spec.md`) only when the repo has no visual identity.
+- **The 2-Second Hero Moment**: Decide what single visual on screen 1 immediately proves the repo's signature superpower.
+- **Organic Length & Rhythm**: Let scope dictate length (40 lines for a micro-CLI; 100–160 lines for a full-stack platform or paper) and alternate visual mediums across scroll (`references/archetypes.md`).
 
-### Pass 3 — Legibility, Geometry & 880/480/390 Visual QA (Mandatory)
-1. Run the full gate:
+### Phase 2 — Craft Signature Visuals First (Bespoke Over Boilerplate)
+Prioritize **1–2 custom-crafted signature visuals** tailored to the repo's core mechanism:
+- **Live Interactive Product Spreads**: Launch real web/desktop apps and **drive them into their most compelling state** (e.g., populated bitemporal timelines, active node graphs, live 3D scenes, real diffs — never login walls or dull CRUD lists) before capturing `@2x` compositions (`scripts/browser_stage.py` or Playwright/Chrome).
+- **Bespoke SVG & HTML/Canvas Illustrations**: Hand-author custom dual-theme SVGs (use `scripts/svgfont.py` to subset-embed WOFF2 fonts so custom typography renders identically everywhere) or render rich HTML/CSS/SVG layouts via `scripts/browser_stage.py`.
+- **Native Conda / Python Scientific Figures**: When an AI/modeling repo has real data or Matplotlib/SciPy scripts, run them in the local conda/Python env to export transparent dual-theme multi-panel figures (Pareto fronts, contours, KDEs, ablations; `references/visual-spec.md` §4).
+- **Optional Accelerator Kit (Use Sparingly, Never as a Mandatory Checklist)**:
+  `scripts/masthead.py`, `scripts/section_plate.py`, `scripts/cartograph.py`, `scripts/paper_plot.py`, and `scripts/cast.py` are optional time-savers (all accept custom `accent_dark` / `accent_light` brand overrides). Use only the pieces that elevate your Design Brief; skip any script when a full-bleed showcase, bespoke diagram, or native Markdown heading is stronger.
+
+### Phase 3 — Physics Gate & Art-Director Critique (Mandatory)
+1. Run the objective physics & provenance gate:
    ```bash
    python3 "<skill-dir>/scripts/verify_readme.py" "<target-repo>" --stamp --render-qa /tmp/readme_qa
    ```
-2. **Fix every `ERROR` (exit code 1) and review all `WARN`s**: Visually inspect `page_dark_880.png`, `page_light_880.png`, `page_dark_390.png`, `squint_dark_480.png`, and `squint_light_480.png`.
-3. Re-run `verify_readme.py --stamp`, confirm zero `ERROR`s, and clean `/tmp` scratch files.
+2. Resolve every `ERROR` and review `WARN`s, then **visually inspect `page_dark_880.png`, `page_light_880.png`, and `page_dark_390.png` as an Art Director**:
+   - **Distinctiveness**: Cover the repo title — could this README be mistaken for another project's template? If yes, redesign the hero or signature diagram.
+   - **Feature Magnetism**: Does every screenshot and diagram spotlight the project's coolest, hardest-won capability rather than generic plumbing? If any visual feels flat or routine, upgrade it and re-verify before finishing.

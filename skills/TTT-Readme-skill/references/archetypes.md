@@ -1,161 +1,39 @@
-# README Archetype Skeletons (`TTT-Readme-skill` v8)
+# Opening Gambits & Narrative Pacing (`TTT-Readme-skill`)
 
-Target **85–135 lines** for project repositories. Choose the first screen from `probe.py` + `deps.py` evidence. Keep method/topology plates, quantitative figures, curated trees, and core explanations visible on the page or inside `<details open>`. Only alternate installs, exhaustive CLI flags, or BibTeX may start closed.
-
----
-
-## Repo-Gene First Screens (Choose One)
-
-1. **AI Paper / Algorithm / Modeling Repo** (`theme = "paper"`)
-   - **First screen**: Double-rule Paper Masthead (`masthead.py`, `theme = "paper"`) → 1-line inline nav → 3–4 sentence **Abstract** (*Problem → Bottleneck → Method → Verified Result*) → **Fig. 1 Teaser / Quantitative Survey** (local conda/Matplotlib dual-theme export or `paper_plot.py`) + **Table 1 Main Results** (`paper_plot.py table`).
-   - **Reading order**: Abstract & Fig. 1 → `§ 02` Method Plate (`cartograph.py`, edge tensor labels) → `§ 03` Benchmarks & Ablations (`paper_plot.py` + conda plots) → `§ 04` Reproduction Card & Quick Start → `§ 05` Codebase Map & BibTeX (closed `<details>`).
-   - **Evidence scripts**: `deps.py` + `cartograph.py` (`theme = "paper"`) + `paper_plot.py` (`pareto`/`bars`/`table`) + local conda plotting scripts recorded via `provenance.py`.
-
-2. **CLI / Terminal Tool** (`theme = "monograph"` or `"instrument"`)
-   - **First screen**: Masthead SVG → 1-line inline nav → transparent dual-theme terminal replay SVG (`cast.py`, ending with `exit <code> · <duration>`).
-   - **Reading order**: Masthead → terminal replay → 1-line install → command tree (`bus` plate) → minimal config.
-   - **Evidence script**: `scripts/cast.py --cmd "..." --out assets/readme --name cast --repo .`
-
-3. **SDK / Protocol Library**
-   - **First screen**: Minimal runnable code snippet paired alongside wire/protocol topology.
-   - **Reading order**: Type/API signature → strata/bus topology plate → error semantics table → compatibility matrix.
-   - **Evidence script**: `scripts/deps.py` + `scripts/cartograph.py`.
-
-4. **Full-Stack Web / Desktop Product**
-   - **First screen**: Dark/light real product screenshots cropped `1.3×` onto key workflows with numbered callout leaders explained in captions.
-   - **Reading order**: Workflow summary → annotated task crops → system strata plate → self-host / deploy commands.
-   - **Evidence script**: `scripts/browser_stage.py` (`@2x` transparent loupe).
-
-5. **Multi-Package Monorepo**
-   - **First screen**: Strata package plate (`core → adapters → apps`) with `volume` proportional to LOC and hatched `external` layers, paired with an "I want to… → install package" routing table.
-   - **Reading order**: Package routing table → strata dependency plate → workspace dev/test commands.
-   - **Evidence script**: `scripts/deps.py --spec` + `scripts/cartograph.py`.
+This reference is a **menu of compositional ideas, NOT copy-paste templates**. Remix, hybridize, or invent a fresh layout that fits the repository's genuine personality and scale. Never give a 3D creative web app, a kernel CLI, and a mathematical paper the exact same skeleton.
 
 ---
 
-## Skeleton A — Top-Tier AI Paper / Research Artifact (`theme = "paper"`)
+## Six Distinct Opening Gambits (Screen 1)
 
-````markdown
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg">
-    <img src="./assets/readme/hero-light.svg" width="100%" alt="<Paper Title>: <One-line method and quantitative summary>">
-  </picture>
-</p>
+1. **The Live Exhibition Stage** *(Best for 3D web experiences, design tools, creative apps, flagship UIs)*
+   - **Opener**: Lead directly with a dramatic `@2x` full-bleed showcase poster or overlapping dual-sheet live state spread (`browser_stage.py`), paired with a crisp typographic title/tagline and minimal inline navigation. Skip heavy boxed mastheads if the product's own visual craft *is* the hero.
+   - **Critical rule**: Drive the live UI into its most electric signature view (e.g., bitemporal version timeline, active shader valley, live node graph) — never a generic settings table or empty state.
 
-<p><a href="#overview">§ 01 Overview</a> · <a href="#method">§ 02 Method</a> · <a href="#results">§ 03 Results</a> · <a href="#reproduce">§ 04 Reproduce</a> · <a href="#appendix">§ 05 Appendix &amp; Citation</a></p>
+2. **The Research Monograph / AI Paper** *(Best for ML models, algorithms, benchmarks, mathematical modeling)*
+   - **Opener**: Journal-style double-hairline header (`masthead.py` `paper` or custom typographic header) → 3–4 sentence **Abstract** (*Problem → Bottleneck → Core Mechanism → Verified Gain*) → **Fig. 1 Method/Quantitative Teaser** (multi-panel conda/Matplotlib export or bespoke mechanism diagram) + **Table 1 Empirical Results** (`↑`/`↓`, **bold** best, *italic* runner-up).
+   - **Pacing**: Abstract & Teaser → Mechanism / Equation Intuition → Ablations & Failure Modes → 3-line Reproduction → BibTeX (`<details>`).
 
-<p><b>Abstract.</b> <Sentence 1: concrete problem &amp; setting.> <Sentence 2: structural bottleneck of prior baselines.> <Sentence 3: core mechanism introduced in this repo.> <Sentence 4: verified empirical gain with exact dataset/metric scope.></p>
+3. **The Live Terminal Oscilloscope** *(Best for CLIs, compilers, profilers, DevOps tools)*
+   - **Opener**: Punchy one-line positioning + 1-line install command (`brew` / `cargo` / `uvx`) + real animated/static PTY terminal replay (`cast.py`) showing actual sub-second execution and output.
+   - **Pacing**: Install & Replay → Command / Flag Routing Table or Bus Diagram → Real Config Snippet. A focused CLI can be complete and unforgettable in **40–70 lines**.
 
-<a id="overview"></a>
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/sec-01-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/sec-01-light.svg">
-    <img src="./assets/readme/sec-01-light.svg" width="100%" alt="01 Overview and teaser: SECTION I OVERVIEW header">
-  </picture>
-</p>
+4. **The Split Protocol / SDK Contract** *(Best for SDKs, RPC frameworks, zero-dep libraries, agent skills)*
+   - **Opener**: Tight 6–10 line idiomatic code snippet showing the "aha!" API ergonomics right next to (or right above) a bespoke wire/dataflow diagram showing what happens under the hood.
+   - **Pacing**: Ergonomic API → Under-the-Hood Invariants / State Machine → Edge-Case & Error Semantics Table.
 
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/fig1-teaser-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/fig1-teaser-light.png">
-    <img src="./assets/readme/fig1-teaser-light.png" width="100%" alt="<Describe real quantitative survey or qualitative teaser generated from repo data>">
-  </picture>
-</p>
-<p><sub>Fig. 1 &nbsp;<b>Method teaser &amp; empirical trade-off</b>. One sentence on how to read the axes or panels and the primary verified conclusion. Source: scripts/eval.py</sub></p>
+5. **The Bespoke Mechanism Dissection** *(Best for engines, databases, schedulers, novel data structures)*
+   - **Opener**: A custom-crafted dual-theme SVG anatomy diagram (e.g., memory layout, ring buffer, G0 gate + state decay curve, compiler passes) with numbered callouts `① ② ③` unpacked in 3 crisp bullets below.
+   - **Pacing**: Visual Anatomy → Throughput / Latency Evidence → Quick Verification → Module Map.
 
-<a id="method"></a>
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/sec-02-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/sec-02-light.svg">
-    <img src="./assets/readme/sec-02-light.svg" width="100%" alt="02 Method and architecture: SECTION II METHOD header">
-  </picture>
-</p>
-
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/arch-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/arch-light.svg">
-    <img src="./assets/readme/arch-light.svg" width="100%" alt="<Describe tensor/data flow across modules and frozen/external boundaries>">
-  </picture>
-</p>
-<p><sub>Fig. 2 &nbsp;<b>System architecture</b>. Solid paths denote forward flow; hatched blocks denote frozen external backbones. Source: arch.toml</sub></p>
-
-<a id="results"></a>
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/sec-03-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/sec-03-light.svg">
-    <img src="./assets/readme/sec-03-light.svg" width="100%" alt="03 Empirical results: SECTION III BENCHMARKS header">
-  </picture>
-</p>
-
-<!-- Generated via: python3 scripts/paper_plot.py table results.json -->
-| Method | Metric A ↑ | Latency (ms) ↓ |
-| :--- | ---: | ---: |
-| Baseline | *88.4 ± 0.5* | 42.1 |
-| **Ours** | **94.6 ± 0.2** | **14.8** |
-
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/ablation-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/ablation-light.svg">
-    <img src="./assets/readme/ablation-light.svg" width="100%" alt="<Describe ablation deltas and error bars across components>">
-  </picture>
-</p>
-<p><sub>Fig. 3 &nbsp;<b>Component ablation</b>. Error bars indicate ±1 std across seeds; amber marks full model. Source: eval/ablation.json</sub></p>
-
-<a id="reproduce"></a>
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/sec-04-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/sec-04-light.svg">
-    <img src="./assets/readme/sec-04-light.svg" width="100%" alt="04 Reproduction and quick start: SECTION IV REPRODUCE header">
-  </picture>
-</p>
-
-```sh
-conda env create -f environment.yml && conda activate <env>
-python scripts/eval.py --config configs/main.yaml --seed 42
-```
-
-<a id="appendix"></a>
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/sec-05-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/sec-05-light.svg">
-    <img src="./assets/readme/sec-05-light.svg" width="100%" alt="05 Codebase map and citation: SECTION V APPENDIX header">
-  </picture>
-</p>
-
-<details>
-<summary><kbd>BibTeX</kbd> &nbsp;Citation entry</summary>
-
-```bibtex
-@article{author2026title,
-  title={...},
-  author={...},
-  year={2026}
-}
-```
-
-</details>
-````
+6. **The Curated Anthology / Studio Index** *(Best for multi-package monorepos, plugin suites, skill collections)*
+   - **Opener**: Editorial index header + visual capability matrix or "I want to… → Jump to module" routing table + live specimen gallery showing real outputs produced by the collection.
+   - **Pacing**: Routing Table → Visual Specimen Proof → One-Command Install & Sync → Authoring Contract.
 
 ---
 
-## Skeleton B — Editorial Monograph (`theme = "monograph"`, Tools / Collections / Engines)
+## Editorial Pacing Principles
 
-- **Opening**: Centered Monograph Masthead SVG (`masthead.py`) → 1-line inline nav → 1-sentence calm summary.
-- **Sections**: `<a id="..."></a>` + transparent `sec-*.svg` plates (`section_plate.py`) → real specimen spread or `cast.py` replay → `cartograph.py` Plate Mode topology + curated `10–22` line tree → 1-command install → catalog table → honest runtime boundaries.
-
----
-
-## Skeleton C — Profile / Portfolio Repo
-
-- **Opening**: Monograph Masthead SVG + single inline link bar + concise bilingual bio.
-- **Featured work (`sec-*.svg`)**: 1–2 flagship projects with `1800px` transparent spreads (`browser_stage.py`) and left-aligned `图 N`/`Fig. N` captions; secondary projects in a 2-column `<table>`.
-- **QA**: Auto-stamp `?v=<sha8>`, keep `≤ 40%` centered blocks, and verify `390px`/`480px`/`880px` renders.
+- **Vary Visual Density**: Never stack three identical box-and-arrow SVGs or three plain Markdown tables back-to-back. Alternate mediums: *Live Spread → Prose Bullets → Bespoke Anatomy SVG → Quantitative Table/Plot → Copy-Paste Code Block*.
+- **Section Headers Are a Choice**: You may use custom SVG section plates (`section_plate.py`), clean Markdown `##` headings with subtle kickers, or typographic numbering — choose whichever matches the repo's tone.
+- **Bilingual Parity (When Requested or Pre-existing)**: Keep `README.md` and `README.en.md` matched in section `#id` anchors and empirical claims, written idiomatically in each language rather than stiff word-for-word translation.

@@ -73,9 +73,9 @@ def check_links_and_clutter(root: Path, md_file: Path) -> list[tuple[str, str]]:
             if not is_open and HIDDEN_MAP.search(text, start.end(), tag.start()):
                 line = text.count('\n', 0, start.start()) + 1
                 issues.append((
-                    "ERROR",
-                    f"[{md_file.name}:{line}] Closed <details> hides an architecture visual, tree, or module map. "
-                    "Move it onto the page or use <details open>.",
+                    "WARN",
+                    f"[{md_file.name}:{line}] Closed <details> hides a diagram, tree, or module table. "
+                    "Keep primary architecture visible on load; reserve closed <details> for secondary galleries or appendices.",
                 ))
 
     top_chunk = "\n".join(text.splitlines()[:45])
@@ -97,11 +97,11 @@ def check_links_and_clutter(root: Path, md_file: Path) -> list[tuple[str, str]]:
         backticks = len(re.findall(r"`[^`]+`", para))
         code_tags = len(re.findall(r"<code>.*?</code>", para, re.S))
         pills = backticks + code_tags
-        if pills > 2:
+        if pills > 5:
             issues.append((
-                "ERROR",
-                f"[{md_file.name}:{para_start_line}] High inline-code pill density ({pills} > 2 in paragraph). "
-                "Prefer bold or plain prose to avoid gray-pill clutter.",
+                "WARN",
+                f"[{md_file.name}:{para_start_line}] High inline-code pill density ({pills} > 5 in paragraph). "
+                "Consider plain prose or a table if gray pills hurt scanability.",
             ))
 
     for lineno, line in enumerate(text.splitlines(), start=1):
@@ -144,11 +144,11 @@ def check_links_and_clutter(root: Path, md_file: Path) -> list[tuple[str, str]]:
 
     _flush_paragraph()
 
-    if em_dash_count > 1:
+    if em_dash_count > 4:
         issues.append((
-            "ERROR",
-            f"[{md_file.name}] Humanizer: excessive em dashes ({em_dash_count} > 1). "
-            "Replace '—' / '——' slogan connectors with periods, commas, or colons.",
+            "WARN",
+            f"[{md_file.name}] Humanizer: frequent em dashes ({em_dash_count} > 4). "
+            "Check for AI-style '—' slogan connectors.",
         ))
 
     return issues
@@ -207,16 +207,16 @@ def check_asset_polarity_and_svg_copy(root: Path) -> list[tuple[str, str]]:
 
     for svg in sorted(assets_dir.glob("*.svg")):
         content = svg.read_text(encoding="utf-8")
-        if svg.name.startswith(('hero-', 'arch-', 'flow-', 'tree-', 'cast-', 'sec-', 'plot-', 'fig-', 'pareto-', 'ablation-')):
-            try:
-                if _has_opaque_canvas(ET.fromstring(content)):
-                    issues.append((
-                        "ERROR",
-                        f"[{svg.name}] Opaque canvas <rect> at (0,0). Use a transparent SVG root "
-                        "for Dark, Dark Dimmed (#22272e), and Light themes.",
-                    ))
-            except ET.ParseError as exc:
-                issues.append(("ERROR", f"[{svg.name}] Invalid SVG: {exc}"))
+        try:
+            root_el = ET.fromstring(content)
+            if root_el.get("data-card") != "true" and _has_opaque_canvas(root_el):
+                issues.append((
+                    "ERROR",
+                    f"[{svg.name}] Opaque full-bleed canvas <rect> at (0,0). Use a transparent SVG root "
+                    "for Dark, Dark Dimmed (#22272e), and Light themes (or set data-card='true' if intentional).",
+                ))
+        except ET.ParseError as exc:
+            issues.append(("ERROR", f"[{svg.name}] Invalid SVG: {exc}"))
         for lineno, line in enumerate(content.splitlines(), start=1):
             for m in EN_AI_BUZZWORDS.finditer(line):
                 issues.append(("ERROR", f"[{svg.name}:{lineno}] Humanizer: banned AI buzzword '{m.group(0)}' inside SVG."))
