@@ -37,3 +37,12 @@ This reference is a **menu of compositional ideas, NOT copy-paste templates**. R
 - **Vary Visual Density**: Never stack three identical box-and-arrow SVGs or three plain Markdown tables back-to-back. Alternate mediums: *Live Spread → Prose Bullets → Bespoke Anatomy SVG → Quantitative Table/Plot → Copy-Paste Code Block*.
 - **Section Headers Are a Choice**: You may use custom SVG section plates (`section_plate.py`), clean Markdown `##` headings with subtle kickers, or typographic numbering — choose whichever matches the repo's tone.
 - **Bilingual Parity (When Requested or Pre-existing)**: Keep `README.md` and `README.en.md` matched in section `#id` anchors and empirical claims, written idiomatically in each language rather than stiff word-for-word translation.
+
+---
+
+## Catalogs, Module Indexes & Directory Trees (Anti-Spreadsheet Guide)
+
+Markdown tables and ASCII trees are the #1 place an art-directed README suddenly loses its polish:
+- **2–4 Flagship Skills or Modules**: Prefer a **borderless numbered editorial list** (bold title + one crisp phrase + direct links) or a **single-line short-cell timetable** (`≤ 18` CJK / `≤ 36` Latin chars per cell). Never cram 50-word descriptions into a narrow middle cell (`qa_typography.check_table_bloat` warns above `36` width units).
+- **5+ Packages or Flags**: Use a lean 2-column routing table (`Goal / Module` → `Short phrase · link`), keeping every row 1 line tall on desktop.
+- **Directory Layouts**: Prefer a **grouped 3–5 bullet path index** or a **bespoke topology SVG** over wide `├── path/  # long trailing comment` code blocks that overflow 390px mobile screens. If an ASCII tree is genuinely helpful, drop long inline `#` comments and keep lines `≤ 48` chars.

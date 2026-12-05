@@ -481,6 +481,7 @@ def main() -> int:
         all_issues.extend(qa_typography.check_alt(text, md.name))
         all_issues.extend(qa_typography.check_repetition(root, text, md.name))
         all_issues.extend(qa_typography.check_dhash(root, text, md.name))
+        all_issues.extend(qa_typography.check_table_bloat(text, md.name))
 
     all_issues.extend(check_asset_polarity_and_svg_copy(root))
     if provenance is not None:

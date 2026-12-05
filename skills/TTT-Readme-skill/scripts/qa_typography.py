@@ -575,3 +575,30 @@ def check_dhash(root: Path, md_text: str, name: str) -> list[tuple[str, str]]:
                 ("WARN", f"[{name}] Consecutive PNGs {p1.name} and {p2.name} look structurally similar (dHash distance {dist} < 10).")
             )
     return issues
+
+
+def check_table_bloat(md_text: str, name: str, max_units: float = 36.0) -> list[tuple[str, str]]:
+    """Warn on bloated prose cells in Markdown tables that crush into vertical sausages on mobile."""
+    issues: list[tuple[str, str]] = []
+    clean = _strip_fences(md_text)
+    for lineno, line in enumerate(clean.splitlines(), start=1):
+        st = line.strip()
+        if not (st.startswith("|") and st.endswith("|")):
+            continue
+        cells = [c.strip() for c in st.strip("|").split("|")]
+        if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
+            continue
+        for cell in cells:
+            visible = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", cell)
+            visible = html.unescape(re.sub(r"<[^>]+>", "", visible))
+            visible = re.sub(r"[`*_~]", "", visible).strip()
+            u = width_units(visible)
+            if u > max_units:
+                snippet = visible[:24] + ("…" if len(visible) > 24 else "")
+                issues.append((
+                    "WARN",
+                    f"[{name}:{lineno}] Bloated table cell ({u:.1f} > {max_units:g} width units): '{snippet}'. "
+                    "Shorten to scannable phrases or use a borderless editorial index list.",
+                ))
+                break
+    return issues

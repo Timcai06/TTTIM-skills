@@ -12,14 +12,14 @@
 npx skills add Timcai06/TTTIM-skills -g
 ```
 
-遵循 [agentskills.io](https://agentskills.io) 开放规范维护的个人高工艺 AI Agent 技能集，一次安装即可在 **Claude Code、Antigravity / Gemini、Codex、Cursor** 四端直接调用。核心理念是 **守住客观物理与真实数据红线，把造型与叙事裁量权交还给具体任务**。
+遵循 [agentskills.io](https://agentskills.io) 开放规范维护的个人 AI Agent 技能集，一次安装即可在 **Claude Code、Antigravity / Gemini、Codex、Cursor** 四端直接调用。核心原则是 **守住物理可读性与真实数据红线，把造型与叙事裁量权交还给具体任务**。
 
 <h2 id="catalog">技能目录</h2>
 
-| 技能 | 核心定位与产出 | 入口 |
+| 技能 | 核心能力 | 入口 |
 | :--- | :--- | :--- |
-| **TTT&#8209;MonoPDF&#8209;skill** | 用 XeLaTeX + TikZ 编译中英双语汇报、评测白皮书与数学建模论文 PDF，配齐 1:1 毫米级 Python 科研矢量复合图（Pareto 前沿、1:5 等高测绘图、山脊核密度、闭合瀑布图）与账目守恒校验 | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md) · [sci_plot.py](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
-| **TTT&#8209;Readme&#8209;skill** | 以主创艺术总监视角先提取仓库原生色板与气质立意，优先定制专属双主题 SVG、实机高光状态展板与本地 conda/Matplotlib 科研图（辅以可选刊头/拓扑/跑分表积木），再过 390px/880px 光学可读性与艺术自审门禁 | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md) · [verify_readme.py](./skills/TTT-Readme-skill/scripts/verify_readme.py) |
+| **TTT&#8209;MonoPDF&#8209;skill** | XeLaTeX 瑞士风 PDF · 1:1 科研矢量图 | [SKILL.md](./skills/TTT-MonoPDF-skill/SKILL.md) · [sci_plot.py](./skills/TTT-MonoPDF-skill/scripts/sci_plot.py) |
+| **TTT&#8209;Readme&#8209;skill** | 主创艺术指导 README · 390/880px 门禁 | [SKILL.md](./skills/TTT-Readme-skill/SKILL.md) · [verify_readme.py](./skills/TTT-Readme-skill/scripts/verify_readme.py) |
 
 <h2 id="specimens">样张展陈</h2>
 
@@ -31,7 +31,7 @@ npx skills add Timcai06/TTTIM-skills -g
     </picture>
   </a>
 </p>
-<p><sub>图 1　<b>TTT-MonoPDF-skill 编译样张</b>。左页排布标题指标与扁平 TikZ 路由，右页 1:1 无缩放嵌入 2×2 等高线矢量图与三线表。</sub></p>
+<p><sub>图 1　<b>TTT-MonoPDF-skill 编译样张</b>。左页排布标题指标与扁平 TikZ 路由，右页 1:1 嵌入 2×2 等高线矢量图与三线表。</sub></p>
 
 <p>
   <a href="./skills/TTT-Readme-skill/SKILL.md">
@@ -55,28 +55,20 @@ npx skills add Timcai06/TTTIM-skills -g
 <p><sub>图 3　<b>单源分发与双轨工艺管线</b>。黄铜轨对应 1:1 mm 科研 PDF 编译链，松石绿轨对应艺术定调与多视口 README 门禁。</sub></p>
 
 ```sh
-# 仅安装单个技能
+# 单技能安装 / Claude Code 插件市场
 npx skills add Timcai06/TTTIM-skills --skill TTT-Readme-skill -g
-
-# Claude Code 插件市场源 / 本机克隆软链开发
 /plugin marketplace add Timcai06/TTTIM-skills
-git clone https://github.com/Timcai06/TTTIM-skills.git && cd TTTIM-skills && ./install.sh
+
+# 本机克隆开发并软链至四端 Agent 目录
+git clone https://github.com/Timcai06/TTTIM-skills.git
+cd TTTIM-skills && ./install.sh
 ```
 
-```text
-TTTIM-skills/
-├── AGENTS.md · .claude-plugin/marketplace.json · install.sh   # 规范、插件清单与四端软链脚本
-├── assets/readme/                                             # 本仓定制 SVG 生成器、双主题展板与 provenance.json
-└── skills/
-    ├── TTT-MonoPDF-skill/   # SKILL.md · template.tex · scientific-figures.md · sci_plot.py
-    └── TTT-Readme-skill/    # SKILL.md · references/{archetypes,visual-spec,humanizer}.md · scripts/*.py
-```
+<h2 id="runtime">结构索引与运行环境</h2>
 
-<h2 id="runtime">运行环境与扩展</h2>
-
-- **TTT-MonoPDF-skill**：依赖 XeLaTeX（MacTeX / TeX Live）与 Poppler（`pdftoppm` 逐页巡检）；科研矢量图脚本使用 Python 3 + NumPy / Matplotlib / SciPy（支持 `uv run`）。
-- **TTT-Readme-skill**：核心制图与 APCA 排版检查仅需 Python 3 标准库 + Pillow（内置 SIL OFL 开源字体子集）；`browser_stage.py` 与 `--render-qa` 调用本机无头 Chrome / Chromium 与 `pandoc`。
-- **新增技能**：目录命名（`skills/TTT-<Name>-skill/`）与五步发布检查清单详见 [AGENTS.md](./AGENTS.md)。
+- **分发与规范**：[AGENTS.md](./AGENTS.md)（命名与五步发布清单）、[.claude-plugin/marketplace.json](./.claude-plugin/marketplace.json) 与 [install.sh](./install.sh)。
+- **技能源码**：[skills/TTT-MonoPDF-skill](./skills/TTT-MonoPDF-skill/SKILL.md)（XeLaTeX + Poppler `pdftoppm` + Python 科研绘图栈）与 [skills/TTT-Readme-skill](./skills/TTT-Readme-skill/SKILL.md)（Python 3 + Pillow + 无头 Chrome + `pandoc`）。
+- **本仓视觉资产**：[assets/readme/](./assets/readme/) 存放定制 SVG 生成脚本、双主题展板与真实来源账本 `provenance.json`。
 
 <hr>
 <p align="center"><sub>TTTIM-skills &nbsp;·&nbsp; <a href="./README.en.md">English</a> &nbsp;·&nbsp; <a href="./AGENTS.md">AGENTS.md</a></sub></p>

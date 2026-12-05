@@ -32,6 +32,7 @@ Prioritize **1–2 custom-crafted signature visuals** tailored to the repo's cor
 - **Native Conda / Python Scientific Figures**: When an AI/modeling repo has real data or Matplotlib/SciPy scripts, run them in the local conda/Python env to export transparent dual-theme multi-panel figures (Pareto fronts, contours, KDEs, ablations; `references/visual-spec.md` §4).
 - **Optional Accelerator Kit (Use Sparingly, Never as a Mandatory Checklist)**:
   `scripts/masthead.py`, `scripts/section_plate.py`, `scripts/cartograph.py`, `scripts/paper_plot.py`, and `scripts/cast.py` are optional time-savers (all accept custom `accent_dark` / `accent_light` brand overrides). Use only the pieces that elevate your Design Brief; skip any script when a full-bleed showcase, bespoke diagram, or native Markdown heading is stronger.
+- **Anti-Spreadsheet Catalogs & Clean Directory Maps**: Never stuff long paragraphs into Markdown table cells (they collapse into cramped grey grids on desktop and vertical sausages on 390px mobile — keep table cells short and scannable, `≤ 18` CJK / `≤ 36` Latin chars, or use borderless numbered editorial lists for 2–4 flagship items). Replace wide `├── ... # long comment` ASCII tree boxes with concise grouped lists or bespoke diagrams (if a tree is needed, keep lines `≤ 48` chars).
 
 ### Phase 3 — Physics Gate & Art-Director Critique (Mandatory)
 1. Run the objective physics & provenance gate:
